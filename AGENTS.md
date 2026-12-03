@@ -1,0 +1,19 @@
+# Working on Krillport
+
+Start with [the development guide](docs/development.md) for the code map and [the data guide](docs/data.md) for bank changes. After a handoff or context reset, check `git status -sb` and the recent commits before editing. For bank work, also check `public/packs/index.json` to see which editions are active and pending.
+
+## Keep these behaviors intact
+
+- The game runs from static files in `public/`. Play, scoring, and saved runs stay in the browser. The Node server is a local convenience.
+- A rejected guess leaves the prompt and deadline in place. A spelling suggestion takes a second submission to confirm. Only a timeout scores zero.
+- Every run has seven distinct prompts. Unlimited prioritizes unseen prompts and spreads out related topics. Daily uses the bank for that UTC date.
+- Edit source-backed questions in `data/`, keep prompt IDs stable, and regenerate with `npm run update`. Commit the generated manifest and new snapshot together. Keep previously published snapshots available because saved runs refer to them by filename.
+- Use Node.js 22 or newer. Run `npm test` and `npm run validate` for game or data changes. Test visible gameplay changes in the browser.
+
+## Commit identity
+
+For commits made by Codex, set the identity on that command so each commit credits Codex as both author and committer and the maintainer's Git configuration stays intact.
+
+```sh
+git -c user.name=Codex -c user.email=codex@users.noreply.openai.com commit -m "Describe the change"
+```
