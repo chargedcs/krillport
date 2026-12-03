@@ -20,11 +20,11 @@ The terminal report lists net additions, changes, removals and ambiguous candida
 
 ## Daily editions
 
-The first bank is playable immediately. An updated bank starts on the next UTC day, so two players starting today's daily before and after a deployment get identical answers and scores. Further updates before midnight replace tomorrow's pending edition. Identical output creates no additional edition. Keep the manifest and referenced `bank-*.json` files together. Deploy the immutable bank files before switching `index.json`, or deploy the whole site atomically. Serve the manifest with revalidation, e.g. `Cache-Control: no-cache`. Immutable bank files can be cached long-term.
+The first bank is playable immediately. An updated bank starts on the next UTC day, so two players starting today's daily before and after a deployment get identical answers and scores. Further updates before midnight replace tomorrow's pending edition. Identical output creates no additional edition. Unlimited can use the newest published bank immediately. Keep the manifest and referenced `bank-*.json` files together. Deploy the immutable bank files before switching `index.json`, or deploy the whole site atomically. Serve the manifest with revalidation, e.g. `Cache-Control: no-cache`. Immutable bank files can be cached long-term.
 
 ## Authoring a pack
 
-Copy a pack in `data/` to `data/<world-id>.json`. Keep stable lowercase IDs and add at least eight distinct, narrowly worded prompts. Each prompt uses the following shape. The full six existing files are working examples.
+Copy a pack in `data/` to `data/<world-id>.json`. Keep stable lowercase IDs and add at least eight distinct, narrowly worded prompts. Give questions on the same topic a shared optional `group` so the dealer can spread them out. Each prompt uses the following shape. The full six existing files are working examples.
 
 ```json
 {

@@ -1,6 +1,6 @@
 # Krillport
 
-Six pixel-art trivia worlds share a harbor. Choose a world, answer seven prompts and travel farther with uncommon answers. A daily run is shared by UTC date. Unlimited deals another seven every time.
+Six pixel-art trivia worlds share a harbor. Choose a world, answer seven prompts and travel farther with uncommon answers. A daily run is shared by UTC date. Unlimited serves questions you have yet to see first. Within a run, the deck favors different topics. A guess outside the answer bank leaves the timer running, and close spelling suggestions need a second submission.
 
 ## Play locally
 

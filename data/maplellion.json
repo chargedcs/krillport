@@ -35,6 +35,21 @@
       "id": "nhl",
       "name": "NHL · team directory",
       "url": "https://www.nhl.com/info/teams/"
+    },
+    {
+      "id": "heritage",
+      "name": "UNESCO · Canadian World Heritage properties",
+      "url": "https://whc.unesco.org/en/statesparties/ca"
+    },
+    {
+      "id": "symbols",
+      "name": "Canadian Heritage · provincial and territorial symbols",
+      "url": "https://www.canada.ca/en/canadian-heritage/services/provincial-territorial-symbols-canada.html"
+    },
+    {
+      "id": "notes",
+      "name": "Bank of Canada · notes and series",
+      "url": "https://www.bankofcanada.ca/banknotes/"
     }
   ],
   "prompts": [
@@ -80,7 +95,8 @@
           "name": "Gwaii Haanas",
           "score": 100
         }
-      ]
+      ],
+      "group": "protected"
     },
     {
       "id": "provinces",
@@ -181,7 +197,8 @@
             "PE"
           ]
         }
-      ]
+      ],
+      "group": "regions"
     },
     {
       "id": "capitals",
@@ -244,7 +261,8 @@
           "name": "Yellowknife",
           "score": 100
         }
-      ]
+      ],
+      "group": "regions"
     },
     {
       "id": "great-lakes",
@@ -280,7 +298,8 @@
             "Lake Huron"
           ]
         }
-      ]
+      ],
+      "group": "freshwater"
     },
     {
       "id": "coin",
@@ -314,7 +333,8 @@
             "The Bluenose"
           ]
         }
-      ]
+      ],
+      "group": "currency"
     },
     {
       "id": "host-cities",
@@ -407,7 +427,8 @@
             "Thirsk"
           ]
         }
-      ]
+      ],
+      "group": "astronauts"
     },
     {
       "id": "nhl",
@@ -466,6 +487,306 @@
           "aliases": [
             "Jets"
           ]
+        }
+      ],
+      "group": "hockey"
+    },
+    {
+      "id": "atlantic",
+      "group": "regions",
+      "source": "regions",
+      "text": "Name one of Canada's four Atlantic provinces.",
+      "method": "The smallest province is the editorial gem.",
+      "answers": [
+        {
+          "name": "Nova Scotia",
+          "score": 10
+        },
+        {
+          "name": "New Brunswick",
+          "score": 30
+        },
+        {
+          "name": "Newfoundland and Labrador",
+          "score": 60,
+          "aliases": [
+            "Newfoundland",
+            "NL"
+          ]
+        },
+        {
+          "name": "Prince Edward Island",
+          "score": 100,
+          "aliases": [
+            "PEI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prairies",
+      "group": "regions",
+      "source": "regions",
+      "text": "Name a provincial capital in the Canadian Prairies.",
+      "method": "The provincial capital of Saskatchewan is the gem.",
+      "answers": [
+        {
+          "name": "Edmonton",
+          "score": 10
+        },
+        {
+          "name": "Winnipeg",
+          "score": 60
+        },
+        {
+          "name": "Regina",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "shield-lakes",
+      "group": "freshwater",
+      "source": "lakes",
+      "text": "Name a large lake outside the five Great Lakes profiled in section 5.4.1 of Canada's 2026 climate report.",
+      "method": "Widely recognized lakes score lower. The lake shared by Alberta and Saskatchewan is the gem.",
+      "answers": [
+        {
+          "name": "Lake Winnipeg",
+          "score": 10,
+          "aliases": [
+            "Winnipeg"
+          ]
+        },
+        {
+          "name": "Great Slave Lake",
+          "score": 30,
+          "aliases": [
+            "Great Slave"
+          ]
+        },
+        {
+          "name": "Great Bear Lake",
+          "score": 60,
+          "aliases": [
+            "Great Bear"
+          ]
+        },
+        {
+          "name": "Lake Athabasca",
+          "score": 100,
+          "aliases": [
+            "Athabasca"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heritage-cultural",
+      "group": "protected",
+      "source": "heritage",
+      "text": "Name a Canadian cultural World Heritage property inscribed by UNESCO by 2013.",
+      "method": "Familiar city and canal sites score lower. The Basque whaling site is the gem.",
+      "answers": [
+        {
+          "name": "Historic District of Old Québec",
+          "score": 10,
+          "aliases": [
+            "Old Québec",
+            "Old Quebec City"
+          ]
+        },
+        {
+          "name": "Rideau Canal",
+          "score": 30
+        },
+        {
+          "name": "Old Town Lunenburg",
+          "score": 30,
+          "aliases": [
+            "Lunenburg"
+          ]
+        },
+        {
+          "name": "L’Anse aux Meadows National Historic Site",
+          "score": 60,
+          "aliases": [
+            "L'Anse aux Meadows"
+          ]
+        },
+        {
+          "name": "Landscape of Grand Pré",
+          "score": 60,
+          "aliases": [
+            "Grand Pré"
+          ]
+        },
+        {
+          "name": "SGang Gwaay",
+          "score": 60
+        },
+        {
+          "name": "Head-Smashed-In Buffalo Jump",
+          "score": 85
+        },
+        {
+          "name": "Red Bay Basque Whaling Station",
+          "score": 100,
+          "aliases": [
+            "Red Bay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flowers",
+      "group": "emblems",
+      "source": "symbols",
+      "text": "Name an official floral emblem of a Canadian province or territory.",
+      "method": "Familiar emblems score lower. Nunavut’s purple saxifrage is the gem.",
+      "answers": [
+        {
+          "name": "Trillium",
+          "score": 10,
+          "aliases": [
+            "White trillium"
+          ]
+        },
+        {
+          "name": "Wild rose",
+          "score": 30,
+          "aliases": [
+            "Prickly wild rose"
+          ]
+        },
+        {
+          "name": "Pacific dogwood",
+          "score": 30
+        },
+        {
+          "name": "Prairie crocus",
+          "score": 60
+        },
+        {
+          "name": "Mayflower",
+          "score": 60,
+          "aliases": [
+            "Trailing arbutus"
+          ]
+        },
+        {
+          "name": "Purple violet",
+          "score": 60,
+          "aliases": [
+            "Violet"
+          ]
+        },
+        {
+          "name": "Pink lady's slipper",
+          "score": 60,
+          "aliases": [
+            "Lady's slipper"
+          ]
+        },
+        {
+          "name": "Western red lily",
+          "score": 85,
+          "aliases": [
+            "Prairie lily"
+          ]
+        },
+        {
+          "name": "Purple pitcher plant",
+          "score": 85,
+          "aliases": [
+            "Pitcher plant"
+          ]
+        },
+        {
+          "name": "Fireweed",
+          "score": 85
+        },
+        {
+          "name": "Mountain avens",
+          "score": 85
+        },
+        {
+          "name": "Purple saxifrage",
+          "score": 100
+        },
+        {
+          "name": "Blue flag iris",
+          "score": 60,
+          "aliases": [
+            "Blue flag",
+            "Iris versicolor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frontiers",
+      "group": "currency",
+      "source": "notes",
+      "text": "Name a person pictured on the front of a Canadian Frontiers-series banknote (2011–13).",
+      "method": "The heads of state most familiar from Canadian money score lower. The 100-dollar portrait is the gem.",
+      "answers": [
+        {
+          "name": "Elizabeth II",
+          "score": 10,
+          "aliases": [
+            "Queen Elizabeth II"
+          ]
+        },
+        {
+          "name": "John A. Macdonald",
+          "score": 30,
+          "aliases": [
+            "John A Macdonald",
+            "Macdonald"
+          ]
+        },
+        {
+          "name": "Wilfrid Laurier",
+          "score": 30,
+          "aliases": [
+            "Laurier"
+          ]
+        },
+        {
+          "name": "William Lyon Mackenzie King",
+          "score": 60,
+          "aliases": [
+            "Mackenzie King"
+          ]
+        },
+        {
+          "name": "Robert Borden",
+          "score": 100,
+          "aliases": [
+            "Borden"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nhl-west",
+      "group": "hockey",
+      "source": "nhl",
+      "text": "Name a Canadian NHL team home city in either Alberta or British Columbia in 2024–25.",
+      "method": "Vancouver and Edmonton are familiar guesses. Calgary is the editorial gem.",
+      "answers": [
+        {
+          "name": "Vancouver",
+          "score": 10
+        },
+        {
+          "name": "Edmonton",
+          "score": 60
+        },
+        {
+          "name": "Calgary",
+          "score": 100
         }
       ]
     }

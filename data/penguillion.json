@@ -35,6 +35,21 @@
       "id": "kernel",
       "name": "Linux kernel · major subsystem documentation",
       "url": "https://docs.kernel.org/filesystems/"
+    },
+    {
+      "id": "git",
+      "name": "Git · Everyday Git",
+      "url": "https://git-scm.com/docs/giteveryday"
+    },
+    {
+      "id": "nix",
+      "name": "NixOS · stable release notes",
+      "url": "https://nixos.org/manual/nixos/stable/release-notes"
+    },
+    {
+      "id": "licenses",
+      "name": "Open Source Initiative · licenses by category",
+      "url": "https://opensource.org/licenses/category"
     }
   ],
   "prompts": [
@@ -144,7 +159,8 @@
           "name": "s390x",
           "score": 100
         }
-      ]
+      ],
+      "group": "debian"
     },
     {
       "id": "releases",
@@ -224,7 +240,8 @@
           "name": "Rex",
           "score": 100
         }
-      ]
+      ],
+      "group": "debian"
     },
     {
       "id": "flavours",
@@ -323,7 +340,8 @@
           "name": "basenc",
           "score": 100
         }
-      ]
+      ],
+      "group": "coreutils"
     },
     {
       "id": "parts",
@@ -347,7 +365,8 @@
           "name": "csplit",
           "score": 100
         }
-      ]
+      ],
+      "group": "coreutils"
     },
     {
       "id": "office",
@@ -551,6 +570,295 @@
         {
           "name": "NILFS2",
           "score": 100
+        }
+      ]
+    },
+    {
+      "id": "listing",
+      "group": "coreutils",
+      "source": "coreutils",
+      "text": "Name a command in GNU Coreutils’ “Basic directory listing” section.",
+      "method": "The everyday shell command scores lowest. The detailed-listing alias is the gem.",
+      "answers": [
+        {
+          "name": "ls",
+          "score": 10
+        },
+        {
+          "name": "dir",
+          "score": 60
+        },
+        {
+          "name": "vdir",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "group": "permissions",
+      "source": "coreutils",
+      "text": "Name a command in GNU Coreutils’ “Changing file attributes” section.",
+      "method": "Common permission tools score lower. The group ownership command is the gem.",
+      "answers": [
+        {
+          "name": "chmod",
+          "score": 10
+        },
+        {
+          "name": "chown",
+          "score": 30
+        },
+        {
+          "name": "touch",
+          "score": 30
+        },
+        {
+          "name": "chgrp",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "character",
+      "group": "text",
+      "source": "coreutils",
+      "text": "Name a command in GNU Coreutils’ “Operating on characters” section.",
+      "method": "The simplest text tools score lower. The tab-to-space conversion utility is the gem.",
+      "answers": [
+        {
+          "name": "tr",
+          "score": 10
+        },
+        {
+          "name": "unexpand",
+          "score": 60
+        },
+        {
+          "name": "expand",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "git-everyday",
+      "group": "git",
+      "source": "git",
+      "text": "Name a Git subcommand used in the “Individual Developer (Standalone)” section of Everyday Git.",
+      "method": "Daily staples score lower. The command that identifies a commit using a tag is the gem.",
+      "answers": [
+        {
+          "name": "status",
+          "score": 10,
+          "aliases": [
+            "git status"
+          ]
+        },
+        {
+          "name": "add",
+          "score": 10,
+          "aliases": [
+            "git add"
+          ]
+        },
+        {
+          "name": "commit",
+          "score": 10,
+          "aliases": [
+            "git commit"
+          ]
+        },
+        {
+          "name": "log",
+          "score": 10,
+          "aliases": [
+            "git log"
+          ]
+        },
+        {
+          "name": "diff",
+          "score": 30,
+          "aliases": [
+            "git diff"
+          ]
+        },
+        {
+          "name": "branch",
+          "score": 30,
+          "aliases": [
+            "git branch"
+          ]
+        },
+        {
+          "name": "checkout",
+          "score": 30,
+          "aliases": [
+            "git checkout"
+          ]
+        },
+        {
+          "name": "reset",
+          "score": 60,
+          "aliases": [
+            "git reset"
+          ]
+        },
+        {
+          "name": "show",
+          "score": 60,
+          "aliases": [
+            "git show"
+          ]
+        },
+        {
+          "name": "tag",
+          "score": 60,
+          "aliases": [
+            "git tag"
+          ]
+        },
+        {
+          "name": "reflog",
+          "score": 85,
+          "aliases": [
+            "git reflog"
+          ]
+        },
+        {
+          "name": "grep",
+          "score": 85,
+          "aliases": [
+            "git grep"
+          ]
+        },
+        {
+          "name": "init",
+          "score": 85,
+          "aliases": [
+            "git init"
+          ]
+        },
+        {
+          "name": "describe",
+          "score": 100,
+          "aliases": [
+            "git describe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nix-codenames",
+      "group": "nix",
+      "source": "nix",
+      "text": "Name a NixOS stable release codename from 23.05 through 25.11.",
+      "method": "Familiar recent names score lower. Tapir is the editorial gem.",
+      "answers": [
+        {
+          "name": "Warbler",
+          "score": 10
+        },
+        {
+          "name": "Xantusia",
+          "score": 10
+        },
+        {
+          "name": "Vicuna",
+          "score": 30,
+          "aliases": [
+            "Vicuña"
+          ]
+        },
+        {
+          "name": "Uakari",
+          "score": 60
+        },
+        {
+          "name": "Stoat",
+          "score": 60
+        },
+        {
+          "name": "Tapir",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "osi-popular",
+      "group": "licensing",
+      "source": "licenses",
+      "text": "Name a license in OSI’s “Popular and widely used or with strong communities” category.",
+      "method": "Short familiar license names score lower. The Common Development and Distribution License is the gem.",
+      "answers": [
+        {
+          "name": "MIT",
+          "score": 10,
+          "aliases": [
+            "MIT License"
+          ]
+        },
+        {
+          "name": "Apache License 2.0",
+          "score": 10,
+          "aliases": [
+            "Apache 2"
+          ]
+        },
+        {
+          "name": "BSD 2-Clause",
+          "score": 30,
+          "aliases": [
+            "BSD 2"
+          ]
+        },
+        {
+          "name": "BSD 3-Clause",
+          "score": 30,
+          "aliases": [
+            "BSD 3"
+          ]
+        },
+        {
+          "name": "GNU GPL",
+          "score": 30,
+          "aliases": [
+            "GPL"
+          ]
+        },
+        {
+          "name": "GNU LGPL",
+          "score": 30,
+          "aliases": [
+            "LGPL"
+          ]
+        },
+        {
+          "name": "Mozilla Public License 2.0",
+          "score": 60,
+          "aliases": [
+            "MPL 2.0"
+          ]
+        },
+        {
+          "name": "Eclipse Public License",
+          "score": 60,
+          "aliases": [
+            "EPL"
+          ]
+        },
+        {
+          "name": "GNU AGPL",
+          "score": 85,
+          "aliases": [
+            "AGPL"
+          ]
+        },
+        {
+          "name": "CDDL",
+          "score": 100,
+          "aliases": [
+            "Common Development and Distribution License"
+          ]
         }
       ]
     }

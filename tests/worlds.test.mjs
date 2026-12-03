@@ -45,3 +45,28 @@ test("every shipped world can complete daily and unlimited with its seven handpi
     }
   }
 });
+
+test("two complete unlimited runs use different questions in every current world", async () => {
+  const root = new URL("../public/packs/", import.meta.url);
+  const manifest = JSON.parse(await readFile(new URL("index.json", root)));
+  const { file } = manifest.versions.at(-1);
+  const bank = JSON.parse(await readFile(new URL(file, root)));
+  for (const pack of bank) {
+    const first = createRun(pack, "unlimited", "2026-12-03", file, 0);
+    const second = createRun(
+      pack,
+      "unlimited",
+      "2026-12-03",
+      file,
+      0,
+      first.ids,
+    );
+    assert.ok(pack.prompts.length >= 14, pack.id);
+    assert.equal(new Set([...first.ids, ...second.ids]).size, 14, pack.id);
+    const groups = first.ids.map((id) => {
+      const prompt = pack.prompts.find((p) => p.id === id);
+      return prompt.group ?? id;
+    });
+    assert.equal(new Set(groups).size, 7, pack.id);
+  }
+});

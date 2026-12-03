@@ -550,3 +550,12 @@ dialog h2 {
     transform: none;
   }
 }
+
+.answer-feedback {
+  color: var(--a);
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+.answer-feedback:empty {
+  display: none;
+}

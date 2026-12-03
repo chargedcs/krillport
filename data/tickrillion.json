@@ -10,6 +10,16 @@
       "id": "copenhagen",
       "name": "HLTV · PGL Major Copenhagen 2024 map statistics",
       "url": "https://www.hltv.org/stats/maps?event=7148"
+    },
+    {
+      "id": "call-to-arms",
+      "name": "Valve · A Call to Arms update",
+      "url": "https://steamcommunity.com/games/CSGO/announcements/detail/4064004264605245459"
+    },
+    {
+      "id": "train-update",
+      "name": "Valve · Counter-Strike 2 update archive",
+      "url": "https://store.steampowered.com/news/posts/?appids=730&enddate=1732746561&feed=steam_community_announcements"
     }
   ],
   "prompts": [
@@ -516,7 +526,8 @@
             "R8"
           ]
         }
-      ]
+      ],
+      "group": "base"
     },
     {
       "id": "smgs",
@@ -555,7 +566,8 @@
           "name": "MP9",
           "score": 10
         }
-      ]
+      ],
+      "group": "base"
     },
     {
       "id": "rifles",
@@ -610,7 +622,8 @@
           "name": "M4A1-S",
           "score": 10
         }
-      ]
+      ],
+      "group": "base"
     },
     {
       "id": "major-maps",
@@ -646,7 +659,8 @@
           "name": "Anubis",
           "score": 60
         }
-      ]
+      ],
+      "group": "maps"
     },
     {
       "id": "music-kits",
@@ -4826,6 +4840,562 @@
         {
           "name": "PGL | Singapore 2026",
           "score": 30
+        }
+      ]
+    },
+    {
+      "id": "arms-race",
+      "group": "maps",
+      "source": "call-to-arms",
+      "text": "Name an Arms Race map included in Valve’s A Call to Arms update.",
+      "method": "Shoots is familiar from older versions. The warehouse map is the gem.",
+      "answers": [
+        {
+          "name": "Shoots",
+          "score": 30,
+          "aliases": [
+            "ar_shoots"
+          ]
+        },
+        {
+          "name": "Baggage",
+          "score": 100,
+          "aliases": [
+            "ar_baggage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "train-maps",
+      "group": "maps",
+      "source": "train-update",
+      "text": "Name a map introduced to CS2 matchmaking in the November 13, 2024 Train update.",
+      "method": "The returning Valve map is the obvious pick. Whistle is the gem.",
+      "answers": [
+        {
+          "name": "Train",
+          "score": 10,
+          "aliases": [
+            "de_train"
+          ]
+        },
+        {
+          "name": "Basalt",
+          "score": 30,
+          "aliases": [
+            "de_basalt"
+          ]
+        },
+        {
+          "name": "Edin",
+          "score": 30,
+          "aliases": [
+            "de_edin"
+          ]
+        },
+        {
+          "name": "Palais",
+          "score": 60,
+          "aliases": [
+            "de_palais"
+          ]
+        },
+        {
+          "name": "Whistle",
+          "score": 100,
+          "aliases": [
+            "de_whistle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grenades",
+      "group": "grenades",
+      "source": "cs-items",
+      "text": "Name a base item in the CS2 catalogue’s Grenades category.",
+      "method": "Familiar items earn 10, with other items beginning at 30. The editorial gem is Decoy Grenade.",
+      "answers": [
+        {
+          "name": "Flashbang",
+          "score": 10,
+          "aliases": []
+        },
+        {
+          "name": "High Explosive Grenade",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Smoke Grenade",
+          "score": 10,
+          "aliases": [
+            "smoke"
+          ]
+        },
+        {
+          "name": "Molotov",
+          "score": 10,
+          "aliases": []
+        },
+        {
+          "name": "Decoy Grenade",
+          "score": 100,
+          "aliases": [
+            "decoy"
+          ]
+        },
+        {
+          "name": "Incendiary Grenade",
+          "score": 30,
+          "aliases": [
+            "incendiary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy",
+      "group": "heavy",
+      "source": "cs-items",
+      "text": "Name a base item in the CS2 catalogue’s Heavy category.",
+      "method": "Familiar items earn 10, with other items beginning at 30. The editorial gem is MAG-7.",
+      "answers": [
+        {
+          "name": "M249",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "XM1014",
+          "score": 10,
+          "aliases": []
+        },
+        {
+          "name": "MAG-7",
+          "score": 100,
+          "aliases": [
+            "mag7"
+          ]
+        },
+        {
+          "name": "Negev",
+          "score": 10,
+          "aliases": []
+        },
+        {
+          "name": "Sawed-Off",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Nova",
+          "score": 30,
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "knives",
+      "group": "knives",
+      "source": "cs-items",
+      "text": "Name a base item in the CS2 catalogue’s Knives category.",
+      "method": "Familiar items earn 10, with other items beginning at 30. The editorial gem is Shadow Daggers.",
+      "answers": [
+        {
+          "name": "Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Bayonet",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Classic Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Flip Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Gut Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Karambit",
+          "score": 10,
+          "aliases": []
+        },
+        {
+          "name": "M9 Bayonet",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Huntsman Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Falchion Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Bowie Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Butterfly Knife",
+          "score": 10,
+          "aliases": []
+        },
+        {
+          "name": "Shadow Daggers",
+          "score": 100,
+          "aliases": []
+        },
+        {
+          "name": "Paracord Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Survival Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Ursus Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Navaja Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Nomad Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Stiletto Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Talon Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Skeleton Knife",
+          "score": 30,
+          "aliases": []
+        },
+        {
+          "name": "Kukri Knife",
+          "score": 30,
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "cases",
+      "group": "containers",
+      "source": "cs-items",
+      "text": "Name a weapon case in the English Counter-Strike item catalogue.",
+      "method": "Widely recognized cases score lower. The editorial gem is the Chroma 2 Case.",
+      "answers": [
+        {
+          "name": "CS:GO Weapon Case",
+          "score": 30,
+          "aliases": [
+            "CS:GO Weapon"
+          ]
+        },
+        {
+          "name": "eSports 2013 Case",
+          "score": 30,
+          "aliases": [
+            "eSports 2013"
+          ]
+        },
+        {
+          "name": "Operation Bravo Case",
+          "score": 10,
+          "aliases": [
+            "Operation Bravo"
+          ]
+        },
+        {
+          "name": "eSports 2013 Winter Case",
+          "score": 30,
+          "aliases": [
+            "eSports 2013 Winter"
+          ]
+        },
+        {
+          "name": "Winter Offensive Weapon Case",
+          "score": 30,
+          "aliases": [
+            "Winter Offensive Weapon"
+          ]
+        },
+        {
+          "name": "Operation Phoenix Weapon Case",
+          "score": 30,
+          "aliases": [
+            "Operation Phoenix Weapon"
+          ]
+        },
+        {
+          "name": "Huntsman Weapon Case",
+          "score": 30,
+          "aliases": [
+            "Huntsman Weapon"
+          ]
+        },
+        {
+          "name": "Operation Breakout Weapon Case",
+          "score": 30,
+          "aliases": [
+            "Operation Breakout Weapon"
+          ]
+        },
+        {
+          "name": "eSports 2014 Summer Case",
+          "score": 30,
+          "aliases": [
+            "eSports 2014 Summer"
+          ]
+        },
+        {
+          "name": "Operation Vanguard Weapon Case",
+          "score": 30,
+          "aliases": [
+            "Operation Vanguard Weapon"
+          ]
+        },
+        {
+          "name": "Chroma Case",
+          "score": 30,
+          "aliases": [
+            "Chroma"
+          ]
+        },
+        {
+          "name": "Chroma 2 Case",
+          "score": 100,
+          "aliases": [
+            "Chroma 2"
+          ]
+        },
+        {
+          "name": "Falchion Case",
+          "score": 30,
+          "aliases": [
+            "Falchion"
+          ]
+        },
+        {
+          "name": "Shadow Case",
+          "score": 30,
+          "aliases": [
+            "Shadow"
+          ]
+        },
+        {
+          "name": "Revolver Case",
+          "score": 30,
+          "aliases": [
+            "Revolver"
+          ]
+        },
+        {
+          "name": "Operation Wildfire Case",
+          "score": 30,
+          "aliases": [
+            "Operation Wildfire"
+          ]
+        },
+        {
+          "name": "Chroma 3 Case",
+          "score": 30,
+          "aliases": [
+            "Chroma 3"
+          ]
+        },
+        {
+          "name": "Gamma Case",
+          "score": 30,
+          "aliases": [
+            "Gamma"
+          ]
+        },
+        {
+          "name": "Gamma 2 Case",
+          "score": 30,
+          "aliases": [
+            "Gamma 2"
+          ]
+        },
+        {
+          "name": "Glove Case",
+          "score": 30,
+          "aliases": [
+            "Glove"
+          ]
+        },
+        {
+          "name": "Spectrum Case",
+          "score": 30,
+          "aliases": [
+            "Spectrum"
+          ]
+        },
+        {
+          "name": "Operation Hydra Case",
+          "score": 30,
+          "aliases": [
+            "Operation Hydra"
+          ]
+        },
+        {
+          "name": "Spectrum 2 Case",
+          "score": 30,
+          "aliases": [
+            "Spectrum 2"
+          ]
+        },
+        {
+          "name": "Clutch Case",
+          "score": 30,
+          "aliases": [
+            "Clutch"
+          ]
+        },
+        {
+          "name": "Horizon Case",
+          "score": 30,
+          "aliases": [
+            "Horizon"
+          ]
+        },
+        {
+          "name": "Danger Zone Case",
+          "score": 30,
+          "aliases": [
+            "Danger Zone"
+          ]
+        },
+        {
+          "name": "Prisma Case",
+          "score": 30,
+          "aliases": [
+            "Prisma"
+          ]
+        },
+        {
+          "name": "Shattered Web Case",
+          "score": 30,
+          "aliases": [
+            "Shattered Web"
+          ]
+        },
+        {
+          "name": "CS20 Case",
+          "score": 30,
+          "aliases": [
+            "CS20"
+          ]
+        },
+        {
+          "name": "Prisma 2 Case",
+          "score": 30,
+          "aliases": [
+            "Prisma 2"
+          ]
+        },
+        {
+          "name": "Fracture Case",
+          "score": 30,
+          "aliases": [
+            "Fracture"
+          ]
+        },
+        {
+          "name": "Operation Broken Fang Case",
+          "score": 30,
+          "aliases": [
+            "Operation Broken Fang"
+          ]
+        },
+        {
+          "name": "Snakebite Case",
+          "score": 30,
+          "aliases": [
+            "Snakebite"
+          ]
+        },
+        {
+          "name": "Operation Riptide Case",
+          "score": 30,
+          "aliases": [
+            "Operation Riptide"
+          ]
+        },
+        {
+          "name": "Dreams & Nightmares Case",
+          "score": 10,
+          "aliases": [
+            "Dreams & Nightmares"
+          ]
+        },
+        {
+          "name": "Recoil Case",
+          "score": 30,
+          "aliases": [
+            "Recoil"
+          ]
+        },
+        {
+          "name": "Revolution Case",
+          "score": 10,
+          "aliases": [
+            "Revolution"
+          ]
+        },
+        {
+          "name": "Kilowatt Case",
+          "score": 10,
+          "aliases": [
+            "Kilowatt"
+          ]
+        },
+        {
+          "name": "Gallery Case",
+          "score": 30,
+          "aliases": [
+            "Gallery"
+          ]
+        },
+        {
+          "name": "Fever Case",
+          "score": 30,
+          "aliases": [
+            "Fever"
+          ]
         }
       ]
     }

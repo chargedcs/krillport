@@ -20,6 +20,31 @@
       "id": "austin",
       "name": "BLAST · Austin Major",
       "url": "https://blast.tv/cs/tournaments/austin-major-2025-finals/match/829fa25d/the-mongolz-vitality"
+    },
+    {
+      "id": "cologne",
+      "name": "HLTV · IEM Cologne 2024 event results",
+      "url": "https://www.hltv.org/events/7436/iem-cologne-2024"
+    },
+    {
+      "id": "katowice",
+      "name": "HLTV · IEM Katowice 2025 event results",
+      "url": "https://www.hltv.org/events/8034/iem-katowice-2025"
+    },
+    {
+      "id": "top24",
+      "name": "HLTV · Top 20 Players of 2024",
+      "url": "https://www.hltv.org/players/top20/2024"
+    },
+    {
+      "id": "top25",
+      "name": "HLTV · Top 20 Players of 2025",
+      "url": "https://www.hltv.org/players/top20/2025"
+    },
+    {
+      "id": "austin-event",
+      "name": "HLTV · BLAST.tv Austin Major 2025",
+      "url": "https://www.hltv.org/events/7902/blasttv-austin-major-2025"
     }
   ],
   "prompts": [
@@ -117,7 +142,8 @@
           "name": "w0nderful",
           "score": 100
         }
-      ]
+      ],
+      "group": "copenhagen"
     },
     {
       "id": "cph-finalists",
@@ -145,7 +171,8 @@
           "name": "broky",
           "score": 100
         }
-      ]
+      ],
+      "group": "copenhagen"
     },
     {
       "id": "cph-playoffs",
@@ -206,7 +233,8 @@
             "EF"
           ]
         }
-      ]
+      ],
+      "group": "copenhagen"
     },
     {
       "id": "shanghai-champs",
@@ -234,7 +262,8 @@
           "name": "chopper",
           "score": 100
         }
-      ]
+      ],
+      "group": "shanghai"
     },
     {
       "id": "shanghai-playoffs",
@@ -292,7 +321,8 @@
           "name": "Heroic",
           "score": 100
         }
-      ]
+      ],
+      "group": "shanghai"
     },
     {
       "id": "austin-champs",
@@ -320,7 +350,8 @@
           "name": "mezii",
           "score": 100
         }
-      ]
+      ],
+      "group": "austin"
     },
     {
       "id": "austin-finalists",
@@ -349,6 +380,383 @@
         },
         {
           "name": "bLitz",
+          "score": 100
+        }
+      ],
+      "group": "austin"
+    },
+    {
+      "id": "cologne-six",
+      "group": "cologne",
+      "source": "cologne",
+      "text": "Name a team that reached the IEM Cologne 2024 playoffs.",
+      "method": "Finalists score lowest. Portugal’s SAW is the gem.",
+      "answers": [
+        {
+          "name": "Vitality",
+          "score": 10,
+          "aliases": [
+            "Team Vitality"
+          ]
+        },
+        {
+          "name": "Natus Vincere",
+          "score": 10,
+          "aliases": [
+            "NAVI"
+          ]
+        },
+        {
+          "name": "FaZe",
+          "score": 30,
+          "aliases": [
+            "FaZe Clan"
+          ]
+        },
+        {
+          "name": "G2",
+          "score": 30,
+          "aliases": [
+            "G2 Esports"
+          ]
+        },
+        {
+          "name": "MOUZ",
+          "score": 60
+        },
+        {
+          "name": "SAW",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "katowice-six",
+      "group": "katowice",
+      "source": "katowice",
+      "text": "Name a team that reached the IEM Katowice 2025 playoffs.",
+      "method": "Finalists score lowest. The Turkish quarterfinalist is the gem.",
+      "answers": [
+        {
+          "name": "Vitality",
+          "score": 10,
+          "aliases": [
+            "Team Vitality"
+          ]
+        },
+        {
+          "name": "Spirit",
+          "score": 10,
+          "aliases": [
+            "Team Spirit"
+          ]
+        },
+        {
+          "name": "Natus Vincere",
+          "score": 30,
+          "aliases": [
+            "NAVI"
+          ]
+        },
+        {
+          "name": "The MongolZ",
+          "score": 60,
+          "aliases": [
+            "MongolZ"
+          ]
+        },
+        {
+          "name": "Virtus.pro",
+          "score": 85,
+          "aliases": [
+            "VP"
+          ]
+        },
+        {
+          "name": "Eternal Fire",
+          "score": 100,
+          "aliases": [
+            "EF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top-2024",
+      "group": "awards",
+      "source": "top24",
+      "text": "Name a player in HLTV’s 2024 Top 20 ranking.",
+      "method": "Higher-ranked players generally earn fewer points. The editorial gem is malbsMd.",
+      "answers": [
+        {
+          "name": "donk",
+          "score": 10
+        },
+        {
+          "name": "m0NESY",
+          "score": 10
+        },
+        {
+          "name": "ZywOo",
+          "score": 10
+        },
+        {
+          "name": "NiKo",
+          "score": 30
+        },
+        {
+          "name": "jL",
+          "score": 30
+        },
+        {
+          "name": "sh1ro",
+          "score": 30
+        },
+        {
+          "name": "flameZ",
+          "score": 30
+        },
+        {
+          "name": "broky",
+          "score": 30
+        },
+        {
+          "name": "b1t",
+          "score": 30
+        },
+        {
+          "name": "frozen",
+          "score": 30
+        },
+        {
+          "name": "w0nderful",
+          "score": 60
+        },
+        {
+          "name": "Spinx",
+          "score": 60
+        },
+        {
+          "name": "xertioN",
+          "score": 60
+        },
+        {
+          "name": "XANTARES",
+          "score": 60
+        },
+        {
+          "name": "ropz",
+          "score": 60
+        },
+        {
+          "name": "iM",
+          "score": 85
+        },
+        {
+          "name": "Jimpphat",
+          "score": 85
+        },
+        {
+          "name": "EliGE",
+          "score": 85
+        },
+        {
+          "name": "torzsi",
+          "score": 85
+        },
+        {
+          "name": "malbsMd",
+          "score": 100,
+          "aliases": [
+            "malbs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top-2025",
+      "group": "awards",
+      "source": "top25",
+      "text": "Name a player in HLTV’s 2025 Top 20 ranking.",
+      "method": "Higher-ranked players generally earn fewer points. FURIA’s Kazakh AWPer is the editorial gem.",
+      "answers": [
+        {
+          "name": "ZywOo",
+          "score": 10
+        },
+        {
+          "name": "donk",
+          "score": 10
+        },
+        {
+          "name": "ropz",
+          "score": 10
+        },
+        {
+          "name": "m0NESY",
+          "score": 30
+        },
+        {
+          "name": "sh1ro",
+          "score": 30
+        },
+        {
+          "name": "flameZ",
+          "score": 30
+        },
+        {
+          "name": "frozen",
+          "score": 30
+        },
+        {
+          "name": "KSCERATO",
+          "score": 30
+        },
+        {
+          "name": "Spinx",
+          "score": 30
+        },
+        {
+          "name": "NiKo",
+          "score": 30
+        },
+        {
+          "name": "Twistzz",
+          "score": 60
+        },
+        {
+          "name": "mezii",
+          "score": 60
+        },
+        {
+          "name": "Senzu",
+          "score": 60
+        },
+        {
+          "name": "XANTARES",
+          "score": 60
+        },
+        {
+          "name": "YEKINDAR",
+          "score": 60
+        },
+        {
+          "name": "xertioN",
+          "score": 85
+        },
+        {
+          "name": "torzsi",
+          "score": 85
+        },
+        {
+          "name": "iM",
+          "score": 85
+        },
+        {
+          "name": "b1t",
+          "score": 85
+        },
+        {
+          "name": "molodoy",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "china-map-pool",
+      "group": "map-pools",
+      "source": "shanghai",
+      "text": "Name a map in the Perfect World Shanghai Major 2024 pool.",
+      "method": "Familiar maps start the scale. Vertigo is the gem.",
+      "answers": [
+        {
+          "name": "Mirage",
+          "score": 10
+        },
+        {
+          "name": "Dust II",
+          "score": 10,
+          "aliases": [
+            "Dust2"
+          ]
+        },
+        {
+          "name": "Inferno",
+          "score": 30
+        },
+        {
+          "name": "Nuke",
+          "score": 30
+        },
+        {
+          "name": "Ancient",
+          "score": 60
+        },
+        {
+          "name": "Anubis",
+          "score": 85
+        },
+        {
+          "name": "Vertigo",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "austin-stage",
+      "group": "austin",
+      "source": "austin-event",
+      "text": "Name a team that reached the 2025 Austin Major playoffs.",
+      "method": "The finalists score lowest. The Brazilian quarterfinalist is the gem.",
+      "answers": [
+        {
+          "name": "Vitality",
+          "score": 10,
+          "aliases": [
+            "Team Vitality"
+          ]
+        },
+        {
+          "name": "The MongolZ",
+          "score": 10,
+          "aliases": [
+            "MongolZ"
+          ]
+        },
+        {
+          "name": "Team Spirit",
+          "score": 30,
+          "aliases": [
+            "Spirit"
+          ]
+        },
+        {
+          "name": "FaZe",
+          "score": 30,
+          "aliases": [
+            "FaZe Clan"
+          ]
+        },
+        {
+          "name": "MOUZ",
+          "score": 60
+        },
+        {
+          "name": "Natus Vincere",
+          "score": 60,
+          "aliases": [
+            "NAVI"
+          ]
+        },
+        {
+          "name": "paiN",
+          "score": 85,
+          "aliases": [
+            "paiN Gaming"
+          ]
+        },
+        {
+          "name": "FURIA",
           "score": 100
         }
       ]

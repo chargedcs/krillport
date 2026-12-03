@@ -16,15 +16,31 @@ function seeded(seed) {
     return state / 4294967296;
   };
 }
-export function deal(pack, seed) {
+export function deal(pack, seed, history = []) {
   const rng = seed ? seeded(seed) : Math.random;
-  const ids = pack.prompts.map((p) => p.id);
-  if (ids.length < 7) throw Error("A world needs at least seven prompts.");
-  for (let i = ids.length - 1; i > 0; i--) {
+  const prompts = [...pack.prompts];
+  if (prompts.length < 7) throw Error("A world needs at least seven prompts.");
+  for (let i = prompts.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
-    [ids[i], ids[j]] = [ids[j], ids[i]];
+    [prompts[i], prompts[j]] = [prompts[j], prompts[i]];
   }
-  return ids.slice(0, 7);
+  const seen = new Map(history.map((id, rank) => [id, rank]));
+  const fresh = prompts.filter((p) => !seen.has(p.id));
+  const old = prompts
+    .filter((p) => seen.has(p.id))
+    .sort((a, b) => seen.get(a.id) - seen.get(b.id));
+  const groups = new Set();
+  function spread(pool) {
+    const primary = [],
+      related = [];
+    for (const prompt of pool) {
+      const group = prompt.group ?? prompt.id;
+      (groups.has(group) ? related : primary).push(prompt.id);
+      groups.add(group);
+    }
+    return [...primary, ...related];
+  }
+  return [...spread(fresh), ...spread(old)].slice(0, 7);
 }
 // Permit one insertion, deletion, substitution or adjacent transposition.
 function oneSlip(a, b) {
@@ -43,25 +59,67 @@ function oneSlip(a, b) {
       a.slice(i + 2) === b.slice(i + 2))
   );
 }
-export function judge(answers, input) {
+// Adjacent swaps count as one edit, as do missing or mistyped letters.
+function spellingDistance(a, b, limit) {
+  if (oneSlip(a, b)) return 1;
+  if (
+    limit < 2 ||
+    Math.min(a.length, b.length) < 7 ||
+    Math.abs(a.length - b.length) > 2
+  )
+    return Infinity;
+  let older,
+    previous = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(
+        previous[j] + 1,
+        row[j - 1] + 1,
+        previous[j - 1] + (a[i - 1] !== b[j - 1]),
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        row[j] = Math.min(row[j], older[j - 2] + 1);
+    }
+    if (Math.min(...row) > limit) return Infinity;
+    older = previous;
+    previous = row;
+  }
+  return previous[b.length];
+}
+export function judge(answers, input, { exact = false } = {}) {
   const guess = normalize(input);
   if (!guess) return null;
   const near = new Set();
-  for (const a of answers)
-    for (const label of [a.name, ...(a.aliases ?? [])]) {
+  let best = guess.length >= 8 ? 2 : 1;
+  for (const answer of answers) {
+    for (const label of [answer.name, ...(answer.aliases ?? [])]) {
       const key = normalize(label);
-      if (key === guess) return a;
-      if (oneSlip(guess, key)) near.add(a);
+      if (key === guess) return answer;
+      if (
+        exact ||
+        Math.abs(guess.length - key.length) > best ||
+        guess.length > 100
+      )
+        continue;
+      const distance = spellingDistance(guess, key, best);
+      if (distance > best) continue;
+      if (distance < best) {
+        near.clear();
+        best = distance;
+      }
+      near.add(answer);
     }
+  }
   return near.size === 1 ? near.values().next().value : null;
 }
-export function createRun(pack, mode, day, version, now) {
+export function createRun(pack, mode, day, version, now, history = []) {
   return {
     world: pack.id,
     mode,
     day,
     version,
-    ids: deal(pack, mode === "daily" ? pack.id + "|" + day : null),
+    ids: deal(pack, mode === "daily" ? pack.id + "|" + day : null, history),
     results: [],
     phase: "ask",
     deadline: now + 25000,
@@ -71,7 +129,8 @@ export function answer(run, pack, input, now) {
   if (run.phase !== "ask") return run;
   const prompt = pack.prompts.find((p) => p.id === run.ids[run.results.length]);
   const timeout = now >= run.deadline;
-  const entry = timeout ? null : judge(prompt.answers, input);
+  const entry = timeout ? null : judge(prompt.answers, input, { exact: true });
+  if (!timeout && !entry) return run;
   const result = {
     guess: timeout ? "" : input.trim(),
     name: entry?.name ?? "",

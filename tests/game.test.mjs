@@ -24,6 +24,7 @@ test("accent and alias matches, conservative unambiguous typo correction", () =>
   assert.equal(judge(answers, "qubeec").name, "Québec");
   assert.equal(judge([{ name: "reader" }, { name: "leader" }], "header"), null);
   assert.equal(judge(answers, "ace"), null);
+  assert.equal(judge([{ name: "Vancouver" }], "Vancouevrr").name, "Vancouver");
   assert.equal(judge(answers, "      "), null);
 });
 test("deals seven distinct daily prompts and shuffles unlimited", () => {
@@ -59,4 +60,30 @@ test("bank activation respects UTC day", () => {
 test("terminal plus signs distinguish filesystem and language names", () => {
   assert.equal(normalize("HFS+"), normalize("HFSPlus"));
   assert.notEqual(normalize("C++"), normalize("C"));
+});
+
+test("a rejected or unconfirmed guess leaves the timer and round untouched", () => {
+  const r = createRun(pack, "daily", "2026-12-03", "a.json", 0);
+  assert.equal(answer(r, pack, "zzqxvvxxzz", 5000), r);
+  assert.equal(answer(r, pack, "qubeec", 7000), r);
+  assert.equal(answer(r, pack, "Québec", 8000).results[0].score, 60);
+  assert.equal(answer(r, pack, "unrecognized", 25000).results[0].timeout, true);
+});
+
+test("unlimited prefers unseen prompts and rounds spread related questions out", () => {
+  const related = {
+    ...pack,
+    prompts: pack.prompts.map((p, i) => ({ ...p, group: String(i % 8) })),
+  };
+  const ids = deal(related, "first");
+  assert.equal(new Set(ids.map((id) => Number(id) % 8)).size, 7);
+  const nextIds = deal(related, "second", ids);
+  assert.equal(nextIds.filter((id) => ids.includes(id)).length, 0);
+  const partial = deal(related, "third", [...ids, ...nextIds]);
+  assert.equal(new Set(partial).size, 7);
+  assert.ok(
+    related.prompts.every((p) =>
+      [...ids, ...nextIds, ...partial].includes(p.id),
+    ),
+  );
 });

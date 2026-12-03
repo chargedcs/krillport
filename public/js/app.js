@@ -1,5 +1,5 @@
 import { drawScene } from "./art.js";
-import { activeVersion, createRun, answer, next } from "./game.js";
+import { activeVersion, createRun, answer, judge, next } from "./game.js";
 import { worlds, tiers } from "./worlds.js";
 
 const $ = (id) => document.getElementById(id);
@@ -17,6 +17,12 @@ const escape = (value) =>
   );
 const dateKey = () => new Date().toISOString().slice(0, 10);
 const banks = new Map();
+const practiceHistory = new Map();
+const practiceKey = (id) => "krillport.practice." + id;
+function seenPrompts(id) {
+  const history = practiceHistory.get(id) ?? read(practiceKey(id));
+  return Array.isArray(history) ? history : [];
+}
 let world,
   pack,
   run,
@@ -52,7 +58,7 @@ async function transition(change) {
     ticket = routeNumber;
   if (initial.mode === "unlimited") {
     run = change(initial);
-    return true;
+    return run !== initial;
   }
   const key = runKey(initial.world, initial.day);
   return dailyLock(key, () => {
@@ -67,6 +73,7 @@ async function transition(change) {
       return false;
     }
     run = change(latest);
+    if (run === latest) return false;
     save(key, run);
     return true;
   });
@@ -123,7 +130,7 @@ dialog.onclick = (e) => {
 $("help").onclick = () =>
   modal(
     "How to play",
-    "<p>Pick a world and name one thing that fits each prompt. You have 25 seconds. An uncommon answer takes you farther through the scene.</p><p>Play seven prompts for up to 700 points. Each prompt has one handpicked 100-point gem. The 15-point tier is for a familiar answer that sounds obscure.</p><p>Daily gives everyone the same run in that world until midnight UTC. Unlimited shuffles another seven whenever you play.</p>",
+    "<p>Pick a world and name one thing that fits each prompt. You have 25 seconds. If a guess isn’t recognized, try another before time runs out. Confirm a spelling suggestion by submitting again. An uncommon answer takes you farther through the scene.</p><p>Play seven prompts for up to 700 points. Each prompt has one handpicked 100-point gem. The 15-point tier is for a familiar answer that sounds obscure.</p><p>Daily gives everyone the same run in that world until midnight UTC. Unlimited shows unseen prompts first.</p>",
   );
 function sourceLink(s) {
   return s && /^https?:\/\//i.test(s.url)
@@ -156,9 +163,10 @@ async function loadBank(file) {
   if (!banks.has(file)) banks.set(file, await json("packs/" + file));
   return banks.get(file);
 }
-async function currentVersion(day) {
+async function currentVersion(day, mode) {
   const m = await json("packs/index.json");
-  const v = activeVersion(m.versions, day);
+  const v =
+    mode === "unlimited" ? m.versions.at(-1) : activeVersion(m.versions, day);
   if (!v) throw Error("No active edition");
   return v.file;
 }
@@ -257,7 +265,7 @@ async function launch(mode) {
     day = dateKey();
   const saved = mode === "daily" ? read(runKey(id, day)) : null;
   try {
-    const file = saved?.version ?? (await currentVersion(day)),
+    const file = saved?.version ?? (await currentVersion(day, mode)),
       bank = await loadBank(file);
     if (ticket !== routeNumber) return;
     version = file;
@@ -270,7 +278,8 @@ async function launch(mode) {
         run = read(key) ?? createRun(pack, mode, day, version, Date.now());
         save(key, run);
       });
-    } else run = createRun(pack, mode, day, version, Date.now());
+    } else
+      run = createRun(pack, mode, day, version, Date.now(), seenPrompts(id));
     if (ticket !== routeNumber) return;
     tone(294);
     renderRun();
@@ -334,17 +343,29 @@ function renderRun() {
     submitGuess("");
     return;
   }
+  const prompt = currentPrompt();
+  if (run.mode === "unlimited") {
+    const history = seenPrompts(pack.id).filter(
+      (id) => id !== prompt.id && pack.prompts.some((p) => p.id === id),
+    );
+    history.push(prompt.id);
+    practiceHistory.set(pack.id, history);
+    save(practiceKey(pack.id), history);
+  }
   app.innerHTML =
     '<section class="play">' +
     hud() +
     '<div class="question panel"><div class="overline">Prompt ' +
     (run.results.length + 1) +
     " of 7</div><h2>" +
-    escape(currentPrompt().text) +
-    '</h2></div><div class="answerbar"><form><span class="clock" id="clock">25</span><input id="guess" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Your answer…"><button class="action primary">Enter ▸</button></form><div class="timerline" id="timerline"></div></div></section>';
+    escape(prompt.text) +
+    '</h2></div><div class="answerbar"><p id="answer-feedback" class="answer-feedback" role="status"></p><form><span class="clock" id="clock">25</span><input id="guess" aria-label="Your answer" aria-describedby="answer-feedback" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Your answer…"><button class="action primary">Enter ▸</button></form><div class="timerline" id="timerline"></div></div></section>';
   app.querySelector("form").onsubmit = (e) => {
     e.preventDefault();
     if ($("guess").value.trim()) submitGuess($("guess").value);
+  };
+  $("guess").oninput = () => {
+    $("answer-feedback").textContent = "";
   };
   $("guess").focus({ preventScroll: true });
   tickClock();
@@ -367,6 +388,22 @@ async function submitGuess(input) {
   if (run?.phase !== "ask") return;
   const prev = total(),
     submittedAt = Date.now();
+  if (submittedAt < run.deadline) {
+    const entries = currentPrompt().answers;
+    if (!judge(entries, input, { exact: true })) {
+      const correction = judge(entries, input);
+      const field = $("guess");
+      $("answer-feedback").textContent = correction
+        ? "Changed to “" +
+          correction.name +
+          "”. Submit again to confirm, or edit it."
+        : "Answer not found. Try another.";
+      if (correction) field.value = correction.name;
+      field.focus({ preventScroll: true });
+      if (!correction) field.select();
+      return;
+    }
+  }
   if (!(await transition((r) => answer(r, pack, input, submittedAt)))) return;
   if (!run) return;
   const r = run.results.at(-1);

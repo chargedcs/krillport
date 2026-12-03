@@ -75,7 +75,8 @@
             "Geumgang"
           ]
         }
-      ]
+      ],
+      "group": "poomsae"
     },
     {
       "id": "taegeuk",
@@ -150,7 +151,8 @@
             "Taegeuk 7"
           ]
         }
-      ]
+      ],
+      "group": "poomsae"
     },
     {
       "id": "stances",
@@ -381,7 +383,8 @@
             "Electronic socks"
           ]
         }
-      ]
+      ],
+      "group": "equipment"
     },
     {
       "id": "commands",
@@ -423,7 +426,8 @@
             "Resume"
           ]
         }
-      ]
+      ],
+      "group": "officiating"
     },
     {
       "id": "count",
@@ -499,7 +503,8 @@
             "Ahob"
           ]
         }
-      ]
+      ],
+      "group": "officiating"
     },
     {
       "id": "classes",
@@ -540,6 +545,338 @@
             "-58kg",
             "58kg",
             "Flyweight"
+          ]
+        }
+      ],
+      "group": "weight"
+    },
+    {
+      "id": "blocks",
+      "group": "technique-blocks",
+      "source": "terminology",
+      "text": "Name a block from Kukkiwon’s makgi terminology.",
+      "method": "Common class terms score lower. The gem is the single mountain block.",
+      "answers": [
+        {
+          "name": "Arae makgi",
+          "score": 10,
+          "aliases": [
+            "Low block"
+          ]
+        },
+        {
+          "name": "Eolgul makgi",
+          "score": 10,
+          "aliases": [
+            "High block"
+          ]
+        },
+        {
+          "name": "An makgi",
+          "score": 30,
+          "aliases": [
+            "Inward block"
+          ]
+        },
+        {
+          "name": "Bakkat makgi",
+          "score": 30,
+          "aliases": [
+            "Outward block"
+          ]
+        },
+        {
+          "name": "Sonnal makgi",
+          "score": 60,
+          "aliases": [
+            "Knifehand block"
+          ]
+        },
+        {
+          "name": "Geodeureo makgi",
+          "score": 60,
+          "aliases": [
+            "Supporting block"
+          ]
+        },
+        {
+          "name": "Hecheo makgi",
+          "score": 85,
+          "aliases": [
+            "Wedge block"
+          ]
+        },
+        {
+          "name": "Otgoreo makgi",
+          "score": 85,
+          "aliases": [
+            "Cross block"
+          ]
+        },
+        {
+          "name": "Oesanteul makgi",
+          "score": 100,
+          "aliases": [
+            "Single mountain block"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technique-families",
+      "group": "technique-terms",
+      "source": "terminology",
+      "text": "Name a Korean technique family in the classification section of Kukkiwon’s terminology guide.",
+      "method": "Kicking and blocking are familiar guesses. The term for disengaging is the gem.",
+      "answers": [
+        {
+          "name": "Chagi",
+          "score": 10
+        },
+        {
+          "name": "Makgi",
+          "score": 10
+        },
+        {
+          "name": "Jireugi",
+          "score": 30
+        },
+        {
+          "name": "Seogi",
+          "score": 30
+        },
+        {
+          "name": "Ditgi",
+          "score": 30
+        },
+        {
+          "name": "Jjireugi",
+          "score": 60
+        },
+        {
+          "name": "Japgi",
+          "score": 60
+        },
+        {
+          "name": "Ttwigi",
+          "score": 60
+        },
+        {
+          "name": "Milgi",
+          "score": 60
+        },
+        {
+          "name": "Kkeokgi",
+          "score": 85
+        },
+        {
+          "name": "Neomgigi",
+          "score": 85
+        },
+        {
+          "name": "Jjikgi",
+          "score": 85
+        },
+        {
+          "name": "Ppaegi",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "step-terms",
+      "group": "footwork",
+      "source": "terminology",
+      "text": "Give a Korean term for a basic movement family in the Kukkiwon guide: stepping, jumping or standing.",
+      "method": "Stance and stepping are familiar. Jumping is the editorial gem.",
+      "answers": [
+        {
+          "name": "Seogi",
+          "score": 10
+        },
+        {
+          "name": "Ditgi",
+          "score": 60
+        },
+        {
+          "name": "Ttwigi",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "women-olympic",
+      "group": "weight",
+      "source": "wt",
+      "text": "Name a senior women’s WT Olympic sparring weight category in the 2023 rules.",
+      "method": "The lowest weight division earns the gem. A weight limit or class name counts.",
+      "answers": [
+        {
+          "name": "Over 67 kg",
+          "score": 10,
+          "aliases": [
+            "+67kg",
+            "Heavyweight"
+          ]
+        },
+        {
+          "name": "Under 67 kg",
+          "score": 30,
+          "aliases": [
+            "-67kg",
+            "67kg",
+            "Welterweight"
+          ]
+        },
+        {
+          "name": "Under 57 kg",
+          "score": 60,
+          "aliases": [
+            "-57kg",
+            "57kg",
+            "Featherweight"
+          ]
+        },
+        {
+          "name": "Under 49 kg",
+          "score": 100,
+          "aliases": [
+            "-49kg",
+            "49kg",
+            "Flyweight"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palgwae",
+      "group": "poomsae",
+      "source": "kukkiwon",
+      "text": "Name one of the eight historical Palgwae poomsae.",
+      "method": "Early forms earn lower scores. The sixth form is the editorial gem.",
+      "answers": [
+        {
+          "name": "Palgwae Il Jang",
+          "score": 10,
+          "aliases": [
+            "Palgwae 1",
+            "Il Jang"
+          ]
+        },
+        {
+          "name": "Palgwae Ee Jang",
+          "score": 30,
+          "aliases": [
+            "Palgwae I Jang",
+            "Palgwae 2",
+            "Ee Jang"
+          ]
+        },
+        {
+          "name": "Palgwae Sam Jang",
+          "score": 30,
+          "aliases": [
+            "Palgwae 3",
+            "Sam Jang"
+          ]
+        },
+        {
+          "name": "Palgwae Sa Jang",
+          "score": 60,
+          "aliases": [
+            "Palgwae 4",
+            "Sa Jang"
+          ]
+        },
+        {
+          "name": "Palgwae O Jang",
+          "score": 60,
+          "aliases": [
+            "Palgwae 5",
+            "O Jang"
+          ]
+        },
+        {
+          "name": "Palgwae Chil Jang",
+          "score": 85,
+          "aliases": [
+            "Palgwae 7",
+            "Chil Jang"
+          ]
+        },
+        {
+          "name": "Palgwae Pal Jang",
+          "score": 85,
+          "aliases": [
+            "Palgwae 8",
+            "Pal Jang"
+          ]
+        },
+        {
+          "name": "Palgwae Yuk Jang",
+          "score": 100,
+          "aliases": [
+            "Palgwae 6",
+            "Yuk Jang"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belt-origins",
+      "group": "training",
+      "source": "terminology",
+      "text": "Give a common Korean name for the uniform, training hall, belt, or forms in Kukkiwon taekwondo.",
+      "method": "Beginner vocabulary scores lower. The Korean name for the belt is the gem.",
+      "answers": [
+        {
+          "name": "Dobok",
+          "score": 10
+        },
+        {
+          "name": "Dojang",
+          "score": 30
+        },
+        {
+          "name": "Poomsae",
+          "score": 60,
+          "aliases": [
+            "Poomse"
+          ]
+        },
+        {
+          "name": "Tti",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "equipment-english",
+      "group": "equipment",
+      "source": "wt",
+      "text": "Name one WT sparring protector whose name specifies an area below the waist under the 2023 rules.",
+      "method": "The obvious lower-leg padding scores least. Electronic sensing socks are the gem.",
+      "answers": [
+        {
+          "name": "Shin guard",
+          "score": 10,
+          "aliases": [
+            "Shin guards"
+          ]
+        },
+        {
+          "name": "Groin guard",
+          "score": 60,
+          "aliases": [
+            "Groin protector"
+          ]
+        },
+        {
+          "name": "Sensing socks",
+          "score": 100,
+          "aliases": [
+            "Electronic socks",
+            "Sensor socks"
           ]
         }
       ]
