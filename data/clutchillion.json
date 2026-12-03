@@ -1,0 +1,357 @@
+{
+  "id": "clutchillion",
+  "sources": [
+    {
+      "id": "vrs",
+      "name": "Valve · Counter-Strike Regional Standings",
+      "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/tree/main/live"
+    },
+    {
+      "id": "copenhagen",
+      "name": "HLTV · PGL Major Copenhagen 2024",
+      "url": "https://www.hltv.org/events/7148/pgl-cs2-major-copenhagen-2024"
+    },
+    {
+      "id": "shanghai",
+      "name": "HLTV · Perfect World Shanghai Major 2024",
+      "url": "https://www.hltv.org/events/7524/perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "austin",
+      "name": "BLAST · Austin Major",
+      "url": "https://blast.tv/cs/tournaments/austin-major-2025-finals/match/829fa25d/the-mongolz-vitality"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "ranked-teams",
+      "text": "Name a team that appears in Valve’s archived global live standings.",
+      "source": "vrs",
+      "method": "Well-known champions start the scale. The Brazilian organization paiN is the editorial gem.",
+      "answers": [
+        {
+          "name": "Natus Vincere",
+          "score": 10,
+          "aliases": [
+            "NAVI"
+          ]
+        },
+        {
+          "name": "Vitality",
+          "score": 10,
+          "aliases": [
+            "Team Vitality"
+          ]
+        },
+        {
+          "name": "Spirit",
+          "score": 10,
+          "aliases": [
+            "Team Spirit"
+          ]
+        },
+        {
+          "name": "FaZe",
+          "score": 30,
+          "aliases": [
+            "FaZe Clan"
+          ]
+        },
+        {
+          "name": "G2",
+          "score": 30,
+          "aliases": [
+            "G2 Esports"
+          ]
+        },
+        {
+          "name": "MOUZ",
+          "score": 30,
+          "aliases": [
+            "mousesports"
+          ]
+        },
+        {
+          "name": "The MongolZ",
+          "score": 60,
+          "aliases": [
+            "MongolZ"
+          ]
+        },
+        {
+          "name": "3DMAX",
+          "score": 85
+        },
+        {
+          "name": "paiN",
+          "score": 100,
+          "aliases": [
+            "paiN Gaming"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cph-champs",
+      "text": "Name a player in NAVI’s Copenhagen 2024 Major-winning five.",
+      "source": "copenhagen",
+      "method": "Editorial recognition puts MVP jL at the start. The team's AWPer is the gem.",
+      "answers": [
+        {
+          "name": "jL",
+          "score": 10
+        },
+        {
+          "name": "b1t",
+          "score": 30
+        },
+        {
+          "name": "Aleksib",
+          "score": 60
+        },
+        {
+          "name": "iM",
+          "score": 85
+        },
+        {
+          "name": "w0nderful",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "cph-finalists",
+      "text": "Name a player in FaZe’s starting five for the Copenhagen Major final.",
+      "source": "copenhagen",
+      "method": "The long-serving captain scores lowest. The Latvian AWPer is the gem.",
+      "answers": [
+        {
+          "name": "karrigan",
+          "score": 10
+        },
+        {
+          "name": "rain",
+          "score": 30
+        },
+        {
+          "name": "ropz",
+          "score": 30
+        },
+        {
+          "name": "frozen",
+          "score": 60
+        },
+        {
+          "name": "broky",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "cph-playoffs",
+      "text": "Name a Copenhagen Major 2024 playoff team.",
+      "source": "copenhagen",
+      "method": "Finalists are common picks. Turkish quarterfinalists Eternal Fire are the gem.",
+      "answers": [
+        {
+          "name": "Natus Vincere",
+          "score": 10,
+          "aliases": [
+            "NAVI"
+          ]
+        },
+        {
+          "name": "FaZe Clan",
+          "score": 10,
+          "aliases": [
+            "FaZe"
+          ]
+        },
+        {
+          "name": "Team Vitality",
+          "score": 30,
+          "aliases": [
+            "Vitality"
+          ]
+        },
+        {
+          "name": "G2 Esports",
+          "score": 30,
+          "aliases": [
+            "G2"
+          ]
+        },
+        {
+          "name": "Team Spirit",
+          "score": 60,
+          "aliases": [
+            "Spirit"
+          ]
+        },
+        {
+          "name": "MOUZ",
+          "score": 60
+        },
+        {
+          "name": "Cloud9",
+          "score": 85,
+          "aliases": [
+            "C9"
+          ]
+        },
+        {
+          "name": "Eternal Fire",
+          "score": 100,
+          "aliases": [
+            "EF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shanghai-champs",
+      "text": "Name one of Spirit’s five Shanghai Major 2024 champions.",
+      "source": "shanghai",
+      "method": "The MVP is the surface pick. The captain who lifted the trophy is the gem.",
+      "answers": [
+        {
+          "name": "donk",
+          "score": 10
+        },
+        {
+          "name": "sh1ro",
+          "score": 30
+        },
+        {
+          "name": "magixx",
+          "score": 60
+        },
+        {
+          "name": "zont1x",
+          "score": 85
+        },
+        {
+          "name": "chopper",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "shanghai-playoffs",
+      "text": "Name a Shanghai Major 2024 playoff team.",
+      "source": "shanghai",
+      "method": "The finalists earn the lowest tier. The Danish organization HEROIC earns the handpicked gem for its run to the quarterfinals.",
+      "answers": [
+        {
+          "name": "Team Spirit",
+          "score": 10,
+          "aliases": [
+            "Spirit"
+          ]
+        },
+        {
+          "name": "FaZe Clan",
+          "score": 10,
+          "aliases": [
+            "FaZe"
+          ]
+        },
+        {
+          "name": "G2 Esports",
+          "score": 30,
+          "aliases": [
+            "G2"
+          ]
+        },
+        {
+          "name": "Team Vitality",
+          "score": 30,
+          "aliases": [
+            "Vitality"
+          ]
+        },
+        {
+          "name": "MOUZ",
+          "score": 60
+        },
+        {
+          "name": "Team Liquid",
+          "score": 60,
+          "aliases": [
+            "Liquid"
+          ]
+        },
+        {
+          "name": "The MongolZ",
+          "score": 85,
+          "aliases": [
+            "MongolZ"
+          ]
+        },
+        {
+          "name": "Heroic",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "austin-champs",
+      "text": "Name a player in Vitality’s Austin Major 2025 championship five.",
+      "source": "austin",
+      "method": "The MVP earns 10. The British rifler earns 100.",
+      "answers": [
+        {
+          "name": "ZywOo",
+          "score": 10
+        },
+        {
+          "name": "ropz",
+          "score": 30
+        },
+        {
+          "name": "apEX",
+          "score": 60
+        },
+        {
+          "name": "flameZ",
+          "score": 85
+        },
+        {
+          "name": "mezii",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "austin-finalists",
+      "text": "Name a player in The MongolZ’s starting five at the Austin Major final.",
+      "source": "austin",
+      "method": "Editorial recognition of the roster sets the tiers. The team captain is the gem.",
+      "answers": [
+        {
+          "name": "910",
+          "score": 10
+        },
+        {
+          "name": "Senzu",
+          "score": 30
+        },
+        {
+          "name": "Techno4K",
+          "score": 60,
+          "aliases": [
+            "Techno"
+          ]
+        },
+        {
+          "name": "mzinho",
+          "score": 85
+        },
+        {
+          "name": "bLitz",
+          "score": 100
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+import { drawScene } from "./art.js";
+import { activeVersion, createRun, answer, next } from "./game.js";
+import { worlds, tiers } from "./worlds.js";
+
+const $ = (id) => document.getElementById(id);
+const app = $("app"),
+  canvas = $("scene"),
+  dialog = $("dialog");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const escape = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const dateKey = () => new Date().toISOString().slice(0, 10);
+const banks = new Map();
+let world,
+  pack,
+  run,
+  version,
+  routeNumber = 0,
+  trip = null,
+  shownProgress = 0,
+  lastFrame = -100;
+let sound = false,
+  audio;
+function read(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch {
+    return null;
+  }
+}
+function save(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* The current tab still plays if storage is full or disabled. */
+  }
+}
+const runKey = (id, day) => "krillport.daily." + id + "." + day;
+const total = () => run?.results.reduce((n, r) => n + r.score, 0) ?? 0;
+async function dailyLock(key, work) {
+  if (navigator.locks) return navigator.locks.request(key, work);
+  return work();
+}
+async function transition(change) {
+  const initial = run,
+    ticket = routeNumber;
+  if (initial.mode === "unlimited") {
+    run = change(initial);
+    return true;
+  }
+  const key = runKey(initial.world, initial.day);
+  return dailyLock(key, () => {
+    if (ticket !== routeNumber || !run) return false;
+    const latest = read(key) ?? initial;
+    if (
+      latest.phase !== initial.phase ||
+      latest.results.length !== initial.results.length
+    ) {
+      run = latest;
+      renderRun();
+      return false;
+    }
+    run = change(latest);
+    save(key, run);
+    return true;
+  });
+}
+function tone(freq, duration = 0.1) {
+  if (!sound) return;
+  try {
+    audio ??= new AudioContext();
+    void audio.resume().catch(() => {});
+    const osc = audio.createOscillator(),
+      gain = audio.createGain(),
+      t = audio.currentTime;
+    osc.type = "square";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.028, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+    osc.connect(gain).connect(audio.destination);
+    osc.start();
+    osc.stop(t + duration);
+  } catch {}
+}
+function audioLabel() {
+  const b = $("audio");
+  b.setAttribute("aria-label", sound ? "Turn sound off" : "Turn sound on");
+  b.setAttribute("aria-pressed", String(sound));
+  b.textContent = sound ? "♫" : "♪";
+}
+sound = read("krillport.sound") === true;
+audioLabel();
+$("audio").onclick = () => {
+  sound = !sound;
+  save("krillport.sound", sound);
+  audioLabel();
+  tone(440);
+};
+function modal(title, html) {
+  $("dialog-title").textContent = title;
+  $("dialog-body").innerHTML = html;
+  if (!dialog.open) dialog.showModal();
+}
+$("close").onclick = () => dialog.close();
+dialog.onclick = (e) => {
+  if (e.target === dialog) {
+    const r = dialog.getBoundingClientRect();
+    if (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    )
+      dialog.close();
+  }
+};
+$("help").onclick = () =>
+  modal(
+    "How to play",
+    "<p>Pick a world and name one thing that fits each prompt. You have 25 seconds. An uncommon answer takes you farther through the scene.</p><p>Play seven prompts for up to 700 points. Each prompt has one handpicked 100-point gem. The 15-point tier is for a familiar answer that sounds obscure.</p><p>Daily gives everyone the same run in that world until midnight UTC. Unlimited shuffles another seven whenever you play.</p>",
+  );
+function sourceLink(s) {
+  return s && /^https?:\/\//i.test(s.url)
+    ? '<a target="_blank" rel="noopener noreferrer" href="' +
+        escape(s.url) +
+        '">' +
+        escape(s.name) +
+        "</a>"
+    : "";
+}
+$("sources").onclick = () => {
+  if (pack)
+    modal(
+      world.name + " sources",
+      "<ul>" +
+        pack.sources.map((s) => "<li>" + sourceLink(s) + "</li>").join("") +
+        "</ul><p>Answers are scored against a bundled edition. Each reveal lists its source and how that prompt was ranked.</p>",
+    );
+};
+async function json(url) {
+  const res = await fetch(new URL(url, document.baseURI), {
+    cache: "no-cache",
+  });
+  if (!res.ok) throw Error("Could not load " + url);
+  return res.json();
+}
+async function loadBank(file) {
+  if (!/^[A-Za-z0-9_.-]+\.json$/.test(file))
+    throw Error("Invalid bank filename");
+  if (!banks.has(file)) banks.set(file, await json("packs/" + file));
+  return banks.get(file);
+}
+async function currentVersion(day) {
+  const m = await json("packs/index.json");
+  const v = activeVersion(m.versions, day);
+  if (!v) throw Error("No active edition");
+  return v.file;
+}
+function hub() {
+  app.innerHTML =
+    '<section class="hub"><div class="mast"><h1>KRILLPORT</h1><p>Rare-answer arcade</p></div><div class="harbor-board"><div class="board-head"><h2>Choose your world</h2><small>DAILY + UNLIMITED</small></div><div class="cards">' +
+    Object.entries(worlds)
+      .map(
+        ([id, w]) =>
+          '<a class="card" href="#' +
+          id +
+          '" style="--a:' +
+          w.color +
+          '"><canvas data-world="' +
+          id +
+          '" aria-hidden="true"></canvas><div class="card-label"><small>' +
+          escape(w.topic) +
+          "</small><strong>" +
+          escape(w.name) +
+          '</strong><span class="arrow" aria-hidden="true">▸</span></div></a>',
+      )
+      .join("") +
+    "</div></div></section>";
+  drawCards();
+}
+function drawCards() {
+  for (const c of app.querySelectorAll(".card canvas"))
+    drawScene(c, c.dataset.world, 0.42, 0);
+}
+window.addEventListener("resize", () => {
+  drawCards();
+  lastFrame = -100;
+});
+function intro() {
+  const daily = read(runKey(pack.id, dateKey()));
+  app.innerHTML =
+    '<section class="center"><div class="world-intro panel"><div class="topic">' +
+    escape(world.topic) +
+    '</div><h1 class="title">' +
+    escape(world.name) +
+    "</h1><p>" +
+    escape(world.route) +
+    '</p><div class="buttons"><button class="action primary" id="daily">' +
+    (daily?.phase === "done"
+      ? "Daily results"
+      : daily
+        ? "Resume daily"
+        : "Daily run") +
+    '</button><button class="action" id="unlimited">Unlimited ∞</button></div></div></section>';
+  $("daily").onclick = () => launch("daily");
+  $("unlimited").onclick = () => launch("unlimited");
+}
+async function route() {
+  const ticket = ++routeNumber,
+    id = location.hash.slice(1);
+  if (dialog.open) dialog.close();
+  trip = null;
+  run = null;
+  pack = null;
+  world = Object.hasOwn(worlds, id) ? worlds[id] : null;
+  shownProgress = 0;
+  lastFrame = -100;
+  document.documentElement.style.setProperty("--a", world?.color ?? "#84f0ef");
+  $("sources").hidden = true;
+  document.title = (world ? world.name + " · " : "") + "Krillport";
+  window.scrollTo(0, 0);
+  if (!world) {
+    hub();
+    return;
+  }
+  app.innerHTML =
+    '<div class="center"><p class="panel">Opening ' +
+    escape(world.name) +
+    "…</p></div>";
+  try {
+    const file = await currentVersion(dateKey()),
+      bank = await loadBank(file);
+    if (ticket !== routeNumber) return;
+    version = file;
+    pack = bank.find((p) => p.id === id);
+    if (!pack) throw Error("Missing world");
+    $("sources").hidden = false;
+    intro();
+  } catch {
+    if (ticket === routeNumber) errorScreen();
+  }
+}
+function errorScreen() {
+  app.innerHTML =
+    '<section class="center"><div class="panel"><h2>Couldn’t open the answer bank</h2><p class="hint">Check the connection to your Krillport server.</p><div class="buttons"><button class="action" id="retry">Retry</button><a href="#">Return to harbor</a></div></div></section>';
+  $("retry").onclick = route;
+}
+async function launch(mode) {
+  const ticket = ++routeNumber,
+    id = pack.id,
+    day = dateKey();
+  const saved = mode === "daily" ? read(runKey(id, day)) : null;
+  try {
+    const file = saved?.version ?? (await currentVersion(day)),
+      bank = await loadBank(file);
+    if (ticket !== routeNumber) return;
+    version = file;
+    pack = bank.find((p) => p.id === id);
+    if (!pack) throw Error();
+    if (mode === "daily") {
+      const key = runKey(id, day);
+      await dailyLock(key, () => {
+        if (ticket !== routeNumber) return;
+        run = read(key) ?? createRun(pack, mode, day, version, Date.now());
+        save(key, run);
+      });
+    } else run = createRun(pack, mode, day, version, Date.now());
+    if (ticket !== routeNumber) return;
+    tone(294);
+    renderRun();
+  } catch {
+    if (ticket === routeNumber) errorScreen();
+  }
+}
+function currentPrompt() {
+  const index =
+    run.phase === "ask"
+      ? run.results.length
+      : Math.max(0, run.results.length - 1);
+  return pack.prompts.find((p) => p.id === run.ids[index]);
+}
+function tierName(score) {
+  return score ? world.tiers[tiers.indexOf(score)] : "Miss";
+}
+function hud() {
+  const index = Math.min(7, run.results.length + (run.phase === "ask" ? 1 : 0));
+  return (
+    '<div class="hud"><div><small>' +
+    escape(run.mode) +
+    " · " +
+    index +
+    "/7</small><b>" +
+    escape(world.name) +
+    '</b></div><div class="steps" aria-hidden="true">' +
+    run.ids
+      .map(
+        (_, i) =>
+          '<i class="' +
+          (i < run.results.length
+            ? "past"
+            : i === run.results.length
+              ? "now"
+              : "") +
+          '"></i>',
+      )
+      .join("") +
+    '</div><div class="distance"><small>' +
+    escape(world.unit) +
+    '</small><b id="distance">' +
+    Math.round(shownProgress * 7000) +
+    "</b></div><div><small>Score</small><b>" +
+    total() +
+    "</b></div></div>"
+  );
+}
+function renderRun() {
+  trip = null;
+  shownProgress = total() / 700;
+  if (run.phase === "done") {
+    recap();
+    return;
+  }
+  if (run.phase === "reveal") {
+    reveal();
+    return;
+  }
+  if (Date.now() >= run.deadline) {
+    submitGuess("");
+    return;
+  }
+  app.innerHTML =
+    '<section class="play">' +
+    hud() +
+    '<div class="question panel"><div class="overline">Prompt ' +
+    (run.results.length + 1) +
+    " of 7</div><h2>" +
+    escape(currentPrompt().text) +
+    '</h2></div><div class="answerbar"><form><span class="clock" id="clock">25</span><input id="guess" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="Your answer…"><button class="action primary">Enter ▸</button></form><div class="timerline" id="timerline"></div></div></section>';
+  app.querySelector("form").onsubmit = (e) => {
+    e.preventDefault();
+    if ($("guess").value.trim()) submitGuess($("guess").value);
+  };
+  $("guess").focus({ preventScroll: true });
+  tickClock();
+}
+function tickClock() {
+  if (run?.phase !== "ask") return;
+  const left = run.deadline - Date.now();
+  if (left <= 0) {
+    submitGuess("");
+    return;
+  }
+  const c = $("clock");
+  if (c) {
+    c.textContent = Math.ceil(left / 1000);
+    $("timerline").style.transform =
+      "scaleX(" + Math.min(1, left / 25000) + ")";
+  }
+}
+async function submitGuess(input) {
+  if (run?.phase !== "ask") return;
+  const prev = total(),
+    submittedAt = Date.now();
+  if (!(await transition((r) => answer(r, pack, input, submittedAt)))) return;
+  if (!run) return;
+  const r = run.results.at(-1);
+  tone(r.score ? 220 + r.score * 3 : 108, 0.18);
+  if (reduced.matches) {
+    renderRun();
+    return;
+  }
+  trip = {
+    start: performance.now(),
+    from: prev / 700,
+    to: total() / 700,
+    points: r.score,
+    duration: r.score ? 1650 : 600,
+  };
+  app.innerHTML =
+    '<section class="play">' +
+    hud() +
+    '<div class="journey"><span>' +
+    escape(r.guess || "Time’s up") +
+    '</span><small id="marker"></small></div></section>';
+}
+function provenance(index) {
+  const p = pack.prompts.find((p) => p.id === run.ids[index]),
+    r = run.results[index];
+  const src = pack.sources.find((s) => s.id === (r.source ?? p.source));
+  const gem = p.answers.find((a) => a.score === 100);
+  modal(
+    "Behind the score",
+    "<p>" +
+      escape(p.text) +
+      "</p><p>" +
+      escape(p.method) +
+      "</p><p>Answer source · " +
+      sourceLink(src) +
+      "</p><p>100-point gem · " +
+      escape(gem?.name) +
+      "</p>" +
+      (run.phase === "done"
+        ? "<details><summary>Browse accepted answers (" +
+          p.answers.length +
+          ")</summary><ul>" +
+          p.answers
+            .toSorted(
+              (a, b) => b.score - a.score || a.name.localeCompare(b.name),
+            )
+            .map((a) => "<li>" + escape(a.name) + " · " + a.score + "</li>")
+            .join("") +
+          "</ul></details>"
+        : ""),
+  );
+}
+function reveal() {
+  const i = run.results.length - 1,
+    r = run.results[i];
+  app.innerHTML =
+    '<section class="play">' +
+    hud() +
+    '<div class="result panel"><div class="overline">' +
+    escape(tierName(r.score)) +
+    "</div><h2>" +
+    escape(r.name || r.guess || (r.timeout ? "Time’s up" : "No answer")) +
+    "</h2><strong>+" +
+    r.score +
+    ' points</strong> <span class="hint">· ' +
+    r.score * 10 +
+    " " +
+    escape(world.unit) +
+    '</span><div class="ladder">' +
+    tiers
+      .map(
+        (s, j) =>
+          '<span class="' +
+          (s === r.score ? "lit" : "") +
+          '">' +
+          escape(world.tiers[j]) +
+          " " +
+          s +
+          "</span>",
+      )
+      .join("") +
+    '</div><div class="buttons"><button id="next" class="action primary">' +
+    (i === 6 ? "See results" : "Continue ▸") +
+    '</button><button id="why" class="small-link">Behind the score</button></div></div></section>';
+  $("why").onclick = () => provenance(i);
+  $("next").onclick = async () => {
+    if (await transition((r) => next(r, Date.now()))) {
+      tone(330);
+      renderRun();
+    }
+  };
+  $("next").focus({ preventScroll: true });
+}
+function recap() {
+  app.innerHTML =
+    '<section class="center"><div class="panel recap"><div class="overline">' +
+    escape(world.name) +
+    " · " +
+    escape(run.mode) +
+    "</div><h2>" +
+    total() +
+    " / 700</h2>" +
+    run.results
+      .map(
+        (r, i) =>
+          '<div class="recap-line"><small>' +
+          escape(pack.prompts.find((p) => p.id === run.ids[i]).text) +
+          "</small><span>" +
+          escape(r.name || r.guess || "Time’s up") +
+          '</span><button data-detail="' +
+          i +
+          '" aria-label="View score details for round ' +
+          (i + 1) +
+          '">+' +
+          r.score +
+          "</button></div>",
+      )
+      .join("") +
+    '<div class="buttons"><button id="again" class="action primary">Play unlimited ∞</button><a href="#" class="action">Harbor</a></div></div></section>';
+  $("again").onclick = () => launch("unlimited");
+  for (const b of app.querySelectorAll("[data-detail]"))
+    b.onclick = () => provenance(Number(b.dataset.detail));
+}
+function frame(t) {
+  if (trip) {
+    const f = Math.min(1, (t - trip.start) / trip.duration);
+    shownProgress = trip.from + (trip.to - trip.from) * (1 - (1 - f) ** 2);
+    const distance = $("distance");
+    if (distance) distance.textContent = Math.round(shownProgress * 7000);
+    const mark = tiers.findLastIndex((x) => x <= trip.points * f);
+    const m = $("marker");
+    if (m)
+      m.parentElement.style.transform =
+        "translateY(" + Math.round((0.5 - f) * 80) + "px)";
+    if (m)
+      m.textContent =
+        mark < 0 ? "· · ·" : world.tiers[mark] + " · " + tiers[mark];
+    if (f >= 1) {
+      trip = null;
+      renderRun();
+    }
+  }
+  if (t - lastFrame >= (reduced.matches ? 300 : 60)) {
+    drawScene(
+      canvas,
+      world ? location.hash.slice(1) : "harbor",
+      shownProgress,
+      reduced.matches ? 0 : t / 1000,
+    );
+    lastFrame = t;
+  }
+  requestAnimationFrame(frame);
+}
+window.addEventListener("storage", (e) => {
+  if (
+    run?.mode === "daily" &&
+    e.key === runKey(run.world, run.day) &&
+    e.newValue
+  ) {
+    const v = read(e.key);
+    if (
+      v?.version === version &&
+      (v.phase !== run.phase ||
+        v.results.length !== run.results.length ||
+        v.deadline !== run.deadline)
+    ) {
+      run = v;
+      renderRun();
+    }
+  }
+});
+window.addEventListener("hashchange", route);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) tickClock();
+});
+setInterval(tickClock, 125);
+route();
+requestAnimationFrame(frame);

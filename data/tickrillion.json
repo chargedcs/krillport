@@ -1,0 +1,4833 @@
+{
+  "id": "tickrillion",
+  "sources": [
+    {
+      "id": "cs-items",
+      "name": "ByMykel · Counter-Strike 2 item catalogue",
+      "url": "https://bymykel.com/CSGO-API/"
+    },
+    {
+      "id": "copenhagen",
+      "name": "HLTV · PGL Major Copenhagen 2024 map statistics",
+      "url": "https://www.hltv.org/stats/maps?event=7148"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "collections",
+      "text": "Name a CS2 item collection.",
+      "source": "cs-items",
+      "method": "The gem is The Norse Collection. Familiar competitive staples and iconic names receive lower editorial tiers; other catalogue entries begin at 30 until reviewed.",
+      "answers": [
+        {
+          "name": "The Huntsman Collection",
+          "score": 30
+        },
+        {
+          "name": "The Arms Deal Collection",
+          "score": 30
+        },
+        {
+          "name": "The eSports 2013 Collection",
+          "score": 30
+        },
+        {
+          "name": "The Bravo Collection",
+          "score": 60
+        },
+        {
+          "name": "The Arms Deal 2 Collection",
+          "score": 30
+        },
+        {
+          "name": "The eSports 2013 Winter Collection",
+          "score": 30
+        },
+        {
+          "name": "The Winter Offensive Collection",
+          "score": 30
+        },
+        {
+          "name": "The Arms Deal 3 Collection",
+          "score": 30
+        },
+        {
+          "name": "The Phoenix Collection",
+          "score": 30
+        },
+        {
+          "name": "The Breakout Collection",
+          "score": 30
+        },
+        {
+          "name": "The eSports 2014 Summer Collection",
+          "score": 30
+        },
+        {
+          "name": "The Vanguard Collection",
+          "score": 30
+        },
+        {
+          "name": "The Chroma Collection",
+          "score": 30
+        },
+        {
+          "name": "The Chroma 2 Collection",
+          "score": 30
+        },
+        {
+          "name": "The Dust Collection",
+          "score": 30
+        },
+        {
+          "name": "The Aztec Collection",
+          "score": 30
+        },
+        {
+          "name": "The Vertigo Collection",
+          "score": 30
+        },
+        {
+          "name": "The Inferno Collection",
+          "score": 30
+        },
+        {
+          "name": "The Militia Collection",
+          "score": 30
+        },
+        {
+          "name": "The Nuke Collection",
+          "score": 30
+        },
+        {
+          "name": "The Office Collection",
+          "score": 30
+        },
+        {
+          "name": "The Assault Collection",
+          "score": 30
+        },
+        {
+          "name": "The Alpha Collection",
+          "score": 30
+        },
+        {
+          "name": "The Dust 2 Collection",
+          "score": 10
+        },
+        {
+          "name": "The Train Collection",
+          "score": 30
+        },
+        {
+          "name": "The Mirage Collection",
+          "score": 10
+        },
+        {
+          "name": "The Italy Collection",
+          "score": 30
+        },
+        {
+          "name": "The Lake Collection",
+          "score": 30
+        },
+        {
+          "name": "The Safehouse Collection",
+          "score": 30
+        },
+        {
+          "name": "The Bank Collection",
+          "score": 30
+        },
+        {
+          "name": "The Overpass Collection",
+          "score": 30
+        },
+        {
+          "name": "The Cobblestone Collection",
+          "score": 30
+        },
+        {
+          "name": "The Baggage Collection",
+          "score": 85
+        },
+        {
+          "name": "The Cache Collection",
+          "score": 30
+        },
+        {
+          "name": "The Gods and Monsters Collection",
+          "score": 30
+        },
+        {
+          "name": "The Chop Shop Collection",
+          "score": 30
+        },
+        {
+          "name": "The Rising Sun Collection",
+          "score": 60
+        },
+        {
+          "name": "The Falchion Collection",
+          "score": 30
+        },
+        {
+          "name": "The Shadow Collection",
+          "score": 30
+        },
+        {
+          "name": "The Revolver Case Collection",
+          "score": 30
+        },
+        {
+          "name": "The Wildfire Collection",
+          "score": 30
+        },
+        {
+          "name": "The 2018 Nuke Collection",
+          "score": 30
+        },
+        {
+          "name": "The 2018 Inferno Collection",
+          "score": 30
+        },
+        {
+          "name": "The X-Ray Collection",
+          "score": 30
+        },
+        {
+          "name": "The Chroma 3 Collection",
+          "score": 30
+        },
+        {
+          "name": "The Gamma Collection",
+          "score": 30
+        },
+        {
+          "name": "The Gamma 2 Collection",
+          "score": 30
+        },
+        {
+          "name": "The Glove Collection",
+          "score": 30
+        },
+        {
+          "name": "The Spectrum Collection",
+          "score": 30
+        },
+        {
+          "name": "The Operation Hydra Collection",
+          "score": 30
+        },
+        {
+          "name": "The Spectrum 2 Collection",
+          "score": 30
+        },
+        {
+          "name": "The Blacksite Collection",
+          "score": 30
+        },
+        {
+          "name": "The Clutch Collection",
+          "score": 30
+        },
+        {
+          "name": "The Horizon Collection",
+          "score": 30
+        },
+        {
+          "name": "The St. Marc Collection",
+          "score": 30
+        },
+        {
+          "name": "The Canals Collection",
+          "score": 30
+        },
+        {
+          "name": "The Norse Collection",
+          "score": 100
+        },
+        {
+          "name": "Shattered Web Agents",
+          "score": 30
+        },
+        {
+          "name": "Broken Fang Agents",
+          "score": 30
+        },
+        {
+          "name": "Operation Riptide Agents",
+          "score": 30
+        },
+        {
+          "name": "The Danger Zone Collection",
+          "score": 30
+        },
+        {
+          "name": "The Prisma Collection",
+          "score": 30
+        },
+        {
+          "name": "The Shattered Web Collection",
+          "score": 30
+        },
+        {
+          "name": "The CS20 Collection",
+          "score": 30
+        },
+        {
+          "name": "The 2021 Dust 2 Collection",
+          "score": 30
+        },
+        {
+          "name": "The 2021 Mirage Collection",
+          "score": 30
+        },
+        {
+          "name": "The Prisma 2 Collection",
+          "score": 30
+        },
+        {
+          "name": "The Fracture Collection",
+          "score": 30
+        },
+        {
+          "name": "The Operation Broken Fang Collection",
+          "score": 30
+        },
+        {
+          "name": "The Control Collection",
+          "score": 30
+        },
+        {
+          "name": "The Havoc Collection",
+          "score": 30
+        },
+        {
+          "name": "The Ancient Collection",
+          "score": 30
+        },
+        {
+          "name": "The Snakebite Collection",
+          "score": 30
+        },
+        {
+          "name": "The 2021 Train Collection",
+          "score": 30
+        },
+        {
+          "name": "The 2021 Vertigo Collection",
+          "score": 30
+        },
+        {
+          "name": "The Anubis Collection",
+          "score": 30
+        },
+        {
+          "name": "The Operation Riptide Collection",
+          "score": 30
+        },
+        {
+          "name": "The Dreams & Nightmares Collection",
+          "score": 30
+        },
+        {
+          "name": "The Recoil Collection",
+          "score": 30
+        },
+        {
+          "name": "The Revolution Collection",
+          "score": 30
+        },
+        {
+          "name": "The Kilowatt Collection",
+          "score": 30
+        },
+        {
+          "name": "The Gallery Collection",
+          "score": 30
+        },
+        {
+          "name": "The Fever Collection",
+          "score": 30
+        },
+        {
+          "name": "The Arabesque Collection",
+          "score": 30
+        },
+        {
+          "name": "The Genesis Collection",
+          "score": 30
+        },
+        {
+          "name": "The Dead Hand Collection",
+          "score": 30
+        },
+        {
+          "name": "The Graphic Design Collection",
+          "score": 30
+        },
+        {
+          "name": "The Overpass 2024 Collection",
+          "score": 30
+        },
+        {
+          "name": "The Sport & Field Collection",
+          "score": 30
+        },
+        {
+          "name": "The Spy Tech Collection",
+          "score": 30
+        },
+        {
+          "name": "The Achroma Collection",
+          "score": 30
+        },
+        {
+          "name": "The Ascent Collection",
+          "score": 30
+        },
+        {
+          "name": "The Harlequin Collection",
+          "score": 30
+        },
+        {
+          "name": "The Boreal Collection",
+          "score": 30
+        },
+        {
+          "name": "The Radiant Collection",
+          "score": 30
+        },
+        {
+          "name": "The Train 2025 Collection",
+          "score": 30
+        },
+        {
+          "name": "Limited Edition Item",
+          "score": 30
+        },
+        {
+          "name": "Auto Racing Sticker Collection",
+          "score": 30
+        },
+        {
+          "name": "2025 Community Sticker Collection",
+          "score": 30
+        },
+        {
+          "name": "Fruits And Veggies Sticker Collection",
+          "score": 30
+        },
+        {
+          "name": "Dr Boom Charm Collection",
+          "score": 30
+        },
+        {
+          "name": "Missing Link Charm Collection",
+          "score": 30
+        },
+        {
+          "name": "Missing Link Community Charm Collection",
+          "score": 30
+        },
+        {
+          "name": "Small Arms Charm Collection",
+          "score": 30
+        },
+        {
+          "name": "Elemental Craft Sticker Pack",
+          "score": 30
+        },
+        {
+          "name": "Character Craft Sticker Pack",
+          "score": 30
+        },
+        {
+          "name": "Sugarface 2 Sticker Collection",
+          "score": 30
+        },
+        {
+          "name": "CS:GO Graffiti #3 Collection",
+          "score": 30
+        },
+        {
+          "name": "Trolling Graffiti Collection",
+          "score": 30
+        },
+        {
+          "name": "CS:GO Graffiti #2 Collection",
+          "score": 30
+        }
+      ]
+    },
+    {
+      "id": "pistols",
+      "text": "Name a base item in the CS2 catalogue’s Pistols category.",
+      "source": "cs-items",
+      "method": "The gem is R8 Revolver. Familiar competitive staples and iconic names receive lower editorial tiers; other catalogue entries begin at 30 until reviewed.",
+      "answers": [
+        {
+          "name": "Desert Eagle",
+          "score": 10,
+          "aliases": [
+            "deagle"
+          ]
+        },
+        {
+          "name": "Dual Berettas",
+          "score": 60,
+          "aliases": [
+            "dualies"
+          ]
+        },
+        {
+          "name": "Five-SeveN",
+          "score": 30
+        },
+        {
+          "name": "Glock-18",
+          "score": 10
+        },
+        {
+          "name": "Tec-9",
+          "score": 60
+        },
+        {
+          "name": "P2000",
+          "score": 85
+        },
+        {
+          "name": "P250",
+          "score": 30
+        },
+        {
+          "name": "USP-S",
+          "score": 10
+        },
+        {
+          "name": "CZ75-Auto",
+          "score": 30
+        },
+        {
+          "name": "R8 Revolver",
+          "score": 100,
+          "aliases": [
+            "R8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smgs",
+      "text": "Name a base item in the CS2 catalogue’s SMGs category.",
+      "source": "cs-items",
+      "method": "The gem is PP-Bizon. Familiar competitive staples and iconic names receive lower editorial tiers; other catalogue entries begin at 30 until reviewed.",
+      "answers": [
+        {
+          "name": "MAC-10",
+          "score": 10
+        },
+        {
+          "name": "P90",
+          "score": 30
+        },
+        {
+          "name": "MP5-SD",
+          "score": 85
+        },
+        {
+          "name": "UMP-45",
+          "score": 60
+        },
+        {
+          "name": "PP-Bizon",
+          "score": 100,
+          "aliases": [
+            "Bizon"
+          ]
+        },
+        {
+          "name": "MP7",
+          "score": 60
+        },
+        {
+          "name": "MP9",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "id": "rifles",
+      "text": "Name a base item in the CS2 catalogue’s Rifles category.",
+      "source": "cs-items",
+      "method": "The gem is SG 553. Familiar competitive staples and iconic names receive lower editorial tiers; other catalogue entries begin at 30 until reviewed.",
+      "answers": [
+        {
+          "name": "AK-47",
+          "score": 10
+        },
+        {
+          "name": "AUG",
+          "score": 60
+        },
+        {
+          "name": "AWP",
+          "score": 10
+        },
+        {
+          "name": "FAMAS",
+          "score": 30
+        },
+        {
+          "name": "G3SG1",
+          "score": 85
+        },
+        {
+          "name": "Galil AR",
+          "score": 30
+        },
+        {
+          "name": "M4A4",
+          "score": 10
+        },
+        {
+          "name": "SCAR-20",
+          "score": 60
+        },
+        {
+          "name": "SG 553",
+          "score": 100,
+          "aliases": [
+            "Krieg"
+          ]
+        },
+        {
+          "name": "SSG 08",
+          "score": 30
+        },
+        {
+          "name": "M4A1-S",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "id": "major-maps",
+      "text": "Name a map in the 2024 Copenhagen Major map pool.",
+      "source": "copenhagen",
+      "method": "The gem is Overpass. Familiar competitive staples and iconic names receive lower editorial tiers; other catalogue entries begin at 30 until reviewed.",
+      "answers": [
+        {
+          "name": "Mirage",
+          "score": 10
+        },
+        {
+          "name": "Inferno",
+          "score": 10
+        },
+        {
+          "name": "Nuke",
+          "score": 30
+        },
+        {
+          "name": "Overpass",
+          "score": 100
+        },
+        {
+          "name": "Vertigo",
+          "score": 85
+        },
+        {
+          "name": "Ancient",
+          "score": 60
+        },
+        {
+          "name": "Anubis",
+          "score": 60
+        }
+      ]
+    },
+    {
+      "id": "music-kits",
+      "text": "Name a CS2 music kit listed in the English item catalogue.",
+      "source": "cs-items",
+      "method": "Reviewed familiar names earn 10 and selected deep cuts earn 85. Other catalogue entries start at 30 pending individual review. The editorial gem is The Verkkars, EZ4ENCE.",
+      "answers": [
+        {
+          "name": "Valve, Counter-Strike 2",
+          "score": 10,
+          "aliases": [
+            "Counter-Strike 2"
+          ]
+        },
+        {
+          "name": "Valve, CS:GO",
+          "score": 10,
+          "aliases": [
+            "CS:GO"
+          ]
+        },
+        {
+          "name": "Daniel Sadowski, Crimson Assault",
+          "score": 30,
+          "aliases": [
+            "Crimson Assault"
+          ]
+        },
+        {
+          "name": "Noisia, Sharpened",
+          "score": 30,
+          "aliases": [
+            "Sharpened"
+          ]
+        },
+        {
+          "name": "Robert Allaire, Insurgency",
+          "score": 30,
+          "aliases": [
+            "Insurgency"
+          ]
+        },
+        {
+          "name": "Sean Murray, A*D*8",
+          "score": 30,
+          "aliases": [
+            "A*D*8"
+          ]
+        },
+        {
+          "name": "Feed Me, High Noon",
+          "score": 30,
+          "aliases": [
+            "High Noon"
+          ]
+        },
+        {
+          "name": "Dren, Death's Head Demolition",
+          "score": 30,
+          "aliases": [
+            "Death's Head Demolition"
+          ]
+        },
+        {
+          "name": "Austin Wintory, Desert Fire",
+          "score": 30,
+          "aliases": [
+            "Desert Fire"
+          ]
+        },
+        {
+          "name": "Sasha, LNOE",
+          "score": 30,
+          "aliases": [
+            "LNOE"
+          ]
+        },
+        {
+          "name": "Skog, Metal",
+          "score": 30,
+          "aliases": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Midnight Riders, All I Want for Christmas",
+          "score": 85,
+          "aliases": [
+            "All I Want for Christmas"
+          ]
+        },
+        {
+          "name": "Matt Lange, IsoRhythm",
+          "score": 30,
+          "aliases": [
+            "IsoRhythm"
+          ]
+        },
+        {
+          "name": "Mateo Messina, For No Mankind",
+          "score": 30,
+          "aliases": [
+            "For No Mankind"
+          ]
+        },
+        {
+          "name": "Various Artists, Hotline Miami",
+          "score": 85,
+          "aliases": [
+            "Hotline Miami"
+          ]
+        },
+        {
+          "name": "Daniel Sadowski, Total Domination",
+          "score": 30,
+          "aliases": [
+            "Total Domination"
+          ]
+        },
+        {
+          "name": "Damjan Mravunac, The Talos Principle",
+          "score": 30,
+          "aliases": [
+            "The Talos Principle"
+          ]
+        },
+        {
+          "name": "Proxy, Battlepack",
+          "score": 30,
+          "aliases": [
+            "Battlepack"
+          ]
+        },
+        {
+          "name": "Ki:Theory, MOLOTOV",
+          "score": 30,
+          "aliases": [
+            "MOLOTOV"
+          ]
+        },
+        {
+          "name": "Troels Folmann, Uber Blasto Phone",
+          "score": 30,
+          "aliases": [
+            "Uber Blasto Phone"
+          ]
+        },
+        {
+          "name": "Kelly Bailey, Hazardous Environments",
+          "score": 30,
+          "aliases": [
+            "Hazardous Environments"
+          ]
+        },
+        {
+          "name": "Skog, II-Headshot",
+          "score": 30,
+          "aliases": [
+            "II-Headshot"
+          ]
+        },
+        {
+          "name": "Daniel Sadowski, The 8-Bit Kit",
+          "score": 30,
+          "aliases": [
+            "The 8-Bit Kit"
+          ]
+        },
+        {
+          "name": "AWOLNATION, I Am",
+          "score": 30,
+          "aliases": [
+            "I Am"
+          ]
+        },
+        {
+          "name": "Mord Fustang, Diamonds",
+          "score": 30,
+          "aliases": [
+            "Diamonds"
+          ]
+        },
+        {
+          "name": "Michael Bross, Invasion!",
+          "score": 30,
+          "aliases": [
+            "Invasion!"
+          ]
+        },
+        {
+          "name": "Ian Hultquist, Lion's Mouth",
+          "score": 30,
+          "aliases": [
+            "Lion's Mouth"
+          ]
+        },
+        {
+          "name": "New Beat Fund, Sponge Fingerz",
+          "score": 30,
+          "aliases": [
+            "Sponge Fingerz"
+          ]
+        },
+        {
+          "name": "Beartooth, Disgusting",
+          "score": 30,
+          "aliases": [
+            "Disgusting"
+          ]
+        },
+        {
+          "name": "Lennie Moore, Java Havana Funkaloo",
+          "score": 30,
+          "aliases": [
+            "Java Havana Funkaloo"
+          ]
+        },
+        {
+          "name": "Darude, Moments CS:GO",
+          "score": 30,
+          "aliases": [
+            "Moments CS:GO"
+          ]
+        },
+        {
+          "name": "Beartooth, Aggressive",
+          "score": 30,
+          "aliases": [
+            "Aggressive"
+          ]
+        },
+        {
+          "name": "Blitz Kids, The Good Youth",
+          "score": 30,
+          "aliases": [
+            "The Good Youth"
+          ]
+        },
+        {
+          "name": "Hundredth, FREE",
+          "score": 30,
+          "aliases": [
+            "FREE"
+          ]
+        },
+        {
+          "name": "Neck Deep, Life's Not Out To Get You",
+          "score": 30,
+          "aliases": [
+            "Life's Not Out To Get You"
+          ]
+        },
+        {
+          "name": "Roam, Backbone",
+          "score": 30,
+          "aliases": [
+            "Backbone"
+          ]
+        },
+        {
+          "name": "Twin Atlantic, GLA",
+          "score": 30,
+          "aliases": [
+            "GLA"
+          ]
+        },
+        {
+          "name": "Skog, III-Arena",
+          "score": 30,
+          "aliases": [
+            "III-Arena"
+          ]
+        },
+        {
+          "name": "The Verkkars, EZ4ENCE",
+          "score": 100,
+          "aliases": [
+            "EZ4ENCE"
+          ]
+        },
+        {
+          "name": "Halo, The Master Chief Collection",
+          "score": 85,
+          "aliases": [
+            "The Master Chief Collection"
+          ]
+        },
+        {
+          "name": "Scarlxrd: King, Scar",
+          "score": 30,
+          "aliases": [
+            "Scar"
+          ]
+        },
+        {
+          "name": "Half-Life: Alyx, Anti-Citizen",
+          "score": 30,
+          "aliases": [
+            "Anti-Citizen"
+          ]
+        },
+        {
+          "name": "Austin Wintory, Bachram",
+          "score": 30,
+          "aliases": [
+            "Bachram"
+          ]
+        },
+        {
+          "name": "Dren, Gunman Taco Truck",
+          "score": 30,
+          "aliases": [
+            "Gunman Taco Truck"
+          ]
+        },
+        {
+          "name": "Daniel Sadowski, Eye of the Dragon",
+          "score": 30,
+          "aliases": [
+            "Eye of the Dragon"
+          ]
+        },
+        {
+          "name": "Tree Adams and Ben Bromfield, M.U.D.D. FORCE",
+          "score": 30,
+          "aliases": [
+            "M.U.D.D. FORCE"
+          ]
+        },
+        {
+          "name": "Tim Huling, Neo Noir",
+          "score": 30,
+          "aliases": [
+            "Neo Noir"
+          ]
+        },
+        {
+          "name": "Sam Marshall, Bodacious",
+          "score": 30,
+          "aliases": [
+            "Bodacious"
+          ]
+        },
+        {
+          "name": "Matt Levine, Drifter",
+          "score": 30,
+          "aliases": [
+            "Drifter"
+          ]
+        },
+        {
+          "name": "Amon Tobin, All for Dust",
+          "score": 30,
+          "aliases": [
+            "All for Dust"
+          ]
+        },
+        {
+          "name": "Darren Korb, Hades Music Kit",
+          "score": 30,
+          "aliases": [
+            "Hades Music Kit"
+          ]
+        },
+        {
+          "name": "Neck Deep, The Lowlife Pack",
+          "score": 30,
+          "aliases": [
+            "The Lowlife Pack"
+          ]
+        },
+        {
+          "name": "Scarlxrd, CHAIN$AW.LXADXUT.",
+          "score": 30,
+          "aliases": [
+            "CHAIN$AW.LXADXUT."
+          ]
+        },
+        {
+          "name": "Austin Wintory, Mocha Petal",
+          "score": 30,
+          "aliases": [
+            "Mocha Petal"
+          ]
+        },
+        {
+          "name": "Chipzel, ~Yellow Magic~",
+          "score": 30,
+          "aliases": [
+            "~Yellow Magic~"
+          ]
+        },
+        {
+          "name": "Freaky DNA, Vici",
+          "score": 30,
+          "aliases": [
+            "Vici"
+          ]
+        },
+        {
+          "name": "Jesse Harlin, Astro Bellum",
+          "score": 30,
+          "aliases": [
+            "Astro Bellum"
+          ]
+        },
+        {
+          "name": "Laura Shigihara: Work Hard, Play Hard",
+          "score": 30,
+          "aliases": [
+            "Play Hard"
+          ]
+        },
+        {
+          "name": "Sarah Schachner, KOLIBRI",
+          "score": 30,
+          "aliases": [
+            "KOLIBRI"
+          ]
+        },
+        {
+          "name": "bbno$, u mad!",
+          "score": 30,
+          "aliases": [
+            "u mad!"
+          ]
+        },
+        {
+          "name": "The Verkkars & n0thing, Flashbang Dance",
+          "score": 30,
+          "aliases": [
+            "Flashbang Dance"
+          ]
+        },
+        {
+          "name": "3kliksphilip, Heading for the Source",
+          "score": 30,
+          "aliases": [
+            "Heading for the Source"
+          ]
+        },
+        {
+          "name": "Humanity's Last Breath, Void",
+          "score": 30,
+          "aliases": [
+            "Void"
+          ]
+        },
+        {
+          "name": "Juelz, Shooters",
+          "score": 30,
+          "aliases": [
+            "Shooters"
+          ]
+        },
+        {
+          "name": "Knock2, dashstar*",
+          "score": 30,
+          "aliases": [
+            "dashstar*"
+          ]
+        },
+        {
+          "name": "Meechy Darko, Gothic Luxury",
+          "score": 30,
+          "aliases": [
+            "Gothic Luxury"
+          ]
+        },
+        {
+          "name": "Sullivan King, Lock Me Up",
+          "score": 85,
+          "aliases": [
+            "Lock Me Up"
+          ]
+        },
+        {
+          "name": "Perfect World, 花脸 Hua Lian",
+          "score": 30,
+          "aliases": [
+            "花脸 Hua Lian"
+          ]
+        },
+        {
+          "name": "Denzel Curry, ULTIMATE",
+          "score": 30,
+          "aliases": [
+            "ULTIMATE"
+          ]
+        },
+        {
+          "name": "DRYDEN, Feel The Power",
+          "score": 30,
+          "aliases": [
+            "Feel The Power"
+          ]
+        },
+        {
+          "name": "ISOxo, inhuman",
+          "score": 30,
+          "aliases": [
+            "inhuman"
+          ]
+        },
+        {
+          "name": "KILL SCRIPT, All Night",
+          "score": 30,
+          "aliases": [
+            "All Night"
+          ]
+        },
+        {
+          "name": "Knock2, Make U SWEAT!",
+          "score": 30,
+          "aliases": [
+            "Make U SWEAT!"
+          ]
+        },
+        {
+          "name": "Rad Cat, Reason",
+          "score": 30,
+          "aliases": [
+            "Reason"
+          ]
+        },
+        {
+          "name": "TWERL, Ekko & Sidetrack, Under Bright Lights",
+          "score": 30,
+          "aliases": [
+            "Ekko & Sidetrack, Under Bright Lights"
+          ]
+        },
+        {
+          "name": "TWERL and Ekko & Sidetrack, Under Bright Lights",
+          "score": 30,
+          "aliases": [
+            "Under Bright Lights"
+          ]
+        },
+        {
+          "name": "Austin Wintory, The Devil Went Clubbing In Georgia",
+          "score": 30,
+          "aliases": [
+            "The Devil Went Clubbing In Georgia"
+          ]
+        },
+        {
+          "name": "Ben Bromfield, Rabbit Hole",
+          "score": 30,
+          "aliases": [
+            "Rabbit Hole"
+          ]
+        },
+        {
+          "name": "Daniel Sadowski, Dead Shot",
+          "score": 30,
+          "aliases": [
+            "Dead Shot"
+          ]
+        },
+        {
+          "name": "Dren McDonald, Coffee! Kofe! Kahveh!",
+          "score": 30,
+          "aliases": [
+            "Coffee! Kofe! Kahveh!"
+          ]
+        },
+        {
+          "name": "Matt Levine, Agency",
+          "score": 30,
+          "aliases": [
+            "Agency"
+          ]
+        },
+        {
+          "name": "Sam Marshall, Clutch",
+          "score": 30,
+          "aliases": [
+            "Clutch"
+          ]
+        },
+        {
+          "name": "Tim Huling, Devil's Paintbrush",
+          "score": 30,
+          "aliases": [
+            "Devil's Paintbrush"
+          ]
+        },
+        {
+          "name": "Tree Adams, Seventh Moon",
+          "score": 30,
+          "aliases": [
+            "Seventh Moon"
+          ]
+        },
+        {
+          "name": "Perfect World, Ay Hey",
+          "score": 30,
+          "aliases": [
+            "Ay Hey"
+          ]
+        },
+        {
+          "name": "Adam Beyer, Red Room",
+          "score": 30,
+          "aliases": [
+            "Red Room"
+          ]
+        },
+        {
+          "name": "Ghost, Skeletá",
+          "score": 30,
+          "aliases": [
+            "Skeletá"
+          ]
+        },
+        {
+          "name": "HEALTH, RAT WARS",
+          "score": 30,
+          "aliases": [
+            "RAT WARS"
+          ]
+        },
+        {
+          "name": "James and the Cold Gun, Chewing Glass",
+          "score": 30,
+          "aliases": [
+            "Chewing Glass"
+          ]
+        },
+        {
+          "name": "Jonathan Young, Starship Velociraptor",
+          "score": 30,
+          "aliases": [
+            "Starship Velociraptor"
+          ]
+        },
+        {
+          "name": "Juelz, Floorspace",
+          "score": 30,
+          "aliases": [
+            "Floorspace"
+          ]
+        },
+        {
+          "name": "Killer Mike, MICHAEL",
+          "score": 30,
+          "aliases": [
+            "MICHAEL"
+          ]
+        },
+        {
+          "name": "PVRIS, Evergreen",
+          "score": 30,
+          "aliases": [
+            "Evergreen"
+          ]
+        },
+        {
+          "name": "Selective Response, No Love Only Pleasure",
+          "score": 30,
+          "aliases": [
+            "No Love Only Pleasure"
+          ]
+        },
+        {
+          "name": "Tigercub, The Perfume of Decay",
+          "score": 30,
+          "aliases": [
+            "The Perfume of Decay"
+          ]
+        },
+        {
+          "name": "ALRT, DOPAMINE HIT",
+          "score": 30,
+          "aliases": [
+            "DOPAMINE HIT"
+          ]
+        },
+        {
+          "name": "Altare, Change My Mind",
+          "score": 30,
+          "aliases": [
+            "Change My Mind"
+          ]
+        },
+        {
+          "name": "borne, Give It To Me",
+          "score": 30,
+          "aliases": [
+            "Give It To Me"
+          ]
+        },
+        {
+          "name": "Pirapus, EVERYNITE",
+          "score": 30,
+          "aliases": [
+            "EVERYNITE"
+          ]
+        },
+        {
+          "name": "Repiet & Julia Kleijn, On And On",
+          "score": 30,
+          "aliases": [
+            "On And On"
+          ]
+        },
+        {
+          "name": "ShockOne, Voices",
+          "score": 30,
+          "aliases": [
+            "Voices"
+          ]
+        },
+        {
+          "name": "Starjunk 95, Industrial Sunset Memories",
+          "score": 30,
+          "aliases": [
+            "Industrial Sunset Memories"
+          ]
+        },
+        {
+          "name": "ALLEYCVT & LEVEL UP, BELIEVE",
+          "score": 30,
+          "aliases": [
+            "BELIEVE"
+          ]
+        },
+        {
+          "name": "Arcando & Pirapus, Ultrasound",
+          "score": 30,
+          "aliases": [
+            "Ultrasound"
+          ]
+        },
+        {
+          "name": "DJ DIESEL & Hairitage, BANG YOUR HEAD",
+          "score": 30,
+          "aliases": [
+            "BANG YOUR HEAD"
+          ]
+        },
+        {
+          "name": "F.O.O.L, Criminals",
+          "score": 30,
+          "aliases": [
+            "Criminals"
+          ]
+        },
+        {
+          "name": "Noisestorm, Crab Rave",
+          "score": 30,
+          "aliases": [
+            "Crab Rave"
+          ]
+        },
+        {
+          "name": "Pegboard Nerds, Disconnected",
+          "score": 30,
+          "aliases": [
+            "Disconnected"
+          ]
+        },
+        {
+          "name": "Tristam & Braken, Flight",
+          "score": 30,
+          "aliases": [
+            "Flight"
+          ]
+        },
+        {
+          "name": "Vicetone & Cozi Zuehlsdorff, Nevada",
+          "score": 30,
+          "aliases": [
+            "Nevada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "text": "Name a CS2 agent listed in the English item catalogue.",
+      "source": "cs-items",
+      "method": "Reviewed familiar names earn 10 and selected deep cuts earn 85. Other catalogue entries start at 30 pending individual review. The editorial gem is Sir Bloody Miami Darryl | The Professionals.",
+      "answers": [
+        {
+          "name": "Bloody Darryl The Strapped | The Professionals",
+          "score": 30,
+          "aliases": [
+            "Bloody Darryl The Strapped"
+          ]
+        },
+        {
+          "name": "'Blueberries' Buckshot | NSWC SEAL",
+          "score": 30,
+          "aliases": [
+            "'Blueberries' Buckshot"
+          ]
+        },
+        {
+          "name": "'Two Times' McCoy | TACP Cavalry",
+          "score": 30
+        },
+        {
+          "name": "Cmdr. Mae 'Dead Cold' Jamison | SWAT",
+          "score": 30,
+          "aliases": [
+            "Cmdr. Mae 'Dead Cold' Jamison"
+          ]
+        },
+        {
+          "name": "1st Lieutenant Farlow | SWAT",
+          "score": 85,
+          "aliases": [
+            "1st Lieutenant Farlow"
+          ]
+        },
+        {
+          "name": "John 'Van Healen' Kask | SWAT",
+          "score": 30,
+          "aliases": [
+            "John 'Van Healen' Kask"
+          ]
+        },
+        {
+          "name": "Bio-Haz Specialist | SWAT",
+          "score": 30,
+          "aliases": [
+            "Bio-Haz Specialist"
+          ]
+        },
+        {
+          "name": "Sergeant Bombson | SWAT",
+          "score": 30,
+          "aliases": [
+            "Sergeant Bombson"
+          ]
+        },
+        {
+          "name": "Chem-Haz Specialist | SWAT",
+          "score": 30,
+          "aliases": [
+            "Chem-Haz Specialist"
+          ]
+        },
+        {
+          "name": "Rezan the Redshirt | Sabre",
+          "score": 30,
+          "aliases": [
+            "Rezan the Redshirt"
+          ]
+        },
+        {
+          "name": "Sir Bloody Miami Darryl | The Professionals",
+          "score": 100,
+          "aliases": [
+            "Sir Bloody Miami Darryl"
+          ]
+        },
+        {
+          "name": "Safecracker Voltzmann | The Professionals",
+          "score": 30,
+          "aliases": [
+            "Safecracker Voltzmann"
+          ]
+        },
+        {
+          "name": "Little Kev | The Professionals",
+          "score": 30,
+          "aliases": [
+            "Little Kev"
+          ]
+        },
+        {
+          "name": "Getaway Sally | The Professionals",
+          "score": 85,
+          "aliases": [
+            "Getaway Sally"
+          ]
+        },
+        {
+          "name": "Number K | The Professionals",
+          "score": 30,
+          "aliases": [
+            "Number K"
+          ]
+        },
+        {
+          "name": "Sir Bloody Silent Darryl | The Professionals",
+          "score": 30,
+          "aliases": [
+            "Sir Bloody Silent Darryl"
+          ]
+        },
+        {
+          "name": "Sir Bloody Skullhead Darryl | The Professionals",
+          "score": 30,
+          "aliases": [
+            "Sir Bloody Skullhead Darryl"
+          ]
+        },
+        {
+          "name": "Sir Bloody Darryl Royale | The Professionals",
+          "score": 30,
+          "aliases": [
+            "Sir Bloody Darryl Royale"
+          ]
+        },
+        {
+          "name": "Sir Bloody Loudmouth Darryl | The Professionals",
+          "score": 30,
+          "aliases": [
+            "Sir Bloody Loudmouth Darryl"
+          ]
+        },
+        {
+          "name": "Sous-Lieutenant Medic | Gendarmerie Nationale",
+          "score": 85,
+          "aliases": [
+            "Sous-Lieutenant Medic"
+          ]
+        },
+        {
+          "name": "Chem-Haz Capitaine | Gendarmerie Nationale",
+          "score": 30,
+          "aliases": [
+            "Chem-Haz Capitaine"
+          ]
+        },
+        {
+          "name": "Chef d'Escadron Rouchard | Gendarmerie Nationale",
+          "score": 30,
+          "aliases": [
+            "Chef d'Escadron Rouchard"
+          ]
+        },
+        {
+          "name": "Aspirant | Gendarmerie Nationale",
+          "score": 30,
+          "aliases": [
+            "Aspirant"
+          ]
+        },
+        {
+          "name": "Officer Jacques Beltram | Gendarmerie Nationale",
+          "score": 30,
+          "aliases": [
+            "Officer Jacques Beltram"
+          ]
+        },
+        {
+          "name": "Lieutenant 'Tree Hugger' Farlow | SWAT",
+          "score": 85,
+          "aliases": [
+            "Lieutenant 'Tree Hugger' Farlow"
+          ]
+        },
+        {
+          "name": "Cmdr. Davida 'Goggles' Fernandez | SEAL Frogman",
+          "score": 30,
+          "aliases": [
+            "Cmdr. Davida 'Goggles' Fernandez"
+          ]
+        },
+        {
+          "name": "Cmdr. Frank 'Wet Sox' Baroud | SEAL Frogman",
+          "score": 30,
+          "aliases": [
+            "Cmdr. Frank 'Wet Sox' Baroud"
+          ]
+        },
+        {
+          "name": "Lieutenant Rex Krikey | SEAL Frogman",
+          "score": 85,
+          "aliases": [
+            "Lieutenant Rex Krikey"
+          ]
+        },
+        {
+          "name": "Elite Trapper Solman | Guerrilla Warfare",
+          "score": 85,
+          "aliases": [
+            "Elite Trapper Solman"
+          ]
+        },
+        {
+          "name": "Crasswater The Forgotten | Guerrilla Warfare",
+          "score": 30,
+          "aliases": [
+            "Crasswater The Forgotten"
+          ]
+        },
+        {
+          "name": "Arno The Overgrown | Guerrilla Warfare",
+          "score": 30,
+          "aliases": [
+            "Arno The Overgrown"
+          ]
+        },
+        {
+          "name": "Col. Mangos Dabisi | Guerrilla Warfare",
+          "score": 30,
+          "aliases": [
+            "Col. Mangos Dabisi"
+          ]
+        },
+        {
+          "name": "Vypa Sista of the Revolution | Guerrilla Warfare",
+          "score": 30,
+          "aliases": [
+            "Vypa Sista of the Revolution"
+          ]
+        },
+        {
+          "name": "Trapper Aggressor | Guerrilla Warfare",
+          "score": 85,
+          "aliases": [
+            "Trapper Aggressor"
+          ]
+        },
+        {
+          "name": "'Medium Rare' Crasswater | Guerrilla Warfare",
+          "score": 30,
+          "aliases": [
+            "'Medium Rare' Crasswater"
+          ]
+        },
+        {
+          "name": "Trapper | Guerrilla Warfare",
+          "score": 85,
+          "aliases": [
+            "Trapper"
+          ]
+        },
+        {
+          "name": "Ground Rebel  | Elite Crew",
+          "score": 85,
+          "aliases": [
+            "Ground Rebel "
+          ]
+        },
+        {
+          "name": "Osiris | Elite Crew",
+          "score": 85,
+          "aliases": [
+            "Osiris"
+          ]
+        },
+        {
+          "name": "Prof. Shahmat | Elite Crew",
+          "score": 85,
+          "aliases": [
+            "Prof. Shahmat"
+          ]
+        },
+        {
+          "name": "The Elite Mr. Muhlik | Elite Crew",
+          "score": 85,
+          "aliases": [
+            "The Elite Mr. Muhlik"
+          ]
+        },
+        {
+          "name": "Jungle Rebel | Elite Crew",
+          "score": 85,
+          "aliases": [
+            "Jungle Rebel"
+          ]
+        },
+        {
+          "name": "Soldier | Phoenix",
+          "score": 10,
+          "aliases": [
+            "Soldier"
+          ]
+        },
+        {
+          "name": "Enforcer | Phoenix",
+          "score": 10,
+          "aliases": [
+            "Enforcer"
+          ]
+        },
+        {
+          "name": "Slingshot | Phoenix",
+          "score": 10,
+          "aliases": [
+            "Slingshot"
+          ]
+        },
+        {
+          "name": "Street Soldier | Phoenix",
+          "score": 10,
+          "aliases": [
+            "Street Soldier"
+          ]
+        },
+        {
+          "name": "Operator | FBI SWAT",
+          "score": 30,
+          "aliases": [
+            "Operator"
+          ]
+        },
+        {
+          "name": "Markus Delrow | FBI HRT",
+          "score": 30,
+          "aliases": [
+            "Markus Delrow"
+          ]
+        },
+        {
+          "name": "Michael Syfers  | FBI Sniper",
+          "score": 30,
+          "aliases": [
+            "Michael Syfers "
+          ]
+        },
+        {
+          "name": "Special Agent Ava | FBI",
+          "score": 30,
+          "aliases": [
+            "Special Agent Ava"
+          ]
+        },
+        {
+          "name": "3rd Commando Company | KSK",
+          "score": 30,
+          "aliases": [
+            "3rd Commando Company"
+          ]
+        },
+        {
+          "name": "Seal Team 6 Soldier | NSWC SEAL",
+          "score": 30,
+          "aliases": [
+            "Seal Team 6 Soldier"
+          ]
+        },
+        {
+          "name": "Buckshot | NSWC SEAL",
+          "score": 30,
+          "aliases": [
+            "Buckshot"
+          ]
+        },
+        {
+          "name": "'Two Times' McCoy | USAF TACP",
+          "score": 30
+        },
+        {
+          "name": "Lt. Commander Ricksaw | NSWC SEAL",
+          "score": 85,
+          "aliases": [
+            "Lt. Commander Ricksaw"
+          ]
+        },
+        {
+          "name": "Primeiro Tenente | Brazilian 1st Battalion",
+          "score": 30,
+          "aliases": [
+            "Primeiro Tenente"
+          ]
+        },
+        {
+          "name": "Dragomir | Sabre",
+          "score": 30
+        },
+        {
+          "name": "Maximus | Sabre",
+          "score": 30,
+          "aliases": [
+            "Maximus"
+          ]
+        },
+        {
+          "name": "Rezan The Ready | Sabre",
+          "score": 30,
+          "aliases": [
+            "Rezan The Ready"
+          ]
+        },
+        {
+          "name": "Blackwolf | Sabre",
+          "score": 85,
+          "aliases": [
+            "Blackwolf"
+          ]
+        },
+        {
+          "name": "'The Doctor' Romanov | Sabre",
+          "score": 30,
+          "aliases": [
+            "'The Doctor' Romanov"
+          ]
+        },
+        {
+          "name": "Dragomir | Sabre Footsoldier",
+          "score": 30
+        },
+        {
+          "name": "B Squadron Officer | SAS",
+          "score": 30,
+          "aliases": [
+            "B Squadron Officer"
+          ]
+        },
+        {
+          "name": "D Squadron Officer | NZSAS",
+          "score": 30,
+          "aliases": [
+            "D Squadron Officer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patches",
+      "text": "Name a CS2 patch listed in the English item catalogue.",
+      "source": "cs-items",
+      "method": "Reviewed familiar names earn 10 and selected deep cuts earn 85. Other catalogue entries start at 30 pending individual review. The editorial gem is Howl.",
+      "answers": [
+        {
+          "name": "Crazy Banana",
+          "score": 30
+        },
+        {
+          "name": "The Boss",
+          "score": 10
+        },
+        {
+          "name": "Chicken Lover",
+          "score": 10
+        },
+        {
+          "name": "Welcome to the Clutch",
+          "score": 10
+        },
+        {
+          "name": "Dragon",
+          "score": 30
+        },
+        {
+          "name": "Easy Peasy",
+          "score": 10
+        },
+        {
+          "name": "Rage",
+          "score": 30
+        },
+        {
+          "name": "Howl",
+          "score": 100
+        },
+        {
+          "name": "Koi",
+          "score": 30
+        },
+        {
+          "name": "Longevity",
+          "score": 30
+        },
+        {
+          "name": "Wildfire",
+          "score": 30
+        },
+        {
+          "name": "Vigilance",
+          "score": 30
+        },
+        {
+          "name": "Bloodhound",
+          "score": 30
+        },
+        {
+          "name": "Bravo",
+          "score": 30
+        },
+        {
+          "name": "Breakout",
+          "score": 30
+        },
+        {
+          "name": "Danger Zone",
+          "score": 30
+        },
+        {
+          "name": "Hydra",
+          "score": 30
+        },
+        {
+          "name": "Payback",
+          "score": 30
+        },
+        {
+          "name": "Phoenix",
+          "score": 10
+        },
+        {
+          "name": "Shattered Web",
+          "score": 30
+        },
+        {
+          "name": "Vanguard",
+          "score": 30
+        },
+        {
+          "name": "Metal Silver",
+          "score": 30
+        },
+        {
+          "name": "Metal Gold Nova I",
+          "score": 30
+        },
+        {
+          "name": "Metal Gold Nova Master",
+          "score": 85
+        },
+        {
+          "name": "Metal Master Guardian I",
+          "score": 85
+        },
+        {
+          "name": "Metal Master Guardian Elite",
+          "score": 10
+        },
+        {
+          "name": "Metal Distinguished Master Guardian",
+          "score": 85,
+          "aliases": []
+        },
+        {
+          "name": "Metal Legendary Eagle Master",
+          "score": 85,
+          "aliases": []
+        },
+        {
+          "name": "Metal Supreme Master First Class",
+          "score": 85
+        },
+        {
+          "name": "Metal The Global Elite",
+          "score": 85,
+          "aliases": []
+        },
+        {
+          "name": "Metal Legendary Eagle",
+          "score": 85
+        },
+        {
+          "name": "Metal Silver Demon",
+          "score": 30
+        },
+        {
+          "name": "Metal Supreme Master",
+          "score": 85
+        },
+        {
+          "name": "Alyx",
+          "score": 30
+        },
+        {
+          "name": "Sustenance!",
+          "score": 30
+        },
+        {
+          "name": "Vortigaunt",
+          "score": 85
+        },
+        {
+          "name": "Headcrab Glyph",
+          "score": 30
+        },
+        {
+          "name": "Copper Lambda",
+          "score": 30
+        },
+        {
+          "name": "Health",
+          "score": 30
+        },
+        {
+          "name": "Combine Helmet",
+          "score": 30
+        },
+        {
+          "name": "Black Mesa",
+          "score": 30
+        },
+        {
+          "name": "CMB",
+          "score": 30
+        },
+        {
+          "name": "Lambda",
+          "score": 30
+        },
+        {
+          "name": "City 17",
+          "score": 30
+        },
+        {
+          "name": "Metal Master Guardian",
+          "score": 85
+        },
+        {
+          "name": "Metal Gold Nova",
+          "score": 30
+        },
+        {
+          "name": "Abandon Hope",
+          "score": 30
+        },
+        {
+          "name": "Anchors Aweigh",
+          "score": 30
+        },
+        {
+          "name": "Cruising Ray",
+          "score": 30
+        },
+        {
+          "name": "Bayonet Frog",
+          "score": 30
+        },
+        {
+          "name": "Mad Sushi",
+          "score": 30
+        },
+        {
+          "name": "Giant Squid",
+          "score": 30
+        },
+        {
+          "name": "El Pirata",
+          "score": 30
+        },
+        {
+          "name": "Death From Below",
+          "score": 30
+        },
+        {
+          "name": "Dead Men",
+          "score": 30
+        },
+        {
+          "name": "Sunset Wave",
+          "score": 30
+        },
+        {
+          "name": "Aquatic Offensive",
+          "score": 30
+        },
+        {
+          "name": "Elder God",
+          "score": 30
+        },
+        {
+          "name": "Meal Time",
+          "score": 30
+        },
+        {
+          "name": "Ninjas in Pyjamas | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Ninjas in Pyjamas"
+          ]
+        },
+        {
+          "name": "Ninjas in Pyjamas (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Ninjas in Pyjamas (Gold)"
+          ]
+        },
+        {
+          "name": "FURIA | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "FURIA"
+          ]
+        },
+        {
+          "name": "FURIA (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "FURIA (Gold)"
+          ]
+        },
+        {
+          "name": "Natus Vincere | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Natus Vincere"
+          ]
+        },
+        {
+          "name": "Natus Vincere (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Natus Vincere (Gold)"
+          ]
+        },
+        {
+          "name": "Vitality | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Vitality"
+          ]
+        },
+        {
+          "name": "Vitality (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Vitality (Gold)"
+          ]
+        },
+        {
+          "name": "Team Liquid | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Team Liquid"
+          ]
+        },
+        {
+          "name": "Team Liquid (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Team Liquid (Gold)"
+          ]
+        },
+        {
+          "name": "Gambit Gaming | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Gambit Gaming"
+          ]
+        },
+        {
+          "name": "Gambit Gaming (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Gambit Gaming (Gold)"
+          ]
+        },
+        {
+          "name": "G2 Esports | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "G2 Esports"
+          ]
+        },
+        {
+          "name": "G2 Esports (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "G2 Esports (Gold)"
+          ]
+        },
+        {
+          "name": "Evil Geniuses | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Evil Geniuses"
+          ]
+        },
+        {
+          "name": "Evil Geniuses (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Evil Geniuses (Gold)"
+          ]
+        },
+        {
+          "name": "Team Spirit | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Team Spirit"
+          ]
+        },
+        {
+          "name": "Team Spirit (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Team Spirit (Gold)"
+          ]
+        },
+        {
+          "name": "Astralis | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Astralis"
+          ]
+        },
+        {
+          "name": "Astralis (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Astralis (Gold)"
+          ]
+        },
+        {
+          "name": "paiN Gaming | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "paiN Gaming"
+          ]
+        },
+        {
+          "name": "paiN Gaming (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "paiN Gaming (Gold)"
+          ]
+        },
+        {
+          "name": "ENCE | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "ENCE"
+          ]
+        },
+        {
+          "name": "ENCE (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "ENCE (Gold)"
+          ]
+        },
+        {
+          "name": "BIG | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "BIG"
+          ]
+        },
+        {
+          "name": "BIG (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "BIG (Gold)"
+          ]
+        },
+        {
+          "name": "Movistar Riders | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Movistar Riders"
+          ]
+        },
+        {
+          "name": "Movistar Riders (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Movistar Riders (Gold)"
+          ]
+        },
+        {
+          "name": "Heroic | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Heroic"
+          ]
+        },
+        {
+          "name": "Heroic (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Heroic (Gold)"
+          ]
+        },
+        {
+          "name": "MOUZ | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "MOUZ"
+          ]
+        },
+        {
+          "name": "MOUZ (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "MOUZ (Gold)"
+          ]
+        },
+        {
+          "name": "Sharks Esports | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Sharks Esports"
+          ]
+        },
+        {
+          "name": "Sharks Esports (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Sharks Esports (Gold)"
+          ]
+        },
+        {
+          "name": "Tyloo | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Tyloo"
+          ]
+        },
+        {
+          "name": "Tyloo (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Tyloo (Gold)"
+          ]
+        },
+        {
+          "name": "Renegades | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Renegades"
+          ]
+        },
+        {
+          "name": "Renegades (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Renegades (Gold)"
+          ]
+        },
+        {
+          "name": "Entropiq | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Entropiq"
+          ]
+        },
+        {
+          "name": "Entropiq (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Entropiq (Gold)"
+          ]
+        },
+        {
+          "name": "GODSENT | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "GODSENT"
+          ]
+        },
+        {
+          "name": "GODSENT (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "GODSENT (Gold)"
+          ]
+        },
+        {
+          "name": "Virtus.Pro | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Virtus.Pro"
+          ]
+        },
+        {
+          "name": "Virtus.Pro (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Virtus.Pro (Gold)"
+          ]
+        },
+        {
+          "name": "Copenhagen Flames | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Copenhagen Flames"
+          ]
+        },
+        {
+          "name": "Copenhagen Flames (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Copenhagen Flames (Gold)"
+          ]
+        },
+        {
+          "name": "FaZe Clan | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "FaZe Clan"
+          ]
+        },
+        {
+          "name": "FaZe Clan (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "FaZe Clan (Gold)"
+          ]
+        },
+        {
+          "name": "PGL | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "PGL"
+          ]
+        },
+        {
+          "name": "PGL (Gold) | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "PGL (Gold)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graffiti",
+      "text": "Name a CS2 graffiti design listed in the English item catalogue.",
+      "source": "cs-items",
+      "method": "Reviewed familiar names earn 10 and selected deep cuts earn 85. Other catalogue entries start at 30 pending individual review. The editorial gem is Crown.",
+      "answers": [
+        {
+          "name": "Blood Boiler",
+          "score": 30
+        },
+        {
+          "name": "Chabo",
+          "score": 30
+        },
+        {
+          "name": "Drug War Veteran",
+          "score": 30
+        },
+        {
+          "name": "Flickshot",
+          "score": 30
+        },
+        {
+          "name": "Hamster Hawk",
+          "score": 30
+        },
+        {
+          "name": "Ivette",
+          "score": 30
+        },
+        {
+          "name": "Kawaii Killer CT",
+          "score": 30
+        },
+        {
+          "name": "Kawaii Killer Terrorist",
+          "score": 30
+        },
+        {
+          "name": "Martha",
+          "score": 30
+        },
+        {
+          "name": "Old School",
+          "score": 30
+        },
+        {
+          "name": "Pocket BBQ",
+          "score": 30
+        },
+        {
+          "name": "Rekt",
+          "score": 30
+        },
+        {
+          "name": "Shave Master",
+          "score": 85
+        },
+        {
+          "name": "Shooting Star Return",
+          "score": 30
+        },
+        {
+          "name": "Rising Skull",
+          "score": 85
+        },
+        {
+          "name": "Tamara",
+          "score": 30
+        },
+        {
+          "name": "Unicorn",
+          "score": 30
+        },
+        {
+          "name": "Winged Defuser",
+          "score": 30
+        },
+        {
+          "name": "Ace",
+          "score": 30
+        },
+        {
+          "name": "Banana",
+          "score": 30
+        },
+        {
+          "name": "Cerberus",
+          "score": 30
+        },
+        {
+          "name": "Clutch King",
+          "score": 30
+        },
+        {
+          "name": "Crown",
+          "score": 100
+        },
+        {
+          "name": "Guardian",
+          "score": 30
+        },
+        {
+          "name": "EZ",
+          "score": 30
+        },
+        {
+          "name": "Fire Serpent",
+          "score": 30
+        },
+        {
+          "name": "Howling Dawn",
+          "score": 30
+        },
+        {
+          "name": "Kisses",
+          "score": 30
+        },
+        {
+          "name": "Easy Peasy",
+          "score": 10
+        },
+        {
+          "name": "Nice Shot",
+          "score": 30
+        },
+        {
+          "name": "Phoenix",
+          "score": 10
+        },
+        {
+          "name": "Real MVP",
+          "score": 30
+        },
+        {
+          "name": "R.I.P.I.P.",
+          "score": 30
+        },
+        {
+          "name": "Skull n' Crosshairs",
+          "score": 30
+        },
+        {
+          "name": "Welcome to the Clutch",
+          "score": 10
+        },
+        {
+          "name": "Wings",
+          "score": 30
+        },
+        {
+          "name": "X-Axes",
+          "score": 30
+        },
+        {
+          "name": "Death Sentence",
+          "score": 30
+        },
+        {
+          "name": "Chess King",
+          "score": 30
+        },
+        {
+          "name": "King Me",
+          "score": 30
+        },
+        {
+          "name": "Keep the Change",
+          "score": 30
+        },
+        {
+          "name": "Double",
+          "score": 30
+        },
+        {
+          "name": "Eco",
+          "score": 30
+        },
+        {
+          "name": "Tilt",
+          "score": 30
+        },
+        {
+          "name": "Speechless",
+          "score": 30
+        },
+        {
+          "name": "QQ",
+          "score": 30
+        },
+        {
+          "name": "Mr. Teeth",
+          "score": 30
+        },
+        {
+          "name": "Ninja",
+          "score": 30
+        },
+        {
+          "name": "Worry",
+          "score": 30
+        },
+        {
+          "name": "Rage Mode",
+          "score": 30
+        },
+        {
+          "name": "Eye Spy",
+          "score": 30
+        },
+        {
+          "name": "GGEZ",
+          "score": 30
+        },
+        {
+          "name": "GGWP",
+          "score": 10
+        },
+        {
+          "name": "GLHF",
+          "score": 10
+        },
+        {
+          "name": "Quickdraw",
+          "score": 30
+        },
+        {
+          "name": "Backstab",
+          "score": 30
+        },
+        {
+          "name": "Loser",
+          "score": 30
+        },
+        {
+          "name": "Sheriff",
+          "score": 30
+        },
+        {
+          "name": "Tombstone",
+          "score": 30
+        },
+        {
+          "name": "Heart",
+          "score": 30
+        },
+        {
+          "name": "8-Ball",
+          "score": 30
+        },
+        {
+          "name": "Lambda",
+          "score": 30
+        },
+        {
+          "name": "Still Happy",
+          "score": 30
+        },
+        {
+          "name": "Jump Shot",
+          "score": 30
+        },
+        {
+          "name": "Karambit",
+          "score": 30
+        },
+        {
+          "name": "X-Knives",
+          "score": 30
+        },
+        {
+          "name": "Toasted",
+          "score": 30
+        },
+        {
+          "name": "Bling",
+          "score": 30
+        },
+        {
+          "name": "Noscope",
+          "score": 85
+        },
+        {
+          "name": "Piggles",
+          "score": 30
+        },
+        {
+          "name": "Popdog",
+          "score": 30
+        },
+        {
+          "name": "Cocky",
+          "score": 30
+        },
+        {
+          "name": "NaCl",
+          "score": 30
+        },
+        {
+          "name": "Sorry",
+          "score": 30
+        },
+        {
+          "name": "Eat It",
+          "score": 30
+        },
+        {
+          "name": "Take Flight",
+          "score": 30
+        },
+        {
+          "name": "GTG",
+          "score": 30
+        },
+        {
+          "name": "Astralis | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "Team EnVyUs | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "Flipsid3 Tactics | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "Fnatic | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "Gambit Gaming | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "GODSENT | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "HellRaisers | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "mousesports | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "North | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "OpTic Gaming | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "SK Gaming | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "Virtus.Pro | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "ELEAGUE | Atlanta 2017",
+          "score": 30
+        },
+        {
+          "name": "Astralis | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "Virtus.Pro | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "Fnatic | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "SK Gaming | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "Gambit | Krakow 2017",
+          "score": 30,
+          "aliases": [
+            "Gambit"
+          ]
+        },
+        {
+          "name": "North | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "mousesports | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "BIG | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "Cloud9 | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "PENTA Sports | Krakow 2017",
+          "score": 30,
+          "aliases": [
+            "PENTA Sports"
+          ]
+        },
+        {
+          "name": "Flipsid3 Tactics | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "Immortals | Krakow 2017",
+          "score": 30,
+          "aliases": [
+            "Immortals"
+          ]
+        },
+        {
+          "name": "Vega Squadron | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "PGL | Krakow 2017",
+          "score": 30
+        },
+        {
+          "name": "Water Gun",
+          "score": 30
+        },
+        {
+          "name": "Cheongsam",
+          "score": 30
+        },
+        {
+          "name": "Guardian Dragon",
+          "score": 30
+        },
+        {
+          "name": "Rage",
+          "score": 30
+        },
+        {
+          "name": "God of Fortune",
+          "score": 30
+        },
+        {
+          "name": "Hotpot",
+          "score": 30
+        },
+        {
+          "name": "Fancy Koi",
+          "score": 30
+        },
+        {
+          "name": "Longevity",
+          "score": 30
+        },
+        {
+          "name": "Nezha",
+          "score": 30
+        },
+        {
+          "name": "Noodles",
+          "score": 30
+        },
+        {
+          "name": "Non-Veg",
+          "score": 30
+        },
+        {
+          "name": "Pixiu",
+          "score": 30
+        },
+        {
+          "name": "Twin Koi",
+          "score": 30
+        },
+        {
+          "name": "Rice Bomb",
+          "score": 30
+        },
+        {
+          "name": "Terror Rice",
+          "score": 30
+        },
+        {
+          "name": "Shaolin",
+          "score": 30
+        },
+        {
+          "name": "Toy Tiger",
+          "score": 30
+        },
+        {
+          "name": "Zombie Hop",
+          "score": 30
+        },
+        {
+          "name": "Gambit Esports | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "100 Thieves | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Astralis | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Virtus.Pro | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Fnatic | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "SK Gaming | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "BIG | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "North | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Cloud9 | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Flipsid3 Tactics | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "mousesports | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Sprout Esports | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Vega Squadron | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Space Soldiers | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Avangar | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Renegades | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Team EnVyUs | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Misfits Gaming | Boston 2018",
+          "score": 30,
+          "aliases": [
+            "Misfits Gaming"
+          ]
+        },
+        {
+          "name": "Quantum Bellator Fire | Boston 2018",
+          "score": 30,
+          "aliases": [
+            "Quantum Bellator Fire"
+          ]
+        },
+        {
+          "name": "Tyloo | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "ELEAGUE | Boston 2018",
+          "score": 30
+        },
+        {
+          "name": "Flash Gaming | Boston 2018",
+          "score": 30,
+          "aliases": [
+            "Flash Gaming"
+          ]
+        },
+        {
+          "name": "Cloud9 | London 2018",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | London 2018",
+          "score": 30
+        },
+        {
+          "name": "MIBR | London 2018",
+          "score": 30
+        },
+        {
+          "name": "mousesports | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Winstrike Team | London 2018",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Fnatic | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Gambit Esports | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Vega Squadron | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Space Soldiers | London 2018",
+          "score": 30
+        },
+        {
+          "name": "BIG | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Astralis | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | London 2018",
+          "score": 30
+        },
+        {
+          "name": "North | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Virtus.Pro | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Ninjas in Pyjamas | London 2018",
+          "score": 30
+        },
+        {
+          "name": "compLexity Gaming | London 2018",
+          "score": 30
+        },
+        {
+          "name": "HellRaisers | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Renegades | London 2018",
+          "score": 30
+        },
+        {
+          "name": "OpTic Gaming | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Rogue | London 2018",
+          "score": 30,
+          "aliases": [
+            "Rogue"
+          ]
+        },
+        {
+          "name": "Team Spirit | London 2018",
+          "score": 30
+        },
+        {
+          "name": "Tyloo | London 2018",
+          "score": 30
+        },
+        {
+          "name": "FACEIT | London 2018",
+          "score": 30,
+          "aliases": [
+            "FACEIT"
+          ]
+        },
+        {
+          "name": "Astralis | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Avangar | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "BIG | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Cloud9 | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "compLexity Gaming | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "ENCE | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Fnatic | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Grayhound Gaming | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "HellRaisers | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "MIBR | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Ninjas in Pyjamas | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "NRG | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Renegades | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Tyloo | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Vega Squadron | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "ViCi Gaming | Katowice 2019",
+          "score": 30,
+          "aliases": [
+            "ViCi Gaming"
+          ]
+        },
+        {
+          "name": "Vitality | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "Winstrike Team | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "IEM | Katowice 2019",
+          "score": 30
+        },
+        {
+          "name": "1G",
+          "score": 30
+        },
+        {
+          "name": "200 IQ",
+          "score": 30
+        },
+        {
+          "name": "Applause",
+          "score": 30
+        },
+        {
+          "name": "BEEP",
+          "score": 30
+        },
+        {
+          "name": "BOOM",
+          "score": 30
+        },
+        {
+          "name": "Shining Star",
+          "score": 30
+        },
+        {
+          "name": "Broken Heart",
+          "score": 30
+        },
+        {
+          "name": "Denied",
+          "score": 30
+        },
+        {
+          "name": "Question Mark",
+          "score": 30
+        },
+        {
+          "name": "Chef Kiss",
+          "score": 30
+        },
+        {
+          "name": "Little Bock",
+          "score": 30
+        },
+        {
+          "name": "Choke",
+          "score": 30
+        },
+        {
+          "name": "Bock Bock",
+          "score": 30
+        },
+        {
+          "name": "Dead Now",
+          "score": 30
+        },
+        {
+          "name": "Fart",
+          "score": 30
+        },
+        {
+          "name": "Goofy",
+          "score": 30
+        },
+        {
+          "name": "Grimace",
+          "score": 30
+        },
+        {
+          "name": "Happy Cat",
+          "score": 30
+        },
+        {
+          "name": "Hop",
+          "score": 30
+        },
+        {
+          "name": "Kiss",
+          "score": 30
+        },
+        {
+          "name": "Lightbulb",
+          "score": 30
+        },
+        {
+          "name": "Little Crown",
+          "score": 30
+        },
+        {
+          "name": "Little EZ",
+          "score": 30
+        },
+        {
+          "name": "Dizzy",
+          "score": 30
+        },
+        {
+          "name": "NT",
+          "score": 30
+        },
+        {
+          "name": "Okay",
+          "score": 30
+        },
+        {
+          "name": "OMG",
+          "score": 30
+        },
+        {
+          "name": "Oops",
+          "score": 30
+        },
+        {
+          "name": "Puke",
+          "score": 30
+        },
+        {
+          "name": "Rly",
+          "score": 30
+        },
+        {
+          "name": "Silver Bullet",
+          "score": 30
+        },
+        {
+          "name": "Smarmy",
+          "score": 30
+        },
+        {
+          "name": "Smirk",
+          "score": 30
+        },
+        {
+          "name": "Smooch",
+          "score": 30
+        },
+        {
+          "name": "Thoughtfull",
+          "score": 30
+        },
+        {
+          "name": "Uh Oh",
+          "score": 30
+        },
+        {
+          "name": "Astralis | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "ENCE | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "MIBR | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "Ninjas in Pyjamas | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "Renegades | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "compLexity Gaming | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "HellRaisers | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "Avangar | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "Grayhound Gaming | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "mousesports | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "forZe eSports | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "NRG | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "Tyloo | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "CR4ZY | Berlin 2019",
+          "score": 30,
+          "aliases": [
+            "CR4ZY"
+          ]
+        },
+        {
+          "name": "Syman Gaming | Berlin 2019",
+          "score": 30,
+          "aliases": [
+            "Syman Gaming"
+          ]
+        },
+        {
+          "name": "North | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "DreamEaters | Berlin 2019",
+          "score": 30,
+          "aliases": [
+            "DreamEaters"
+          ]
+        },
+        {
+          "name": "INTZ E-SPORTS CLUB | Berlin 2019",
+          "score": 30,
+          "aliases": [
+            "INTZ E-SPORTS CLUB"
+          ]
+        },
+        {
+          "name": "StarLadder | Berlin 2019",
+          "score": 30
+        },
+        {
+          "name": "Recoil AK-47",
+          "score": 30
+        },
+        {
+          "name": "Recoil AUG",
+          "score": 30
+        },
+        {
+          "name": "Recoil AWP",
+          "score": 30
+        },
+        {
+          "name": "Recoil PP-Bizon",
+          "score": 30
+        },
+        {
+          "name": "Recoil CZ-75",
+          "score": 30
+        },
+        {
+          "name": "Recoil FAMAS",
+          "score": 30
+        },
+        {
+          "name": "Recoil Galil AR",
+          "score": 30
+        },
+        {
+          "name": "Recoil M4A1-S",
+          "score": 30
+        },
+        {
+          "name": "Recoil M4A4",
+          "score": 30
+        },
+        {
+          "name": "Recoil MAC-10",
+          "score": 30
+        },
+        {
+          "name": "Recoil MP7",
+          "score": 30
+        },
+        {
+          "name": "Recoil MP9",
+          "score": 30
+        },
+        {
+          "name": "Recoil P90",
+          "score": 30
+        },
+        {
+          "name": "Recoil SG 553",
+          "score": 30
+        },
+        {
+          "name": "Recoil UMP-45",
+          "score": 30
+        },
+        {
+          "name": "Recoil XM1014",
+          "score": 30
+        },
+        {
+          "name": "Ninjas in Pyjamas | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Gambit Gaming | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Evil Geniuses | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Astralis | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "paiN Gaming | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "ENCE | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "BIG | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Movistar Riders | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Movistar Riders"
+          ]
+        },
+        {
+          "name": "Heroic | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "MOUZ | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Sharks Esports | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Tyloo | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Renegades | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Entropiq | Stockholm 2021",
+          "score": 30,
+          "aliases": [
+            "Entropiq"
+          ]
+        },
+        {
+          "name": "GODSENT | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Virtus.Pro | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Copenhagen Flames | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "PGL | Stockholm 2021",
+          "score": 30
+        },
+        {
+          "name": "Heroic | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Copenhagen Flames | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "BIG | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Cloud9 | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Ninjas in Pyjamas | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "ENCE | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "forZe eSports | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Astralis | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "MIBR | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Imperial Esports | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Bad News Eagles | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Eternal Fire | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Outsiders | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Complexity Gaming | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "IHC Esports | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Renegades | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "9z Team | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "PGL | Antwerp 2022",
+          "score": 30
+        },
+        {
+          "name": "ENCE | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Heroic | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Ninjas in Pyjamas | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Sprout Esports | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "9z Team | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Bad News Eagles | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "BIG | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Cloud9 | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Evil Geniuses | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "MOUZ | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "OG | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "00 Nation | Rio 2022",
+          "score": 30,
+          "aliases": [
+            "00 Nation"
+          ]
+        },
+        {
+          "name": "Fnatic | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "GamerLegion | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Grayhound Gaming | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "IHC Esports | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Imperial Esports | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Outsiders | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "IEM | Rio 2022",
+          "score": 30
+        },
+        {
+          "name": "Fnatic | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Heroic | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Bad News Eagles | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Into The Breach | Paris 2023",
+          "score": 30,
+          "aliases": [
+            "Into The Breach"
+          ]
+        },
+        {
+          "name": "9INE | Paris 2023",
+          "score": 30,
+          "aliases": [
+            "9INE"
+          ]
+        },
+        {
+          "name": "Ninjas in Pyjamas | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "forZe eSports | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "OG | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "paiN Gaming | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "GamerLegion | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Apeks | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Monte | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "ENCE | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Grayhound Gaming | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "MOUZ | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Complexity Gaming | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Fluxo | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "The MongolZ | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "BLAST.tv | Paris 2023",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Virtus.pro | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "MOUZ | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Complexity Gaming | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Cloud9 | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "ENCE | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Heroic | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Eternal Fire | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Apeks | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "GamerLegion | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "SAW | Copenhagen 2024",
+          "score": 30,
+          "aliases": [
+            "SAW"
+          ]
+        },
+        {
+          "name": "paiN Gaming | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Imperial Esports | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "The MongolZ | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "AMKAL ESPORTS | Copenhagen 2024",
+          "score": 30,
+          "aliases": [
+            "AMKAL ESPORTS"
+          ]
+        },
+        {
+          "name": "ECSTATIC | Copenhagen 2024",
+          "score": 30,
+          "aliases": [
+            "ECSTATIC"
+          ]
+        },
+        {
+          "name": "KOI | Copenhagen 2024",
+          "score": 30,
+          "aliases": [
+            "KOI"
+          ]
+        },
+        {
+          "name": "Legacy | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "Lynn Vision | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "PGL | Copenhagen 2024",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "MOUZ | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "HEROIC | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "3DMAX | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Virtus.pro | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Complexity Gaming | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "BIG | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Fnatic | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "The MongolZ | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "paiN Gaming | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "GamerLegion | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "MIBR | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Cloud9 | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "FlyQuest | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Passion UA | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Wildcard | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Rare Atom | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Imperial Esports | Shanghai 2024",
+          "score": 30
+        },
+        {
+          "name": "Perfect World | Shanghai 2024",
+          "score": 30,
+          "aliases": [
+            "Perfect World"
+          ]
+        },
+        {
+          "name": "Vitality | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "MOUZ | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "The Mongolz | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Aurora | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "G2 Esports | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Falcons | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "3DMAX | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Virtus.Pro | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "paiN Gaming | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "MIBR | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "M80 | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Complexity Gaming | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Wildcard | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "HEROIC | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "B8 | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "OG | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Nemiga | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "BetBoom | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Imperial Esports | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "NRG | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "FlyQuest | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Metizport | Austin 2025",
+          "score": 30,
+          "aliases": [
+            "Metizport"
+          ]
+        },
+        {
+          "name": "TYLOO | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Fluxo | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Chinggis Warriors | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Lynn Vision | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "Legacy | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "BLAST.tv | Austin 2025",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Falcons | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "The Mongolz | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "MOUZ | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "G2 esports | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "paiN Gaming | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Aurora | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "3DMAX | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Astralis | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "TYLOO | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "MIBR | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Passion UA | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Legacy | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "B8 | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "GamerLegion | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "fnatic | Budapest 2025",
+          "score": 30,
+          "aliases": [
+            "fnatic"
+          ]
+        },
+        {
+          "name": "PARIVISION | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Ninjas in Pyjamas | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Imperial Esports | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "FlyQuest | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Lynn Vision | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "M80 | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Fluxo | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "RED Canids | Budapest 2025",
+          "score": 30,
+          "aliases": [
+            "RED Canids"
+          ]
+        },
+        {
+          "name": "The Huns | Budapest 2025",
+          "score": 30,
+          "aliases": [
+            "The Huns"
+          ]
+        },
+        {
+          "name": "NRG | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Rare Atom | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "StarLadder | Budapest 2025",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Natus Vincere | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Falcons | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "The Mongolz | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "PARIVISION | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Aurora | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "MOUZ | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "FUT | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Astralis | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "G2 esports | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Legacy | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "paiN Gaming | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Monte | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "9z Team | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "GamerLegion | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "B8 | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "HEROIC | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "BetBoom | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "BIG | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "M80 | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "MIBR | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "SINNERS | Cologne 2026",
+          "score": 30,
+          "aliases": [
+            "SINNERS"
+          ]
+        },
+        {
+          "name": "NRG | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "TYLOO | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Sharks Esports | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Gaimin Gladiators | Cologne 2026",
+          "score": 30,
+          "aliases": [
+            "Gaimin Gladiators"
+          ]
+        },
+        {
+          "name": "Team Liquid | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "Lynn Vision | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "THUNDERdOWNUNDER | Cologne 2026",
+          "score": 30,
+          "aliases": [
+            "THUNDERdOWNUNDER"
+          ]
+        },
+        {
+          "name": "FlyQuest | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "IEM | Cologne 2026",
+          "score": 30
+        },
+        {
+          "name": "MOUZ | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Vitality | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "FURIA | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Aurora | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Team Spirit | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "BB Team | Singapore 2026",
+          "score": 30,
+          "aliases": [
+            "BB Team"
+          ]
+        },
+        {
+          "name": "Falcons | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "FUT | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Legacy | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Nemiga | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "G2 esports | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "The One | Singapore 2026",
+          "score": 30,
+          "aliases": [
+            "The One"
+          ]
+        },
+        {
+          "name": "Natus Vincere | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Astralis | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Ninjas in Pyjamas | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "The Mongolz | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "PVISION | Singapore 2026",
+          "score": 30,
+          "aliases": [
+            "PVISION"
+          ]
+        },
+        {
+          "name": "HEROIC | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "MIBR | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "FaZe Clan | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Team Liquid | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Eternal Fire | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "100 Thieves | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "9z Team | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "M80 | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "DENDELE | Singapore 2026",
+          "score": 30,
+          "aliases": [
+            "DENDELE"
+          ]
+        },
+        {
+          "name": "Imperial Esports | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Wildcard | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "GOSH | Singapore 2026",
+          "score": 30,
+          "aliases": [
+            "GOSH"
+          ]
+        },
+        {
+          "name": "FlyQuest | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Chinggis Warriors | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "Lynn Vision | Singapore 2026",
+          "score": 30
+        },
+        {
+          "name": "PGL | Singapore 2026",
+          "score": 30
+        }
+      ]
+    }
+  ]
+}

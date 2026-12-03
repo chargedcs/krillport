@@ -1,0 +1,548 @@
+{
+  "id": "dojangillion",
+  "sources": [
+    {
+      "id": "kukkiwon",
+      "name": "Kukkiwon Research Institute · recognized poomsae",
+      "url": "https://research.kukkiwon.or.kr/society/researchKukkiwon/homepage/boardMedia/11584"
+    },
+    {
+      "id": "terminology",
+      "name": "Kukkiwon · Taekwondo Technical Terminology",
+      "url": "https://www.stevenagetaekwondo.co.uk/downloads/kukkiwon-terminology.pdf"
+    },
+    {
+      "id": "wt",
+      "name": "World Taekwondo · Competition Rules and Interpretation (September 2023)",
+      "url": "https://www.worldtaekwondo.org/att_file/documents/WT%20Competition%20Rules%20and%20Interpretation_September%201%2C%202023.pdf"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "black-belt-forms",
+      "text": "Name a recognized Kukkiwon black-belt poomsae.",
+      "source": "kukkiwon",
+      "method": "Early dan forms are more commonly practised. The gem is the form whose name evokes granite and a mountain.",
+      "answers": [
+        {
+          "name": "Koryo",
+          "score": 10,
+          "aliases": [
+            "Goryeo"
+          ]
+        },
+        {
+          "name": "Taebaek",
+          "score": 30
+        },
+        {
+          "name": "Pyongwon",
+          "score": 60,
+          "aliases": [
+            "Pyeongwon"
+          ]
+        },
+        {
+          "name": "Sipjin",
+          "score": 60
+        },
+        {
+          "name": "Jitae",
+          "score": 85
+        },
+        {
+          "name": "Chonkwon",
+          "score": 85,
+          "aliases": [
+            "Cheonkwon"
+          ]
+        },
+        {
+          "name": "Hansu",
+          "score": 85
+        },
+        {
+          "name": "Ilyeo",
+          "score": 85,
+          "aliases": [
+            "Ilyo"
+          ]
+        },
+        {
+          "name": "Keumgang",
+          "score": 100,
+          "aliases": [
+            "Geumgang"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taegeuk",
+      "text": "Name one of the eight Taegeuk poomsae.",
+      "source": "kukkiwon",
+      "method": "Early forms start the scale. The gem is the mountain trigram, the seventh form.",
+      "answers": [
+        {
+          "name": "Taegeuk Il Jang",
+          "score": 10,
+          "aliases": [
+            "Il Jang",
+            "Taegeuk 1"
+          ]
+        },
+        {
+          "name": "Taegeuk Ee Jang",
+          "score": 30,
+          "aliases": [
+            "Ee Jang",
+            "I Jang",
+            "Taegeuk 2"
+          ]
+        },
+        {
+          "name": "Taegeuk Sam Jang",
+          "score": 30,
+          "aliases": [
+            "Sam Jang",
+            "Taegeuk 3"
+          ]
+        },
+        {
+          "name": "Taegeuk Sa Jang",
+          "score": 60,
+          "aliases": [
+            "Sa Jang",
+            "Taegeuk 4"
+          ]
+        },
+        {
+          "name": "Taegeuk O Jang",
+          "score": 60,
+          "aliases": [
+            "O Jang",
+            "Oh Jang",
+            "Taegeuk 5"
+          ]
+        },
+        {
+          "name": "Taegeuk Yuk Jang",
+          "score": 85,
+          "aliases": [
+            "Yuk Jang",
+            "Yook Jang",
+            "Taegeuk 6"
+          ]
+        },
+        {
+          "name": "Taegeuk Pal Jang",
+          "score": 85,
+          "aliases": [
+            "Pal Jang",
+            "Taegeuk 8"
+          ]
+        },
+        {
+          "name": "Taegeuk Chil Jang",
+          "score": 100,
+          "aliases": [
+            "Chil Jang",
+            "Taegeuk 7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stances",
+      "text": "Name a stance from Kukkiwon’s seogi terminology.",
+      "source": "terminology",
+      "method": "Familiar class vocabulary scores lower. The gem is crane stance.",
+      "answers": [
+        {
+          "name": "Ap seogi",
+          "score": 10,
+          "aliases": [
+            "Walking stance"
+          ]
+        },
+        {
+          "name": "Ap kubi",
+          "score": 10,
+          "aliases": [
+            "Ap gubi",
+            "Front stance"
+          ]
+        },
+        {
+          "name": "Dwit kubi",
+          "score": 30,
+          "aliases": [
+            "Dwit gubi",
+            "Back stance"
+          ]
+        },
+        {
+          "name": "Juchum seogi",
+          "score": 30,
+          "aliases": [
+            "Riding stance",
+            "Horse stance"
+          ]
+        },
+        {
+          "name": "Moa seogi",
+          "score": 60,
+          "aliases": [
+            "Closed stance"
+          ]
+        },
+        {
+          "name": "Naranhi seogi",
+          "score": 60,
+          "aliases": [
+            "Parallel stance"
+          ]
+        },
+        {
+          "name": "Beom seogi",
+          "score": 85,
+          "aliases": [
+            "Tiger stance"
+          ]
+        },
+        {
+          "name": "Kkoa seogi",
+          "score": 85,
+          "aliases": [
+            "Cross stance"
+          ]
+        },
+        {
+          "name": "Hakdari seogi",
+          "score": 100,
+          "aliases": [
+            "Crane stance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kicks",
+      "text": "Name a kick from Kukkiwon’s chagi terminology.",
+      "source": "terminology",
+      "method": "Classroom familiarity sets these editorial tiers. Both Korean and English names count.",
+      "answers": [
+        {
+          "name": "Ap chagi",
+          "score": 10,
+          "aliases": [
+            "Front kick"
+          ]
+        },
+        {
+          "name": "Dollyeo chagi",
+          "score": 10,
+          "aliases": [
+            "Dollyo chagi",
+            "Roundhouse kick",
+            "Turning kick"
+          ]
+        },
+        {
+          "name": "Yeop chagi",
+          "score": 30,
+          "aliases": [
+            "Yop chagi",
+            "Side kick"
+          ]
+        },
+        {
+          "name": "Dwi chagi",
+          "score": 30,
+          "aliases": [
+            "Back kick"
+          ]
+        },
+        {
+          "name": "Naeryeo chagi",
+          "score": 60,
+          "aliases": [
+            "Axe kick",
+            "Downward kick"
+          ]
+        },
+        {
+          "name": "Mireo chagi",
+          "score": 60,
+          "aliases": [
+            "Push kick"
+          ]
+        },
+        {
+          "name": "Bandal chagi",
+          "score": 85,
+          "aliases": [
+            "Half moon kick"
+          ]
+        },
+        {
+          "name": "Huryeo chagi",
+          "score": 85,
+          "aliases": [
+            "Whip kick",
+            "Hook kick"
+          ]
+        },
+        {
+          "name": "An chagi",
+          "score": 85,
+          "aliases": [
+            "Inward kick"
+          ]
+        },
+        {
+          "name": "Bakkat chagi",
+          "score": 85,
+          "aliases": [
+            "Outward kick"
+          ]
+        },
+        {
+          "name": "Narae chagi",
+          "score": 100,
+          "aliases": [
+            "Double kick"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "text": "Name a piece of protective equipment worn in WT sparring under the September 2023 rules.",
+      "source": "wt",
+      "method": "The large, visible pieces score lower. The gem is a foot-mounted component of electronic scoring.",
+      "answers": [
+        {
+          "name": "Trunk protector",
+          "score": 10,
+          "aliases": [
+            "Hogu",
+            "Chest protector"
+          ]
+        },
+        {
+          "name": "Head protector",
+          "score": 10,
+          "aliases": [
+            "Headgear"
+          ]
+        },
+        {
+          "name": "Mouthguard",
+          "score": 30,
+          "aliases": [
+            "Mouthpiece"
+          ]
+        },
+        {
+          "name": "Shin guards",
+          "score": 60,
+          "aliases": [
+            "Shin guard"
+          ]
+        },
+        {
+          "name": "Forearm guards",
+          "score": 60,
+          "aliases": [
+            "Forearm guard",
+            "Arm guard"
+          ]
+        },
+        {
+          "name": "Gloves",
+          "score": 85,
+          "aliases": [
+            "Glove"
+          ]
+        },
+        {
+          "name": "Groin guard",
+          "score": 85,
+          "aliases": [
+            "Groin protector"
+          ]
+        },
+        {
+          "name": "Sensing socks",
+          "score": 100,
+          "aliases": [
+            "Sensor socks",
+            "Electronic socks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commands",
+      "text": "Name a referee command used to start, stop, or resume a WT sparring contest.",
+      "source": "wt",
+      "method": "Beginner vocabulary scores lower. The gem resumes the contest after a break.",
+      "answers": [
+        {
+          "name": "Shi-jak",
+          "score": 10,
+          "aliases": [
+            "Sijak",
+            "Start"
+          ]
+        },
+        {
+          "name": "Kal-yeo",
+          "score": 30,
+          "aliases": [
+            "Kalyeo",
+            "Break"
+          ]
+        },
+        {
+          "name": "Keu-man",
+          "score": 60,
+          "aliases": [
+            "Geuman",
+            "Stop",
+            "End"
+          ]
+        },
+        {
+          "name": "Kye-sok",
+          "score": 100,
+          "aliases": [
+            "Gyesok",
+            "Continue",
+            "Resume"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "text": "Give a Korean number from one through ten used in a referee’s count.",
+      "source": "wt",
+      "method": "The first few numbers score lower. The ninth count is the gem.",
+      "answers": [
+        {
+          "name": "Hana",
+          "score": 10
+        },
+        {
+          "name": "Dul",
+          "score": 10,
+          "aliases": [
+            "Dool"
+          ]
+        },
+        {
+          "name": "Set",
+          "score": 30,
+          "aliases": [
+            "Seth"
+          ]
+        },
+        {
+          "name": "Net",
+          "score": 30,
+          "aliases": [
+            "Neth"
+          ]
+        },
+        {
+          "name": "Daseot",
+          "score": 60,
+          "aliases": [
+            "Dasot"
+          ]
+        },
+        {
+          "name": "Yeoseot",
+          "score": 60,
+          "aliases": [
+            "Yosot"
+          ]
+        },
+        {
+          "name": "Ilgop",
+          "score": 60,
+          "aliases": [
+            "Ilgob"
+          ]
+        },
+        {
+          "name": "Yeodeol",
+          "score": 85,
+          "aliases": [
+            "Yodol",
+            "Yeodeolb"
+          ]
+        },
+        {
+          "name": "Yeol",
+          "score": 85,
+          "aliases": [
+            "Yol"
+          ]
+        },
+        {
+          "name": "Ahop",
+          "score": 100,
+          "aliases": [
+            "Ahob"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classes",
+      "text": "Name a senior men’s WT Olympic sparring weight category in the 2023 rules.",
+      "source": "wt",
+      "method": "Use a weight limit or the common class name. The lightest class is the gem.",
+      "answers": [
+        {
+          "name": "Over 80 kg",
+          "score": 10,
+          "aliases": [
+            "+80kg",
+            "Heavyweight"
+          ]
+        },
+        {
+          "name": "Under 80 kg",
+          "score": 30,
+          "aliases": [
+            "-80kg",
+            "80kg",
+            "Welterweight"
+          ]
+        },
+        {
+          "name": "Under 68 kg",
+          "score": 60,
+          "aliases": [
+            "-68kg",
+            "68kg",
+            "Featherweight"
+          ]
+        },
+        {
+          "name": "Under 58 kg",
+          "score": 100,
+          "aliases": [
+            "-58kg",
+            "58kg",
+            "Flyweight"
+          ]
+        }
+      ]
+    }
+  ]
+}

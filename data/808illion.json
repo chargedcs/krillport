@@ -1,0 +1,631 @@
+{
+  "id": "808illion",
+  "sources": [
+    {
+      "id": "musicbrainz-ken",
+      "name": "MusicBrainz · Ken Carson discography",
+      "url": "https://musicbrainz.org/artist/860d7dc2-618d-437e-a3bb-7b91c2d40095"
+    },
+    {
+      "id": "apple-1710472300",
+      "name": "Ken Carson · A Great Chaos (Apple Music)",
+      "url": "https://music.apple.com/us/album/a-great-chaos/1710472300"
+    },
+    {
+      "id": "apple-1675399408",
+      "name": "Yeat · Up 2 Më (Apple Music)",
+      "url": "https://music.apple.com/us/album/up-2-m%C3%AB/1675399408"
+    },
+    {
+      "id": "apple-1546163603",
+      "name": "Playboi Carti · Whole Lotta Red (Apple Music)",
+      "url": "https://music.apple.com/us/album/whole-lotta-red/1546163603"
+    },
+    {
+      "id": "apple-1677446690",
+      "name": "Destroy Lonely · NO STYLIST (Apple Music)",
+      "url": "https://music.apple.com/us/album/no-stylist/1677446690"
+    },
+    {
+      "id": "apple-1679849306",
+      "name": "Ken Carson · Project X (Apple Music)",
+      "url": "https://music.apple.com/us/album/project-x/1679849306"
+    },
+    {
+      "id": "apple-1711600555",
+      "name": "Trippie Redd · Trip At Knight (Apple Music)",
+      "url": "https://music.apple.com/us/album/trip-at-knight/1711600555"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "ken-albums",
+      "source": "musicbrainz-ken",
+      "text": "Name a Ken Carson album group with an official album edition on MusicBrainz.",
+      "method": "Editorial recognition puts widely known projects first. Project X is the handpicked gem.",
+      "answers": [
+        {
+          "name": "A Great Chaos",
+          "score": 10,
+          "aliases": [
+            "AGC"
+          ]
+        },
+        {
+          "name": "X",
+          "score": 30
+        },
+        {
+          "name": "More Chaos",
+          "score": 60
+        },
+        {
+          "name": "Project X",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tracks-1710472300",
+      "source": "apple-1710472300",
+      "text": "Name a track on Ken Carson’s A Great Chaos (original edition).",
+      "method": "The handpicked gem is Green Room. Familiar singles score lower; the opening and closing tracks sit one tier below other album cuts.",
+      "answers": [
+        {
+          "name": "Green Room",
+          "score": 100
+        },
+        {
+          "name": "Jennifer’s Body",
+          "score": 10
+        },
+        {
+          "name": "Fighting My Demons",
+          "score": 10
+        },
+        {
+          "name": "Singapore (feat. Destroy Lonely)",
+          "aliases": [
+            "Singapore"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Lose It",
+          "score": 60
+        },
+        {
+          "name": "Hardcore",
+          "score": 60
+        },
+        {
+          "name": "Me N My Kup",
+          "score": 60
+        },
+        {
+          "name": "It’s Over",
+          "score": 60
+        },
+        {
+          "name": "Succubus",
+          "score": 60
+        },
+        {
+          "name": "Paranoid (feat. Destroy Lonely)",
+          "aliases": [
+            "Paranoid"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Pots",
+          "score": 60
+        },
+        {
+          "name": "Like This (feat. Lil Uzi Vert & Destroy Lonely)",
+          "aliases": [
+            "Like This"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Overtime",
+          "score": 60
+        },
+        {
+          "name": "Vampire Hour",
+          "score": 60
+        },
+        {
+          "name": "Nightcore",
+          "score": 60
+        },
+        {
+          "name": "Nightcore 2",
+          "score": 60
+        },
+        {
+          "name": "Rockstar Lifestyle",
+          "score": 60
+        },
+        {
+          "name": "i need u",
+          "score": 30
+        }
+      ]
+    },
+    {
+      "id": "tracks-1675399408",
+      "source": "apple-1675399408",
+      "text": "Name a track on Yeat’s Up 2 Më (original edition).",
+      "method": "The handpicked gem is Twizzy Rich. Familiar singles score lower; the opening and closing tracks sit one tier below other album cuts.",
+      "answers": [
+        {
+          "name": "Cmon",
+          "score": 30
+        },
+        {
+          "name": "Morning mudd",
+          "score": 60
+        },
+        {
+          "name": "Got rich",
+          "score": 60
+        },
+        {
+          "name": "Lët ya know",
+          "score": 60
+        },
+        {
+          "name": "Stayëd tha same",
+          "score": 60
+        },
+        {
+          "name": "Gët Busy",
+          "score": 10
+        },
+        {
+          "name": "Rokstar",
+          "score": 60
+        },
+        {
+          "name": "Trëndy way (feat. SeptembersRich)",
+          "aliases": [
+            "Trëndy way"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Swërved It",
+          "score": 60
+        },
+        {
+          "name": "Ya Ya",
+          "score": 60
+        },
+        {
+          "name": "U could tëll",
+          "score": 60
+        },
+        {
+          "name": "Factz",
+          "score": 60
+        },
+        {
+          "name": "Bak on ëm",
+          "score": 60
+        },
+        {
+          "name": "Hëy",
+          "score": 60
+        },
+        {
+          "name": "Turban",
+          "score": 60
+        },
+        {
+          "name": "Twizzy Rich",
+          "score": 100
+        },
+        {
+          "name": "Told ya",
+          "score": 60
+        },
+        {
+          "name": "Monëy so big",
+          "score": 60
+        },
+        {
+          "name": "Dëserve it",
+          "score": 60
+        },
+        {
+          "name": "Kant changë",
+          "score": 60
+        },
+        {
+          "name": "Callin më",
+          "score": 60
+        },
+        {
+          "name": "Lying 4 fun",
+          "score": 30
+        }
+      ]
+    },
+    {
+      "id": "tracks-1546163603",
+      "source": "apple-1546163603",
+      "text": "Name a track on Playboi Carti’s Whole Lotta Red (original edition).",
+      "method": "The handpicked gem is ILoveUIHateU. Familiar singles score lower; the opening and closing tracks sit one tier below other album cuts.",
+      "answers": [
+        {
+          "name": "Rockstar Made",
+          "score": 10
+        },
+        {
+          "name": "Go2DaMoon (feat. Kanye West)",
+          "aliases": [
+            "Go2DaMoon"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Stop Breathing",
+          "score": 60
+        },
+        {
+          "name": "Beno!",
+          "score": 60
+        },
+        {
+          "name": "JumpOutTheHouse",
+          "score": 60
+        },
+        {
+          "name": "M3tamorphosis (feat. Kid Cudi)",
+          "aliases": [
+            "M3tamorphosis"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Slay3r",
+          "score": 60
+        },
+        {
+          "name": "No Sl33p",
+          "score": 60
+        },
+        {
+          "name": "New Tank",
+          "score": 10
+        },
+        {
+          "name": "Teen X (feat. Future)",
+          "aliases": [
+            "Teen X"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Meh",
+          "score": 60
+        },
+        {
+          "name": "Vamp Anthem",
+          "score": 60
+        },
+        {
+          "name": "New N3on",
+          "score": 60
+        },
+        {
+          "name": "Control",
+          "score": 60
+        },
+        {
+          "name": "Punk Monk",
+          "score": 60
+        },
+        {
+          "name": "On That Time",
+          "score": 60
+        },
+        {
+          "name": "King Vamp",
+          "score": 60
+        },
+        {
+          "name": "Place",
+          "score": 60
+        },
+        {
+          "name": "Sky",
+          "score": 10
+        },
+        {
+          "name": "Over",
+          "score": 60
+        },
+        {
+          "name": "ILoveUIHateU",
+          "score": 100
+        },
+        {
+          "name": "Die4Guy",
+          "score": 60
+        },
+        {
+          "name": "Not PLaying",
+          "score": 60
+        },
+        {
+          "name": "F33l Lik3 Dyin",
+          "score": 30
+        }
+      ]
+    },
+    {
+      "id": "tracks-1677446690",
+      "source": "apple-1677446690",
+      "text": "Name a track on Destroy Lonely’s NO STYLIST (original edition).",
+      "method": "The handpicked gem is VETERAN. Familiar singles score lower; the opening and closing tracks sit one tier below other album cuts.",
+      "answers": [
+        {
+          "name": "JETLGGD",
+          "score": 30
+        },
+        {
+          "name": "BERGDORF",
+          "score": 60
+        },
+        {
+          "name": "<3MYGNG",
+          "score": 60
+        },
+        {
+          "name": "VTMNTSCOAT",
+          "score": 60
+        },
+        {
+          "name": "NOSTYLIST",
+          "score": 10
+        },
+        {
+          "name": "FAKENGGAS",
+          "score": 60
+        },
+        {
+          "name": "SOARIN",
+          "score": 60
+        },
+        {
+          "name": "TURNINUP",
+          "score": 60
+        },
+        {
+          "name": "LNLY",
+          "score": 60
+        },
+        {
+          "name": "PRSSURE",
+          "score": 60
+        },
+        {
+          "name": "ONTHETABLE",
+          "score": 60
+        },
+        {
+          "name": "SWGSKOOL",
+          "score": 60
+        },
+        {
+          "name": "CRYSTLCSTLES",
+          "score": 60
+        },
+        {
+          "name": "DANGEROUS",
+          "score": 60
+        },
+        {
+          "name": "MKEITSTOP",
+          "score": 60
+        },
+        {
+          "name": "ONTHEFLOOR",
+          "score": 60
+        },
+        {
+          "name": "PASSAROUND",
+          "score": 60
+        },
+        {
+          "name": "OTW",
+          "score": 60
+        },
+        {
+          "name": "VETERAN (feat. Ken Carson)",
+          "aliases": [
+            "VETERAN"
+          ],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tracks-1679849306",
+      "source": "apple-1679849306",
+      "text": "Name a track on Ken Carson’s Project X (original edition).",
+      "method": "The handpicked gem is Clutch. Familiar singles score lower; the opening and closing tracks sit one tier below other album cuts.",
+      "answers": [
+        {
+          "name": "Who's Next",
+          "score": 30
+        },
+        {
+          "name": "Rock N Roll",
+          "score": 10
+        },
+        {
+          "name": "Party All Day",
+          "score": 60
+        },
+        {
+          "name": "Change",
+          "score": 60
+        },
+        {
+          "name": "Run + Ran",
+          "score": 60
+        },
+        {
+          "name": "Shake",
+          "score": 60
+        },
+        {
+          "name": "Hella",
+          "score": 60
+        },
+        {
+          "name": "Clutch",
+          "score": 100
+        },
+        {
+          "name": "Till I Die",
+          "score": 60
+        },
+        {
+          "name": "Burnin Up",
+          "score": 60
+        },
+        {
+          "name": "So What",
+          "score": 30
+        }
+      ]
+    },
+    {
+      "id": "tracks-1711600555",
+      "source": "apple-1711600555",
+      "text": "Name a track on Trippie Redd’s Trip At Knight (original edition).",
+      "method": "The handpicked gem is Super Cell. Familiar singles score lower; the opening and closing tracks sit one tier below other album cuts.",
+      "answers": [
+        {
+          "name": "Molly Hearts",
+          "score": 30
+        },
+        {
+          "name": "MP5",
+          "score": 60
+        },
+        {
+          "name": "Betrayal (feat. Drake)",
+          "aliases": [
+            "Betrayal"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Finish Line",
+          "score": 60
+        },
+        {
+          "name": "Holy Smokes (feat. Lil Uzi Vert)",
+          "aliases": [
+            "Holy Smokes"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Super Cell",
+          "score": 100
+        },
+        {
+          "name": "Miss The Rage",
+          "score": 10
+        },
+        {
+          "name": "Supernatural",
+          "score": 60
+        },
+        {
+          "name": "Demon Time",
+          "score": 60
+        },
+        {
+          "name": "Matt Hardy 999",
+          "score": 60
+        },
+        {
+          "name": "Vibes",
+          "score": 60
+        },
+        {
+          "name": "New Money",
+          "score": 60
+        },
+        {
+          "name": "Danny Phantom (feat. XXXTENTACION)",
+          "aliases": [
+            "Danny Phantom"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Space Time",
+          "score": 60
+        },
+        {
+          "name": "Baki",
+          "score": 60
+        },
+        {
+          "name": "iPhone",
+          "score": 60
+        },
+        {
+          "name": "Rich MF (feat. Lil Durk)",
+          "aliases": [
+            "Rich MF"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Captain Crunch (feat. Babyface Ray)",
+          "aliases": [
+            "Captain Crunch"
+          ],
+          "score": 30
+        }
+      ]
+    },
+    {
+      "id": "wlr-guests",
+      "source": "apple-1546163603",
+      "text": "Name a guest artist credited on the original edition of Whole Lotta Red.",
+      "method": "The gem appears on Teen X; the other tiers are editorial estimates of name recognition.",
+      "answers": [
+        {
+          "name": "Kanye West",
+          "aliases": [
+            "Kanye",
+            "Ye"
+          ],
+          "score": 10
+        },
+        {
+          "name": "Kid Cudi",
+          "aliases": [
+            "Cudi"
+          ],
+          "score": 60
+        },
+        {
+          "name": "Future",
+          "score": 100
+        }
+      ]
+    }
+  ]
+}

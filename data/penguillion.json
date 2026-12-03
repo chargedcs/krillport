@@ -1,0 +1,558 @@
+{
+  "id": "penguillion",
+  "sources": [
+    {
+      "id": "flathub",
+      "name": "Flathub · Linux app catalogue",
+      "url": "https://flathub.org/apps"
+    },
+    {
+      "id": "bookworm",
+      "name": "Debian · Bookworm release architectures",
+      "url": "https://www.debian.org/releases/bookworm/"
+    },
+    {
+      "id": "debian",
+      "name": "Debian · release index",
+      "url": "https://www.debian.org/releases/"
+    },
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu · flavour listing",
+      "url": "https://wiki.ubuntu.com/Ubuntu_flavors"
+    },
+    {
+      "id": "coreutils",
+      "name": "GNU · Coreutils manual",
+      "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+    },
+    {
+      "id": "libreoffice",
+      "name": "The Document Foundation · LibreOffice applications",
+      "url": "https://www.libreoffice.org/discover/what-is-libreoffice/"
+    },
+    {
+      "id": "kernel",
+      "name": "Linux kernel · major subsystem documentation",
+      "url": "https://docs.kernel.org/filesystems/"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "flathub-apps",
+      "text": "Name an application listed on Flathub.",
+      "source": "flathub",
+      "method": "Handpicked app tiers reflect desktop familiarity. The gem lets artists draw frame-by-frame animations.",
+      "answers": [
+        {
+          "name": "Firefox",
+          "score": 10
+        },
+        {
+          "name": "GIMP",
+          "score": 10
+        },
+        {
+          "name": "VLC",
+          "score": 10
+        },
+        {
+          "name": "Krita",
+          "score": 30
+        },
+        {
+          "name": "Blender",
+          "score": 30
+        },
+        {
+          "name": "Audacity",
+          "score": 30
+        },
+        {
+          "name": "Inkscape",
+          "score": 60
+        },
+        {
+          "name": "Kdenlive",
+          "score": 60
+        },
+        {
+          "name": "Ardour",
+          "score": 85
+        },
+        {
+          "name": "Pencil2D",
+          "score": 100,
+          "aliases": [
+            "Pencil2D Animation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ports",
+      "text": "Name a CPU architecture officially supported at the launch of Debian 12.",
+      "source": "bookworm",
+      "method": "Desktop architectures start the scale. The gem is IBM’s mainframe architecture.",
+      "answers": [
+        {
+          "name": "amd64",
+          "score": 10,
+          "aliases": [
+            "x86-64",
+            "x64"
+          ]
+        },
+        {
+          "name": "arm64",
+          "score": 10,
+          "aliases": [
+            "aarch64"
+          ]
+        },
+        {
+          "name": "i386",
+          "score": 30,
+          "aliases": [
+            "x86"
+          ]
+        },
+        {
+          "name": "armhf",
+          "score": 60
+        },
+        {
+          "name": "armel",
+          "score": 60
+        },
+        {
+          "name": "mipsel",
+          "score": 85
+        },
+        {
+          "name": "mips64el",
+          "score": 85
+        },
+        {
+          "name": "ppc64el",
+          "score": 85,
+          "aliases": [
+            "ppc64le"
+          ]
+        },
+        {
+          "name": "s390x",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "releases",
+      "text": "Name a stable Debian release codename, from 1.1 through 13.",
+      "source": "debian",
+      "method": "Recent and widely remembered releases score lower. The editorial gem is the dinosaur who lent his name to Debian 1.2.",
+      "answers": [
+        {
+          "name": "Bookworm",
+          "score": 10
+        },
+        {
+          "name": "Bullseye",
+          "score": 10
+        },
+        {
+          "name": "Trixie",
+          "score": 10
+        },
+        {
+          "name": "Jessie",
+          "score": 30
+        },
+        {
+          "name": "Buster",
+          "score": 30
+        },
+        {
+          "name": "Woody",
+          "score": 30
+        },
+        {
+          "name": "Stretch",
+          "score": 30
+        },
+        {
+          "name": "Squeeze",
+          "score": 60
+        },
+        {
+          "name": "Wheezy",
+          "score": 60
+        },
+        {
+          "name": "Buzz",
+          "score": 60
+        },
+        {
+          "name": "Sarge",
+          "score": 85
+        },
+        {
+          "name": "Etch",
+          "score": 85
+        },
+        {
+          "name": "Lenny",
+          "score": 85
+        },
+        {
+          "name": "Potato",
+          "score": 85
+        },
+        {
+          "name": "Slink",
+          "score": 85
+        },
+        {
+          "name": "Hamm",
+          "score": 85
+        },
+        {
+          "name": "Bo",
+          "score": 85
+        },
+        {
+          "name": "Rex",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "flavours",
+      "text": "Name an official Ubuntu 24.04 LTS desktop flavour (besides standard Ubuntu).",
+      "source": "ubuntu",
+      "method": "Long-running popular flavours are familiar. The gem turns an Ubuntu desktop into a classroom.",
+      "answers": [
+        {
+          "name": "Kubuntu",
+          "score": 10
+        },
+        {
+          "name": "Xubuntu",
+          "score": 10
+        },
+        {
+          "name": "Lubuntu",
+          "score": 30
+        },
+        {
+          "name": "Ubuntu MATE",
+          "score": 30,
+          "aliases": [
+            "MATE"
+          ]
+        },
+        {
+          "name": "Ubuntu Budgie",
+          "score": 60,
+          "aliases": [
+            "Budgie"
+          ]
+        },
+        {
+          "name": "Ubuntu Studio",
+          "score": 60
+        },
+        {
+          "name": "Ubuntu Unity",
+          "score": 85,
+          "aliases": [
+            "Unity"
+          ]
+        },
+        {
+          "name": "Ubuntu Cinnamon",
+          "score": 85,
+          "aliases": [
+            "Cinnamon"
+          ]
+        },
+        {
+          "name": "Ubuntu Kylin",
+          "score": 85,
+          "aliases": [
+            "Kylin"
+          ]
+        },
+        {
+          "name": "Edubuntu",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "text": "Name a command in GNU Coreutils’ “Output of entire files” section.",
+      "source": "coreutils",
+      "method": "Shell staples score low. The gem is the generalized base-encoding tool.",
+      "answers": [
+        {
+          "name": "cat",
+          "score": 10
+        },
+        {
+          "name": "base64",
+          "score": 30
+        },
+        {
+          "name": "tac",
+          "score": 60
+        },
+        {
+          "name": "od",
+          "score": 60
+        },
+        {
+          "name": "nl",
+          "score": 85
+        },
+        {
+          "name": "base32",
+          "score": 85
+        },
+        {
+          "name": "basenc",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "text": "Name a command in GNU Coreutils’ “Output of parts of files” section.",
+      "source": "coreutils",
+      "method": "Everyday inspection commands lead. The gem splits files at context lines.",
+      "answers": [
+        {
+          "name": "head",
+          "score": 10
+        },
+        {
+          "name": "tail",
+          "score": 10
+        },
+        {
+          "name": "split",
+          "score": 30
+        },
+        {
+          "name": "csplit",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "text": "Name one of the six main applications in the LibreOffice suite.",
+      "source": "libreoffice",
+      "method": "Everyday document and spreadsheet tools score lower. The gem is the formula editor.",
+      "answers": [
+        {
+          "name": "Writer",
+          "score": 10,
+          "aliases": [
+            "LibreOffice Writer"
+          ]
+        },
+        {
+          "name": "Calc",
+          "score": 10,
+          "aliases": [
+            "LibreOffice Calc"
+          ]
+        },
+        {
+          "name": "Impress",
+          "score": 30,
+          "aliases": [
+            "LibreOffice Impress"
+          ]
+        },
+        {
+          "name": "Draw",
+          "score": 60,
+          "aliases": [
+            "LibreOffice Draw"
+          ]
+        },
+        {
+          "name": "Base",
+          "score": 85,
+          "aliases": [
+            "LibreOffice Base"
+          ]
+        },
+        {
+          "name": "Math",
+          "score": 100,
+          "aliases": [
+            "LibreOffice Math"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filesystems",
+      "text": "Name a filesystem with its own guide in the kernel’s filesystems index.",
+      "source": "kernel",
+      "method": "Editorial tiers favour filesystems recognized by Linux desktop users. The gem is a log-structured filesystem supporting continuous snapshots.",
+      "answers": [
+        {
+          "name": "ext4",
+          "score": 10
+        },
+        {
+          "name": "Btrfs",
+          "score": 10
+        },
+        {
+          "name": "XFS",
+          "score": 30
+        },
+        {
+          "name": "FAT",
+          "score": 30,
+          "aliases": [
+            "VFAT"
+          ]
+        },
+        {
+          "name": "ext2",
+          "score": 30
+        },
+        {
+          "name": "Ceph",
+          "score": 60,
+          "aliases": [
+            "CephFS"
+          ]
+        },
+        {
+          "name": "F2FS",
+          "score": 60
+        },
+        {
+          "name": "SquashFS",
+          "score": 60
+        },
+        {
+          "name": "tmpfs",
+          "score": 60
+        },
+        {
+          "name": "NFS",
+          "score": 60
+        },
+        {
+          "name": "OverlayFS",
+          "score": 60
+        },
+        {
+          "name": "ext3",
+          "score": 60
+        },
+        {
+          "name": "EROFS",
+          "score": 85
+        },
+        {
+          "name": "UBIFS",
+          "score": 85
+        },
+        {
+          "name": "OCFS2",
+          "score": 85
+        },
+        {
+          "name": "GFS2",
+          "score": 85
+        },
+        {
+          "name": "Minix",
+          "score": 85
+        },
+        {
+          "name": "Cramfs",
+          "score": 85
+        },
+        {
+          "name": "JFS",
+          "score": 85
+        },
+        {
+          "name": "9p",
+          "score": 85,
+          "aliases": [
+            "v9fs"
+          ]
+        },
+        {
+          "name": "AFS",
+          "score": 85
+        },
+        {
+          "name": "BFS",
+          "score": 85
+        },
+        {
+          "name": "CIFS",
+          "score": 85
+        },
+        {
+          "name": "eCryptfs",
+          "score": 85
+        },
+        {
+          "name": "HFS",
+          "score": 85
+        },
+        {
+          "name": "HFSPlus",
+          "score": 85,
+          "aliases": [
+            "HFS+"
+          ]
+        },
+        {
+          "name": "NTFS3",
+          "score": 85
+        },
+        {
+          "name": "OrangeFS",
+          "score": 85
+        },
+        {
+          "name": "QNX6",
+          "score": 85
+        },
+        {
+          "name": "UDF",
+          "score": 85
+        },
+        {
+          "name": "ZoneFS",
+          "score": 85
+        },
+        {
+          "name": "Fuse",
+          "score": 85,
+          "aliases": [
+            "FUSE filesystem"
+          ]
+        },
+        {
+          "name": "NILFS2",
+          "score": 100
+        }
+      ]
+    }
+  ]
+}

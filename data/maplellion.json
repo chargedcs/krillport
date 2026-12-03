@@ -1,0 +1,473 @@
+{
+  "id": "maplellion",
+  "sources": [
+    {
+      "id": "parks-canada",
+      "name": "Parks Canada · administered places",
+      "url": "https://open.canada.ca/data/en/dataset/e1f0c975-f40c-4313-9be2-beb951e35f4e"
+    },
+    {
+      "id": "regions",
+      "name": "Discover Canada · Canada’s regions",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-regions.html"
+    },
+    {
+      "id": "lakes",
+      "name": "Environment and Climate Change Canada · large lakes",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/science-technology/changing-climate-report-2026/cccr-chapter-5-en.html"
+    },
+    {
+      "id": "mint",
+      "name": "Royal Canadian Mint · classic circulation designs",
+      "url": "https://www.mint.ca/en/blog/2023-02-2023-obverses"
+    },
+    {
+      "id": "olympics",
+      "name": "Canadian Olympic Committee · host cities",
+      "url": "https://olympic.ca/games/"
+    },
+    {
+      "id": "space",
+      "name": "Canadian Space Agency · Canadian astronauts",
+      "url": "https://www.asc-csa.gc.ca/eng/astronauts/"
+    },
+    {
+      "id": "nhl",
+      "name": "NHL · team directory",
+      "url": "https://www.nhl.com/info/teams/"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "parks",
+      "text": "Name a Canadian national park or national park reserve.",
+      "source": "parks-canada",
+      "method": "Familiar gateway parks score lower. The editorial gem is a coastal park with a rainforest interior.",
+      "answers": [
+        {
+          "name": "Banff",
+          "score": 10
+        },
+        {
+          "name": "Jasper",
+          "score": 10
+        },
+        {
+          "name": "Fundy",
+          "score": 30
+        },
+        {
+          "name": "Yoho",
+          "score": 30
+        },
+        {
+          "name": "Kluane",
+          "score": 60
+        },
+        {
+          "name": "Elk Island",
+          "score": 60
+        },
+        {
+          "name": "Wood Buffalo",
+          "score": 85
+        },
+        {
+          "name": "Auyuittuq",
+          "score": 85
+        },
+        {
+          "name": "Gwaii Haanas",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "provinces",
+      "text": "Name a Canadian province or territory.",
+      "source": "regions",
+      "method": "Editorial familiarity puts the most populous provinces near the start and smaller jurisdictions farther along.",
+      "answers": [
+        {
+          "name": "Ontario",
+          "score": 10,
+          "aliases": [
+            "ON"
+          ]
+        },
+        {
+          "name": "Quebec",
+          "score": 10,
+          "aliases": [
+            "QC"
+          ]
+        },
+        {
+          "name": "British Columbia",
+          "score": 10,
+          "aliases": [
+            "BC"
+          ]
+        },
+        {
+          "name": "Alberta",
+          "score": 30,
+          "aliases": [
+            "AB"
+          ]
+        },
+        {
+          "name": "Manitoba",
+          "score": 30,
+          "aliases": [
+            "MB"
+          ]
+        },
+        {
+          "name": "Nova Scotia",
+          "score": 30,
+          "aliases": [
+            "NS"
+          ]
+        },
+        {
+          "name": "Saskatchewan",
+          "score": 60,
+          "aliases": [
+            "SK"
+          ]
+        },
+        {
+          "name": "New Brunswick",
+          "score": 60,
+          "aliases": [
+            "NB"
+          ]
+        },
+        {
+          "name": "Newfoundland and Labrador",
+          "score": 60,
+          "aliases": [
+            "NL"
+          ]
+        },
+        {
+          "name": "Yukon",
+          "score": 15,
+          "aliases": [
+            "YT"
+          ]
+        },
+        {
+          "name": "Northwest Territories",
+          "score": 85,
+          "aliases": [
+            "NWT",
+            "NT"
+          ]
+        },
+        {
+          "name": "Nunavut",
+          "score": 85,
+          "aliases": [
+            "NU"
+          ]
+        },
+        {
+          "name": "Prince Edward Island",
+          "score": 100,
+          "aliases": [
+            "PEI",
+            "PE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capitals",
+      "text": "Name the capital of a Canadian province or territory.",
+      "source": "regions",
+      "method": "Frequently recalled seats score lower. The gem is the territorial capital on Great Slave Lake.",
+      "answers": [
+        {
+          "name": "Toronto",
+          "score": 10
+        },
+        {
+          "name": "Quebec City",
+          "score": 10,
+          "aliases": [
+            "Québec"
+          ]
+        },
+        {
+          "name": "Edmonton",
+          "score": 30
+        },
+        {
+          "name": "Victoria",
+          "score": 30
+        },
+        {
+          "name": "Winnipeg",
+          "score": 30
+        },
+        {
+          "name": "Regina",
+          "score": 60
+        },
+        {
+          "name": "Halifax",
+          "score": 60
+        },
+        {
+          "name": "Fredericton",
+          "score": 60
+        },
+        {
+          "name": "Charlottetown",
+          "score": 85
+        },
+        {
+          "name": "St. John's",
+          "score": 85
+        },
+        {
+          "name": "Whitehorse",
+          "score": 85
+        },
+        {
+          "name": "Iqaluit",
+          "score": 85
+        },
+        {
+          "name": "Yellowknife",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "great-lakes",
+      "text": "Name a Great Lake that touches Canada.",
+      "source": "lakes",
+      "method": "Ranks follow editorial familiarity. The gem is the lake named for the Wendat people.",
+      "answers": [
+        {
+          "name": "Ontario",
+          "score": 10,
+          "aliases": [
+            "Lake Ontario"
+          ]
+        },
+        {
+          "name": "Superior",
+          "score": 30,
+          "aliases": [
+            "Lake Superior"
+          ]
+        },
+        {
+          "name": "Erie",
+          "score": 60,
+          "aliases": [
+            "Lake Erie"
+          ]
+        },
+        {
+          "name": "Huron",
+          "score": 100,
+          "aliases": [
+            "Lake Huron"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coin",
+      "text": "Name one of the five classic reverse designs the Mint listed in its 2023 circulation tribute.",
+      "source": "mint",
+      "method": "Common animal motifs come first. The gem is the schooner on the dime.",
+      "answers": [
+        {
+          "name": "Loon",
+          "score": 10,
+          "aliases": [
+            "Common loon"
+          ]
+        },
+        {
+          "name": "Beaver",
+          "score": 30
+        },
+        {
+          "name": "Polar bear",
+          "score": 60
+        },
+        {
+          "name": "Caribou",
+          "score": 85
+        },
+        {
+          "name": "Bluenose",
+          "score": 100,
+          "aliases": [
+            "The Bluenose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "host-cities",
+      "text": "Name a Canadian city that hosted the Olympics between 1976 and 2010.",
+      "source": "olympics",
+      "method": "The most recent Games score lowest. The gem hosted Canada’s first Winter Games.",
+      "answers": [
+        {
+          "name": "Vancouver",
+          "score": 10
+        },
+        {
+          "name": "Montreal",
+          "score": 60
+        },
+        {
+          "name": "Calgary",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "text": "Name a Canadian Space Agency astronaut who flew to space before 2020.",
+      "source": "space",
+      "method": "Editorial tiers reflect public recognition. The gem became the first Canadian to spend six months aboard the ISS.",
+      "answers": [
+        {
+          "name": "Chris Hadfield",
+          "score": 10,
+          "aliases": [
+            "Hadfield"
+          ]
+        },
+        {
+          "name": "Marc Garneau",
+          "score": 30,
+          "aliases": [
+            "Garneau"
+          ]
+        },
+        {
+          "name": "Roberta Bondar",
+          "score": 30,
+          "aliases": [
+            "Bondar"
+          ]
+        },
+        {
+          "name": "Julie Payette",
+          "score": 60,
+          "aliases": [
+            "Payette"
+          ]
+        },
+        {
+          "name": "David Saint-Jacques",
+          "score": 60,
+          "aliases": [
+            "Saint-Jacques"
+          ]
+        },
+        {
+          "name": "Steve MacLean",
+          "score": 85,
+          "aliases": [
+            "MacLean"
+          ]
+        },
+        {
+          "name": "Dave Williams",
+          "score": 85,
+          "aliases": [
+            "Dafydd Williams",
+            "Williams"
+          ]
+        },
+        {
+          "name": "Bjarni Tryggvason",
+          "score": 85,
+          "aliases": [
+            "Tryggvason"
+          ]
+        },
+        {
+          "name": "Robert Thirsk",
+          "score": 100,
+          "aliases": [
+            "Bob Thirsk",
+            "Thirsk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nhl",
+      "text": "Name a Canadian-based franchise from the 2024–25 NHL season.",
+      "source": "nhl",
+      "method": "Editorial recognition of club nicknames sets the tiers. Winnipeg is the gem.",
+      "answers": [
+        {
+          "name": "Toronto Maple Leafs",
+          "score": 10,
+          "aliases": [
+            "Maple Leafs",
+            "Leafs"
+          ]
+        },
+        {
+          "name": "Montreal Canadiens",
+          "score": 10,
+          "aliases": [
+            "Canadiens",
+            "Habs"
+          ]
+        },
+        {
+          "name": "Edmonton Oilers",
+          "score": 30,
+          "aliases": [
+            "Oilers"
+          ]
+        },
+        {
+          "name": "Vancouver Canucks",
+          "score": 30,
+          "aliases": [
+            "Canucks"
+          ]
+        },
+        {
+          "name": "Calgary Flames",
+          "score": 60,
+          "aliases": [
+            "Flames"
+          ]
+        },
+        {
+          "name": "Ottawa Senators",
+          "score": 85,
+          "aliases": [
+            "Senators",
+            "Sens"
+          ]
+        },
+        {
+          "name": "Winnipeg Jets",
+          "score": 100,
+          "aliases": [
+            "Jets"
+          ]
+        }
+      ]
+    }
+  ]
+}
