@@ -1,1 +1,2 @@
-.krillport-cache/
+/.krillport-cache/
+/node_modules/

@@ -1,39 +1,81 @@
-# Krillport
+<p align="center">
+  <img src="docs/media/krillport-logo.png" width="96" height="96" alt="Krillport pixel-art lighthouse">
+</p>
 
-Six pixel-art trivia worlds share a harbor. Choose a world, answer seven prompts and travel farther with uncommon answers. A daily run is shared by UTC date. Unlimited serves questions you have yet to see first. Within a run, the deck favors different topics. A guess outside the answer bank leaves the timer running, and close spelling suggestions need a second submission.
+<h1 align="center">Krillport</h1>
+
+<p align="center">
+  <strong>Six worlds. Seven questions. The rarer your answer, the farther you go.</strong><br>
+  A browser trivia arcade inspired by <a href="https://krillion.io/">Krillion</a>, with original pixel art and sourced questions.
+</p>
+
+<p align="center">
+  <a href="#how-to-play">How to play</a> ·
+  <a href="#play-locally">Play locally</a> ·
+  <a href="#self-host-or-deploy">Deploy</a> ·
+  <a href="docs/development.md">Development</a> ·
+  <a href="UNLICENSE">Unlicense</a>
+</p>
+
+<p align="center">
+  <a href="docs/media/harbor.webp"><img src="docs/media/harbor.webp" width="47%" alt="Krillport harbor beneath a pixel lighthouse, with six worlds to choose from"></a>
+  <a href="docs/media/dojang.webp"><img src="docs/media/dojang.webp" width="47%" alt="Dojangillion showing a 100-point Black Belt answer in a pixel-art training hall"></a>
+</p>
+
+<p align="center"><sub>The harbor selector and a scored answer in Dojangillion, captured in Firefox.</sub></p>
+
+## How to play
+
+Pick a world and type one answer per question. You have 25 seconds to find something that fits. If the game doesn't recognize a guess, you can try again while the clock runs. When it finds a close spelling, submit the suggestion again to confirm it. Rarer answers earn more points, up to 100 for each question's handpicked gem.
+
+- **Daily** gives players the same seven questions in each world and rolls over at midnight UTC. Your progress is saved in your browser.
+- **Unlimited** serves questions you haven't seen first. Each world has its own history, and a run never shows the same question twice.
+- **Sources** lists each world's references. The recap lets you browse accepted answers and see how each prompt was scored.
+
+| World | Topic |
+| --- | --- |
+| Clutchillion | Counter-Strike 2 esports, teams, and Major history |
+| Tickrillion | Counter-Strike 2 maps, equipment, and item collections |
+| Penguillion | Linux, open-source software, and the tools around it |
+| 808illion | Rage rap releases, tracks, and guest credits |
+| Dojangillion | Taekwondo forms, terminology, and sparring rules |
+| Maplellion | Canadian geography, culture, and history |
 
 ## Play locally
 
-With Node.js 22 or newer, run these commands from a terminal:
+Use Node.js 22 or newer. The project has no npm dependencies.
 
 ```sh
-cd ~/Projects/krillport
 npm start
 ```
 
-Open http://127.0.0.1:4173. The shipped snapshots and font work without an internet connection. There are no packages to install. To serve a private LAN, set `HOST=0.0.0.0`; set `PORT` to change the port.
+Run the command from the repository root, then open [localhost:4173](http://localhost:4173). The bundled questions work offline once the local server is running.
 
-## Deploy
+## Self-host or deploy
 
-Copy the contents of `public/` to a static web host. Publish the entire directory, including the historical bank files. All links are relative, so a subdirectory works too. Upload bank files before updating their index, or deploy the directory as one release. Serve the index and entry page with revalidation so clients see new editions. Players keep their daily status in the current browser profile and origin.
+**Static host.** Publish the contents of `public/` with `index.html` at the web root. Keep `packs/index.json` and every bank file it references together. A build command, database, and API keys are unnecessary. Configure revalidation for `index.html` and `packs/index.json` so browsers see new releases. Publish the directory in one deployment when your host supports it.
 
-## Refresh the answers
+**Cloudflare Workers Static Assets.** From an authenticated Wrangler session, run the command below from the repository root. Cloudflare supplies a public `workers.dev` address. [Cloudflare deployment guide](https://developers.cloudflare.com/workers/static-assets/get-started/)
 
 ```sh
-npm run update
-npm run validate
-npm test
+npx wrangler deploy --assets ./public --name krillport
 ```
 
-Review the update report and generated diff, then deploy `public/` again. Refreshing the banks is a developer operation. Playing never requires third-party API calls or credentials. The Sources button lists each world’s references; Behind the score explains a particular prompt and reveals its gem. See [data maintenance](docs/data.md) for exact feed behavior and editorial review.
+**Your own server.** Point a static server such as Caddy or Nginx at `public/`. To try the included Node server on your LAN, run `HOST=0.0.0.0 PORT=4173 npm start` and visit the host's LAN address on port 4173 from another device.
 
-## Add a world
+## Develop and refresh
 
-1. Copy a file in `data/` and give the pack a unique lowercase ID. Supply its sources and more than seven distinct, clearly scoped prompts. Give every prompt a ranking method, a source, accepted answers and one 100-point gem. Check that aliases identify exactly one answer within the prompt.
-2. Register the same ID in `public/js/worlds.js`, with its display name, topic, accent, journey, units, and six tier names in point order (10, 15, 30, 60, 85, 100).
-3. Add the world’s panorama to `public/js/art.js`. The same drawing appears at card and full viewport sizes. Progress ranges from 0 to 1 and time is in seconds.
-4. Add a source adapter when the world has a structured feed. Use the updater and validation commands above, then test daily, unlimited and the sources menu. The harbor builds its selector from the world registry.
+```sh
+npm test
+npm run validate
+npm run update
+```
 
-## Credits
+Tests and validation use the bundled data. The updater uses the internet to refresh structured sources and flags editorial sources for review. Inspect the changes, then redeploy `public/`. Refreshed data enters the next UTC Daily. Unlimited can use the newest edition immediately.
 
-Original game concept and scoring reference: [Krillion](https://krillion.io/faq). Krillport uses original pixel scenes, themed answer banks and independent scores. VT323 by Peter Hull is bundled under the SIL Open Font License in `public/fonts/OFL.txt`.
+- [Development guide](docs/development.md) maps the codebase and walks through a first change.
+- [Question banks and sources](docs/data.md) covers the pack format, feed adapters, and editorial review.
+
+## License
+
+Krillport's original work is dedicated to the public domain under the [Unlicense](UNLICENSE). The bundled VT323 typeface uses the [SIL Open Font License](public/fonts/OFL.txt). The question banks cite their upstream sources, whose own terms apply to their material. [Data and provenance](docs/data.md)

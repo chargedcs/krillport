@@ -11,5 +11,6 @@
     "test": "node --test",
     "validate": "node scripts/update.mjs --validate",
     "update": "node scripts/update.mjs"
-  }
+  },
+  "license": "Unlicense"
 }
