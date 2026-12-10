@@ -76,6 +76,6 @@ Tests and validation use the bundled data. The updater uses the internet to refr
 - [Development guide](docs/development.md) maps the codebase and walks through a first change.
 - [Question banks and sources](docs/data.md) covers the pack format, feed adapters, and editorial review.
 
-## License
+## Licence
 
 Krillport's original work is dedicated to the public domain under the [Unlicense](UNLICENSE). The bundled VT323 typeface uses the [SIL Open Font License](public/fonts/OFL.txt). The question banks cite their upstream sources, whose own terms apply to their material. [Data and provenance](docs/data.md)
