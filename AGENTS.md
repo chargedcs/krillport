@@ -12,8 +12,8 @@ Start with [the development guide](docs/development.md) for the code map and [th
 
 ## Commit identity
 
-For commits made by Codex, set the identity on that command so each commit credits Codex as both author and committer and the maintainer's Git configuration stays intact.
+For commits made by Gemini/Antigravity, set the identity on that command so each commit credits Gemini as both author and committer and the maintainer's Git configuration stays intact.
 
 ```sh
-git -c user.name=Codex -c user.email=codex@openai.com commit -m "Describe the change"
+git -c user.name=Gemini -c user.email=200291788+gemini-code-assist@users.noreply.github.com commit -m "Describe the change"
 ```
