@@ -1,2 +1,3 @@
 /.krillport-cache/
 /node_modules/
+/.wrangler/

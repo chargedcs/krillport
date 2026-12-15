@@ -31,3 +31,11 @@ The updater generates `public/packs/bank-*.json`. Use the authored packs for edi
 2. Add the same world ID to `public/js/worlds.js` with its label, accent colour, progression units, and six tiers in the order 10, 15, 30, 60, 85, 100.
 3. Add the world's scene in `public/js/art.js`. The renderer uses the same scene for the world card and gameplay. Progress ranges from 0 to 1 and time is in seconds.
 4. Run the update and verification commands above. Check that the new card opens in the harbor, both modes start, and the Sources menu shows the pack's references.
+
+## Deploy live
+
+The public instance is hosted on Cloudflare Pages at [krillport.pages.dev](https://krillport.pages.dev). After `npm test` and `npm run validate` pass, publish `public/` with:
+
+```sh
+wrangler pages deploy ./public --project-name krillport --branch main
+```

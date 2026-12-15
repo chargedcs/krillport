@@ -10,6 +10,17 @@ Start with [the development guide](docs/development.md) for the code map and [th
 - Edit source-backed questions in `data/`, keep prompt IDs stable, and regenerate with `npm run update`. Commit the generated manifest and new snapshot together. Keep previously published snapshots available because saved runs refer to them by filename.
 - Use Node.js 22 or newer. Run `npm test` and `npm run validate` for game or data changes. Test visible gameplay changes in the browser.
 
+## Live deployment
+
+- The public instance is hosted on Cloudflare Pages (`krillport` project) at `https://krillport.pages.dev`.
+- After verifying game or bank changes (`npm test && npm run validate`), deploy `public/` to update the live site:
+
+```sh
+wrangler pages deploy ./public --project-name krillport --branch main
+```
+
+- On NixOS where `node`/`wrangler` are not in `PATH`, run via `HOME=/home/sou nix-shell -p wrangler --run "wrangler pages deploy ./public --project-name krillport --branch main"`. Wrangler OAuth is authenticated under `/home/sou`, and the `cloudflare_cloudflare` MCP server is also available.
+
 ## Commit identity
 
 For commits made by Gemini/Antigravity, set the identity on that command so each commit credits Gemini as both author and committer and the maintainer's Git configuration stays intact.

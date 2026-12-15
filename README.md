@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://krillport.pages.dev">Play online</a> ·
   <a href="#how-to-play">How to play</a> ·
   <a href="#play-locally">Play locally</a> ·
   <a href="#self-host-or-deploy">Deploy</a> ·
@@ -25,6 +26,8 @@
 <p align="center"><sub>The harbor selector and a scored answer in Dojangillion, captured in Firefox.</sub></p>
 
 ## How to play
+
+Play the public instance at [krillport.pages.dev](https://krillport.pages.dev), or [run it locally](#play-locally).
 
 Pick a world and type one answer per question. You have 25 seconds to find something that fits. If the game doesn't recognize a guess, you can try again while the clock runs. When it finds a close spelling, submit the suggestion again to confirm it. Rarer answers earn more points, up to 100 for each question's handpicked gem.
 
@@ -54,6 +57,12 @@ Run the command from the repository root, then open [localhost:4173](http://loca
 ## Self-host or deploy
 
 **Static host.** Publish the contents of `public/` with `index.html` at the web root. Keep `packs/index.json` and every bank file it references together. A build command, database, and API keys are unnecessary. Configure revalidation for `index.html` and `packs/index.json` so browsers see new releases. Publish the directory in one deployment when your host supports it.
+
+**Cloudflare Pages.** The public instance is hosted on Cloudflare Pages at [krillport.pages.dev](https://krillport.pages.dev). From an authenticated Wrangler session, deploy `public/` with:
+
+```sh
+npx wrangler pages deploy ./public --project-name krillport --branch main
+```
 
 **Cloudflare Workers Static Assets.** From an authenticated Wrangler session, run the command below from the repository root. Cloudflare supplies a public `workers.dev` address. [Cloudflare deployment guide](https://developers.cloudflare.com/workers/static-assets/get-started/)
 
