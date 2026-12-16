@@ -163,12 +163,27 @@ async function loadBank(file) {
   if (!banks.has(file)) banks.set(file, await json("packs/" + file));
   return banks.get(file);
 }
-async function currentVersion(day, mode) {
+async function loadWorldPack(id, day, mode, pinnedFile = null) {
+  if (pinnedFile) {
+    const bank = await loadBank(pinnedFile);
+    const found = bank.find((p) => p.id === id);
+    if (!found) throw Error("Missing world");
+    return { file: pinnedFile, pack: found };
+  }
   const m = await json("packs/index.json");
-  const v =
+  const primary =
     mode === "unlimited" ? m.versions.at(-1) : activeVersion(m.versions, day);
-  if (!v) throw Error("No active edition");
-  return v.file;
+  if (!primary) throw Error("No active edition");
+  let file = primary.file;
+  let bank = await loadBank(file);
+  let found = bank.find((p) => p.id === id);
+  if (!found && m.versions.at(-1) && m.versions.at(-1).file !== file) {
+    file = m.versions.at(-1).file;
+    bank = await loadBank(file);
+    found = bank.find((p) => p.id === id);
+  }
+  if (!found) throw Error("Missing world");
+  return { file, pack: found };
 }
 function hub() {
   app.innerHTML =
@@ -242,12 +257,10 @@ async function route() {
     escape(world.name) +
     "…</p></div>";
   try {
-    const file = await currentVersion(dateKey()),
-      bank = await loadBank(file);
+    const loaded = await loadWorldPack(id, dateKey());
     if (ticket !== routeNumber) return;
-    version = file;
-    pack = bank.find((p) => p.id === id);
-    if (!pack) throw Error("Missing world");
+    version = loaded.file;
+    pack = loaded.pack;
     $("sources").hidden = false;
     intro();
   } catch {
@@ -265,12 +278,10 @@ async function launch(mode) {
     day = dateKey();
   const saved = mode === "daily" ? read(runKey(id, day)) : null;
   try {
-    const file = saved?.version ?? (await currentVersion(day, mode)),
-      bank = await loadBank(file);
+    const loaded = await loadWorldPack(id, day, mode, saved?.version ?? null);
     if (ticket !== routeNumber) return;
-    version = file;
-    pack = bank.find((p) => p.id === id);
-    if (!pack) throw Error();
+    version = loaded.file;
+    pack = loaded.pack;
     if (mode === "daily") {
       const key = runKey(id, day);
       await dailyLock(key, () => {

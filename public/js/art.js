@@ -266,6 +266,50 @@ export function drawScene(canvas, id, progress, time) {
     rect(mx + 5, h * 0.3 + 6, 8, 2, "#d8f1bd");
     rect(mx + 14, h * 0.3 + 10, 5, 2, "#d8f1bd");
     rect(mx + 13, h * 0.3 + 24, 6, 5, "#233741");
+  } else if (id === "wrldillion") {
+    sky(p > 0.5 ? "#1b1136" : "#42215c", p > 0.5 ? "#69388c" : "#de7a72");
+    for (let i = 0; i < 24; i++) {
+      const sx = noise(i + 11) * w,
+        sy = noise(i + 41) * h * 0.48;
+      if ((i + Math.floor(t * 2)) % 5 !== 0) rect(sx, sy, 1, 1, "#f7e8ff");
+    }
+    const moonX = w * 0.78,
+      moonY = h * 0.2;
+    rect(moonX, moonY, 12, 12, "#ffe19e");
+    rect(moonX + 2, moonY - 2, 8, 16, "#ffe19e");
+    rect(moonX + 4, moonY + 1, 8, 10, p > 0.5 ? "#261747" : "#51286b");
+    const road = h * 0.72;
+    for (let i = 0; i < w / 34 + 3; i++) {
+      const x = tile(i, 36, p * 80),
+        bh = h * (0.18 + noise(i + 7) * 0.32),
+        bw = 24 + Math.floor(noise(i + 19) * 10);
+      rect(x, road - bh, bw, bh, "#18102b");
+      for (let wy = 4; wy < bh - 6; wy += 5)
+        for (let wx = 3; wx < bw - 5; wx += 6)
+          if (noise(i * 13 + wx + wy) > 0.45)
+            rect(
+              x + wx,
+              road - bh + wy,
+              2,
+              3,
+              (i + wx + wy) % 3 === 0 ? "#ffd47e" : "#c99bff",
+            );
+    }
+    const signX = tile(2, 140, p * 140);
+    rect(signX + 12, road - 18, 2, 18, "#291a45");
+    rect(signX, road - 29, 26, 12, "#24133d");
+    rect(signX + 1, road - 28, 24, 10, "#3b235a");
+    for (const dx of [3, 10, 17]) {
+      rect(signX + dx, road - 26, 4, 1, "#c99bff");
+      rect(signX + dx, road - 26, 1, 4, "#c99bff");
+      rect(signX + dx + 3, road - 26, 1, 6, "#c99bff");
+      rect(signX + dx, road - 23, 4, 1, "#c99bff");
+      rect(signX + dx, road - 20, 4, 1, "#c99bff");
+    }
+    rect(0, road, w, h - road, "#150e24");
+    rect(0, road, w, 2, "#c99bff");
+    for (let i = 0; i < w / 26 + 3; i++)
+      rect(tile(i, 28, p * 220), road + (h - road) * 0.46, 12, 2, "#f3c977");
   } else {
     const rap = id === "808illion";
     sky(rap ? "#34263e" : "#1d3450", rap ? "#9d5e88" : "#466a91");
@@ -315,6 +359,8 @@ export function drawScene(canvas, id, progress, time) {
     b: "#e8ae74",
     c: "#518f9d",
     y: "#fac96c",
+    v: "#c99bff",
+    d: "#3b235a",
   };
   const sprites = {
     dojangillion: [
@@ -370,6 +416,15 @@ export function drawScene(canvas, id, progress, time) {
       "...k...",
       "..k....",
       ".kk....",
+    ],
+    wrldillion: [
+      "..kkk..",
+      ".kbbbk.",
+      ".kbkbk.",
+      ".vvvvv.",
+      ".vvyvv.",
+      "..ddd..",
+      ".k...k.",
     ],
   };
   const char = sprites[id] ?? sprites.penguillion,

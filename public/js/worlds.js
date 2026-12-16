@@ -83,4 +83,19 @@ export const worlds = {
       "Northern Lights",
     ],
   },
+  wrldillion: {
+    name: "WRLDillion",
+    topic: "Juice WRLD",
+    colour: "#c99bff",
+    route: "From the SoundCloud sessions to 999 eternity",
+    unit: "freestyle bars",
+    tiers: [
+      "SoundCloud Era",
+      "Viral Snippet",
+      "Studio Session",
+      "Vault Diver",
+      "One-Take Freestyle",
+      "999 Legend",
+    ],
+  },
 };

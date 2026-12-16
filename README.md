@@ -5,7 +5,7 @@
 <h1 align="center">Krillport</h1>
 
 <p align="center">
-  <strong>Six worlds. Seven questions. The rarer your answer, the farther you go.</strong><br>
+  <strong>Seven worlds. Seven questions. The rarer your answer, the farther you go.</strong><br>
   A browser trivia arcade inspired by <a href="https://krillion.io/">Krillion</a>, with original pixel art and sourced questions.
 </p>
 
@@ -43,6 +43,7 @@ Pick a world and type one answer per question. You have 25 seconds to find somet
 | 808illion | Rage rap releases, tracks, and guest credits |
 | Dojangillion | Taekwondo forms, terminology, and sparring rules |
 | Maplellion | Canadian geography, culture, and history |
+| WRLDillion | Juice WRLD released discography, unreleased vault leaks, and career trivia |
 
 ## Play locally
 
