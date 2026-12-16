@@ -189,25 +189,6 @@ export function drawScene(canvas, id, progress, time) {
     trees(horizon, "#315c69", 8, p * 95);
     trees(h * 0.86, "#214751", 19, p * 188);
     rect(0, h * 0.86, w, h * 0.14, "#183948");
-  } else if (id === "tickrillion") {
-    sky("#729baa", "#f0ca90");
-    rect(0, horizon, w, h, "#ad8e66");
-    for (let i = 0; i < w / 40 + 3; i++) {
-      const x = tile(i, 43, p * 210),
-        hh = h * (0.17 + noise(i) * 0.23);
-      rect(x, horizon - hh, 41, hh, "#ba9166");
-      rect(x - 2, horizon - hh, 44, 3, "#ead3a1");
-      rect(x + 4, horizon - hh + 5, 7, 9, "#334554");
-      rect(x + 16, horizon - hh + 5, 7, 9, "#3e5057");
-      rect(x + 27, horizon - 14, 9, 14, "#715647");
-    }
-    for (let i = 0; i < 5; i++) {
-      const x = tile(i, 85, p * 280),
-        y = h * 0.77;
-      rect(x, y - 15, 20, 16, "#6e654d");
-      rect(x + 2, y - 13, 16, 12, "#a89565");
-      rect(x + 3, y - 8, 15, 2, "#6e654d");
-    }
   } else if (id === "dojangillion") {
     sky("#947f74", "#dbbe9e");
     const floor = h * 0.68;
@@ -387,15 +368,6 @@ export function drawScene(canvas, id, progress, time) {
       "..bb...",
       ".rcbr..",
       "..rr...",
-      ".k..k..",
-      ".k..k..",
-    ],
-    tickrillion: [
-      "..gg...",
-      ".gggg..",
-      "..bb...",
-      ".ggcg..",
-      "..gg...",
       ".k..k..",
       ".k..k..",
     ],

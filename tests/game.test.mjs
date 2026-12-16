@@ -87,3 +87,18 @@ test("unlimited prefers unseen prompts and rounds spread related questions out",
     ),
   );
 });
+
+test("daily runs cycle through all prompts without repeating across consecutive days", () => {
+  const cyclePack = {
+    id: "cycle-test",
+    prompts: Array.from({ length: 28 }, (_, i) => ({
+      id: "p" + i,
+      group: "g" + (i % 7),
+      answers,
+    })),
+  };
+  const days = ["2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"];
+  const dealt = days.map((d) => deal(cyclePack, "cycle-test|" + d));
+  assert.deepEqual(dealt[0], deal(cyclePack, "cycle-test|2026-12-17"));
+  assert.equal(new Set(dealt.flat()).size, 28);
+});

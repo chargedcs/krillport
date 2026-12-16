@@ -200,7 +200,7 @@ export const adapters = [
       "Imported teams use their best position in archived Valve global standings. Top 10 earn 10, top 40 earn 30, top 120 earn 60, and the rest earn 85. Reviewed tiers take precedence.",
   },
   {
-    world: "tickrillion",
+    world: "clutchillion",
     prompt: "collections",
     source: "cs-items",
     load: collections,

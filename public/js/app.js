@@ -197,9 +197,13 @@ function hub() {
           w.colour +
           '"><canvas data-world="' +
           id +
-          '" aria-hidden="true"></canvas><div class="card-label"><small>' +
+          '" aria-hidden="true"></canvas><div class="card-label"><div class="card-meta"><small>' +
           escape(w.topic) +
-          "</small><strong>" +
+          "</small>" +
+          (w.scale === "focused"
+            ? '<span class="badge focused">Deep dive</span>'
+            : '<span class="badge">90+ days</span>') +
+          "</div><strong>" +
           escape(w.name) +
           '</strong><span class="arrow" aria-hidden="true">▸</span></div></a>',
       )
@@ -217,6 +221,19 @@ window.addEventListener("resize", () => {
 });
 function intro() {
   const daily = read(runKey(pack.id, dateKey()));
+  const days = Math.floor(pack.prompts.length / 7);
+  const meta =
+    world.scale === "focused"
+      ? "Curated deep dive · " +
+        pack.prompts.length +
+        " prompts · " +
+        days +
+        "-day cycle"
+      : "Full archive · " +
+        pack.prompts.length +
+        " prompts · " +
+        days +
+        " days without repeats";
   app.innerHTML =
     '<section class="centre"><div class="world-intro panel"><div class="topic">' +
     escape(world.topic) +
@@ -224,6 +241,8 @@ function intro() {
     escape(world.name) +
     "</h1><p>" +
     escape(world.route) +
+    '</p><p class="world-meta">' +
+    escape(meta) +
     '</p><div class="buttons"><button class="action primary" id="daily">' +
     (daily?.phase === "done"
       ? "Daily results"
@@ -237,6 +256,10 @@ function intro() {
 async function route() {
   const ticket = ++routeNumber,
     id = location.hash.slice(1);
+  if (id === "tickrillion") {
+    location.replace("#clutchillion");
+    return;
+  }
   if (dialogue.open) dialogue.close();
   trip = null;
   run = null;
@@ -257,7 +280,7 @@ async function route() {
     escape(world.name) +
     "…</p></div>";
   try {
-    const loaded = await loadWorldPack(id, dateKey());
+    const loaded = await loadWorldPack(id, dateKey(), "unlimited");
     if (ticket !== routeNumber) return;
     version = loaded.file;
     pack = loaded.pack;

@@ -216,10 +216,29 @@ p {
   grid-template-columns: 1fr auto;
   align-items: center;
 }
+.card-meta {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
 .card-label small {
   color: var(--a);
   font-size: 16px;
-  grid-column: 1/-1;
+}
+.badge {
+  border: 1px solid var(--edge);
+  padding: 0 5px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge.focused {
+  border-color: var(--a);
+  color: var(--a);
 }
 .card strong {
   font-size: clamp(24px, 3vw, 34px);
@@ -268,6 +287,12 @@ dialog {
 .recap-line small {
   color: var(--muted);
   font-size: 21px;
+}
+.world-intro .world-meta {
+  margin-top: 8px;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--a);
 }
 .buttons {
   display: flex;

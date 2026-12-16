@@ -5,7 +5,7 @@
 <h1 align="center">Krillport</h1>
 
 <p align="center">
-  <strong>Seven worlds. Seven questions. The rarer your answer, the farther you go.</strong><br>
+  <strong>Six worlds. Seven questions. The rarer your answer, the farther you go.</strong><br>
   A browser trivia arcade inspired by <a href="https://krillion.io/">Krillion</a>, with original pixel art and sourced questions.
 </p>
 
@@ -35,15 +35,14 @@ Pick a world and type one answer per question. You have 25 seconds to find somet
 - **Unlimited** serves questions you haven't seen first. Each world has its own history, and a run never shows the same question twice.
 - **Sources** lists each world's references. The recap lets you browse accepted answers and see how each prompt was scored.
 
-| World | Topic |
-| --- | --- |
-| Clutchillion | Counter-Strike 2 esports, teams, and Major history |
-| Tickrillion | Counter-Strike 2 maps, equipment, and item collections |
-| Penguillion | Linux, open-source software, and the tools around it |
-| 808illion | Rage rap releases, tracks, and guest credits |
-| Dojangillion | Taekwondo forms, terminology, and sparring rules |
-| Maplellion | Canadian geography, culture, and history |
-| WRLDillion | Juice WRLD released discography, unreleased vault leaks, and career trivia |
+| World | Scope | Topic |
+| --- | --- | --- |
+| Clutchillion | Full archive (90+ days) | Counter-Strike 2 esports, Majors, maps, weapons, skins, and items |
+| Penguillion | Full archive (90+ days) | Linux, open-source software, CLI tools, and developer ecosystems |
+| 808illion | Full archive (90+ days) | Rage and trap rap albums, tracks, guest credits, and collectives |
+| Maplellion | Full archive (90+ days) | Canadian geography, culture, sports, history, and institutions |
+| Dojangillion | Deep dive | Taekwondo forms, Korean terminology, Olympic history, and sparring rules |
+| WRLDillion | Deep dive | Juice WRLD released discography, unreleased vault leaks, and career trivia |
 
 ## Play locally
 

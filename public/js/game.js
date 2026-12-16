@@ -16,10 +16,47 @@ function seeded(seed) {
     return state / 4294967296;
   };
 }
+const DAILY_EPOCH = Math.floor(Date.parse("2026-12-17T00:00:00Z") / 86400000);
 export function deal(pack, seed, history = []) {
-  const rng = seed ? seeded(seed) : Math.random;
   const prompts = [...pack.prompts];
   if (prompts.length < 7) throw Error("A world needs at least seven prompts.");
+  const dailyMatch =
+    typeof seed === "string" && history.length === 0
+      ? /^(.+)\|(\d{4}-\d{2}-\d{2})$/.exec(seed)
+      : null;
+  if (dailyMatch) {
+    const dayIndex = Math.floor(
+      Date.parse(dailyMatch[2] + "T00:00:00Z") / 86400000,
+    );
+    const slots = Math.floor(prompts.length / 7);
+    const offset = dayIndex - DAILY_EPOCH;
+    const cycle = Math.floor(offset / slots);
+    const dayInCycle = ((offset % slots) + slots) % slots;
+    const rng = seeded(dailyMatch[1] + "|cycle|" + cycle);
+    for (let i = prompts.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [prompts[i], prompts[j]] = [prompts[j], prompts[i]];
+    }
+    const remaining = prompts;
+    const schedule = [];
+    for (let d = 0; d < slots; d++) {
+      const picked = [];
+      const dayGroups = new Set();
+      for (let i = 0; i < remaining.length && picked.length < 7; i++) {
+        const group = remaining[i].group ?? remaining[i].id;
+        if (!dayGroups.has(group)) {
+          dayGroups.add(group);
+          picked.push(remaining.splice(i, 1)[0].id);
+          i--;
+        }
+      }
+      while (picked.length < 7 && remaining.length)
+        picked.push(remaining.shift().id);
+      schedule.push(picked);
+    }
+    return schedule[dayInCycle];
+  }
+  const rng = seed ? seeded(seed) : Math.random;
   for (let i = prompts.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [prompts[i], prompts[j]] = [prompts[j], prompts[i]];
