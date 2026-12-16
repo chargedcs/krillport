@@ -47,8 +47,8 @@
       "url": "https://nixos.org/manual/nixos/stable/release-notes"
     },
     {
-      "id": "licenses",
-      "name": "Open Source Initiative · licenses by category",
+      "id": "licences",
+      "name": "Open Source Initiative · licences by category",
       "url": "https://opensource.org/licenses/category"
     }
   ],
@@ -786,9 +786,9 @@
     {
       "id": "osi-popular",
       "group": "licensing",
-      "source": "licenses",
-      "text": "Name a license in OSI’s “Popular and widely used or with strong communities” category.",
-      "method": "Short familiar license names score lower. The Common Development and Distribution License is the gem.",
+      "source": "licences",
+      "text": "Name a licence in OSI’s “Popular and widely used or with strong communities” category.",
+      "method": "Short familiar licence names score lower. The Common Development and Distribution License is the gem.",
       "answers": [
         {
           "name": "MIT",

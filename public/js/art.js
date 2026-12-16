@@ -77,7 +77,7 @@ export function drawScene(canvas, id, progress, time) {
   }
   const water = h * 0.55,
     horizon = h * 0.6;
-  if (id === "harbor") {
+  if (id === "harbour") {
     sky("#62b6d9", "#e6f5e9");
     const sunX = w * 0.73;
     rect(sunX, water * 0.27, 13, 13, "#ffdf8c");
@@ -307,7 +307,7 @@ export function drawScene(canvas, id, progress, time) {
       rect(x - 1, y + 3, 5, h - y, "#141d2e");
     }
   }
-  const colors = {
+  const colours = {
     k: "#182635",
     w: "#f7eedb",
     r: "#e25469",
@@ -378,7 +378,7 @@ export function drawScene(canvas, id, progress, time) {
     w * (0.15 + p * 0.62),
     h * 0.81 - char.length * size + Math.sin(t * 3),
     char,
-    colors,
+    colours,
     size,
   );
 }

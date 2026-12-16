@@ -1,6 +1,6 @@
 # Krillport
 
-A self-hostable rare-answer trivia arcade for six communities. The harbor opens at the waterline with six destinations. Small pixel sprites, layered scenery, a restrained scanline texture, outlined lettering, and cyan and coral interface accents carry through the game. Create original art. Offer keyboard input, mobile layouts, visible focus, a sound toggle, and reduced-motion reveals.
+A self-hostable rare-answer trivia arcade for six communities. The harbour opens at the waterline with six destinations. Small pixel sprites, layered scenery, a restrained scanline texture, outlined lettering, and cyan and coral interface accents carry through the game. Create original art. Offer keyboard input, mobile layouts, visible focus, a sound toggle, and reduced-motion reveals.
 
 ## Worlds
 

@@ -5,7 +5,7 @@ import { worlds, tiers } from "./worlds.js";
 const $ = (id) => document.getElementById(id);
 const app = $("app"),
   canvas = $("scene"),
-  dialog = $("dialog");
+  dialogue = $("dialogue");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const escape = (value) =>
   String(value ?? "").replace(
@@ -110,21 +110,21 @@ $("audio").onclick = () => {
   tone(440);
 };
 function modal(title, html) {
-  $("dialog-title").textContent = title;
-  $("dialog-body").innerHTML = html;
-  if (!dialog.open) dialog.showModal();
+  $("dialogue-title").textContent = title;
+  $("dialogue-body").innerHTML = html;
+  if (!dialogue.open) dialogue.showModal();
 }
-$("close").onclick = () => dialog.close();
-dialog.onclick = (e) => {
-  if (e.target === dialog) {
-    const r = dialog.getBoundingClientRect();
+$("close").onclick = () => dialogue.close();
+dialogue.onclick = (e) => {
+  if (e.target === dialogue) {
+    const r = dialogue.getBoundingClientRect();
     if (
       e.clientX < r.left ||
       e.clientX > r.right ||
       e.clientY < r.top ||
       e.clientY > r.bottom
     )
-      dialog.close();
+      dialogue.close();
   }
 };
 $("help").onclick = () =>
@@ -172,14 +172,14 @@ async function currentVersion(day, mode) {
 }
 function hub() {
   app.innerHTML =
-    '<section class="hub"><div class="mast"><h1>KRILLPORT</h1><p>Rare-answer arcade</p></div><div class="harbor-board"><div class="board-head"><h2>Choose your world</h2><small>DAILY + UNLIMITED</small></div><div class="cards">' +
+    '<section class="hub"><div class="mast"><h1>KRILLPORT</h1><p>Rare-answer arcade</p></div><div class="harbour-board"><div class="board-head"><h2>Choose your world</h2><small>DAILY + UNLIMITED</small></div><div class="cards">' +
     Object.entries(worlds)
       .map(
         ([id, w]) =>
           '<a class="card" href="#' +
           id +
           '" style="--a:' +
-          w.color +
+          w.colour +
           '"><canvas data-world="' +
           id +
           '" aria-hidden="true"></canvas><div class="card-label"><small>' +
@@ -203,7 +203,7 @@ window.addEventListener("resize", () => {
 function intro() {
   const daily = read(runKey(pack.id, dateKey()));
   app.innerHTML =
-    '<section class="center"><div class="world-intro panel"><div class="topic">' +
+    '<section class="centre"><div class="world-intro panel"><div class="topic">' +
     escape(world.topic) +
     '</div><h1 class="title">' +
     escape(world.name) +
@@ -222,14 +222,14 @@ function intro() {
 async function route() {
   const ticket = ++routeNumber,
     id = location.hash.slice(1);
-  if (dialog.open) dialog.close();
+  if (dialogue.open) dialogue.close();
   trip = null;
   run = null;
   pack = null;
   world = Object.hasOwn(worlds, id) ? worlds[id] : null;
   shownProgress = 0;
   lastFrame = -100;
-  document.documentElement.style.setProperty("--a", world?.color ?? "#84f0ef");
+  document.documentElement.style.setProperty("--a", world?.colour ?? "#84f0ef");
   $("sources").hidden = true;
   document.title = (world ? world.name + " · " : "") + "Krillport";
   window.scrollTo(0, 0);
@@ -238,7 +238,7 @@ async function route() {
     return;
   }
   app.innerHTML =
-    '<div class="center"><p class="panel">Opening ' +
+    '<div class="centre"><p class="panel">Opening ' +
     escape(world.name) +
     "…</p></div>";
   try {
@@ -256,7 +256,7 @@ async function route() {
 }
 function errorScreen() {
   app.innerHTML =
-    '<section class="center"><div class="panel"><h2>Couldn’t open the answer bank</h2><p class="hint">Check the connection to your Krillport server.</p><div class="buttons"><button class="action" id="retry">Retry</button><a href="#">Return to harbor</a></div></div></section>';
+    '<section class="centre"><div class="panel"><h2>Couldn’t open the answer bank</h2><p class="hint">Check the connection to your Krillport server.</p><div class="buttons"><button class="action" id="retry">Retry</button><a href="#">Return to harbour</a></div></div></section>';
   $("retry").onclick = route;
 }
 async function launch(mode) {
@@ -499,7 +499,7 @@ function reveal() {
 }
 function recap() {
   app.innerHTML =
-    '<section class="center"><div class="panel recap"><div class="overline">' +
+    '<section class="centre"><div class="panel recap"><div class="overline">' +
     escape(world.name) +
     " · " +
     escape(run.mode) +
@@ -522,7 +522,7 @@ function recap() {
           "</button></div>",
       )
       .join("") +
-    '<div class="buttons"><button id="again" class="action primary">Play unlimited ∞</button><a href="#" class="action">Harbor</a></div></div></section>';
+    '<div class="buttons"><button id="again" class="action primary">Play unlimited ∞</button><a href="#" class="action">Harbour</a></div></div></section>';
   $("again").onclick = () => launch("unlimited");
   for (const b of app.querySelectorAll("[data-detail]"))
     b.onclick = () => provenance(Number(b.dataset.detail));
@@ -549,7 +549,7 @@ function frame(t) {
   if (t - lastFrame >= (reduced.matches ? 300 : 60)) {
     drawScene(
       canvas,
-      world ? location.hash.slice(1) : "harbor",
+      world ? location.hash.slice(1) : "harbour",
       shownProgress,
       reduced.matches ? 0 : t / 1000,
     );

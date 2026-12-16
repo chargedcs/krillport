@@ -3,7 +3,7 @@ export const worlds = {
   clutchillion: {
     name: "Clutchillion",
     topic: "CS2 esports",
-    color: "#ffd272",
+    colour: "#ffd272",
     route: "From the open qualifier to the Major stage",
     unit: "stage lights",
     tiers: [
@@ -18,7 +18,7 @@ export const worlds = {
   tickrillion: {
     name: "Tickrillion",
     topic: "Counter-Strike 2",
-    color: "#ffad78",
+    colour: "#ffad78",
     route: "From spawn to the round-winning ace",
     unit: "map units",
     tiers: ["Spawn", "Eco Hero", "Trade", "Clutch", "Match Point", "Ace"],
@@ -26,7 +26,7 @@ export const worlds = {
   penguillion: {
     name: "Penguillion",
     topic: "Linux / FOSS",
-    color: "#a8e6af",
+    colour: "#a8e6af",
     route: "From the boot prompt to an upstream merge",
     unit: "boot blocks",
     tiers: [
@@ -41,7 +41,7 @@ export const worlds = {
   "808illion": {
     name: "808illion",
     topic: "Rage rap",
-    color: "#fca4e1",
+    colour: "#fca4e1",
     route: "From the bedroom studio to the main stage",
     unit: "beats",
     tiers: [
@@ -56,7 +56,7 @@ export const worlds = {
   dojangillion: {
     name: "Dojangillion",
     topic: "Taekwondo",
-    color: "#9ae5f5",
+    colour: "#9ae5f5",
     route: "Across the dojang to the black belt",
     unit: "mat tiles",
     tiers: [
@@ -71,7 +71,7 @@ export const worlds = {
   maplellion: {
     name: "Maplellion",
     topic: "Canada",
-    color: "#ffadad",
+    colour: "#ffadad",
     route: "Head north until the aurora fills the sky",
     unit: "kilometres",
     tiers: [

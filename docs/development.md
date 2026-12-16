@@ -30,7 +30,7 @@ The updater generates `public/packs/bank-*.json`. Use the authored packs for edi
 1. Copy an existing pack in `data/` and choose a unique world ID. Add at least eight distinct prompts, cited sources, and one handpicked 100-point answer per prompt. Set a shared `group` for related prompts.
 2. Add the same world ID to `public/js/worlds.js` with its label, accent colour, progression units, and six tiers in the order 10, 15, 30, 60, 85, 100.
 3. Add the world's scene in `public/js/art.js`. The renderer uses the same scene for the world card and gameplay. Progress ranges from 0 to 1 and time is in seconds.
-4. Run the update and verification commands above. Check that the new card opens in the harbor, both modes start, and the Sources menu shows the pack's references.
+4. Run the update and verification commands above. Check that the new card opens in the harbour, both modes start, and the Sources menu shows the pack's references.
 
 ## Deploy live
 

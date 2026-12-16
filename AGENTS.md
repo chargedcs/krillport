@@ -2,7 +2,7 @@
 
 Start with [the development guide](docs/development.md) for the code map and [the data guide](docs/data.md) for bank changes. After a handoff or context reset, check `git status -sb` and the recent commits before editing. For bank work, also check `public/packs/index.json` to see which editions are active and pending.
 
-## Keep these behaviors intact
+## Keep these behaviours intact
 
 - The game runs from static files in `public/`. Play, scoring, and saved runs stay in the browser. The Node server is a local convenience.
 - A rejected guess leaves the prompt and deadline in place. A spelling suggestion takes a second submission to confirm. Only a timeout scores zero.

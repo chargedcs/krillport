@@ -19,11 +19,11 @@
 </p>
 
 <p align="center">
-  <a href="docs/media/harbor.webp"><img src="docs/media/harbor.webp" width="47%" alt="Krillport harbor beneath a pixel lighthouse, with six worlds to choose from"></a>
+  <a href="docs/media/harbour.webp"><img src="docs/media/harbour.webp" width="47%" alt="Krillport harbour beneath a pixel lighthouse, with six worlds to choose from"></a>
   <a href="docs/media/dojang.webp"><img src="docs/media/dojang.webp" width="47%" alt="Dojangillion showing a 100-point Black Belt answer in a pixel-art training hall"></a>
 </p>
 
-<p align="center"><sub>The harbor selector and a scored answer in Dojangillion, captured in Firefox.</sub></p>
+<p align="center"><sub>The harbour selector and a scored answer in Dojangillion, captured in Firefox.</sub></p>
 
 ## How to play
 

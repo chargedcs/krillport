@@ -155,7 +155,7 @@ p {
   display: inline-block;
   padding: 1px 10px;
 }
-.harbor-board {
+.harbour-board {
   background: #071624ef;
   border: 2px solid #527889;
   box-shadow:
@@ -230,12 +230,12 @@ p {
   color: var(--a);
   font-size: 24px;
 }
-.center,
+.centre,
 .play {
   width: min(680px, calc(100% - 28px));
   margin: 0 auto;
 }
-.center {
+.centre {
   min-height: calc(100svh - 68px);
   display: grid;
   align-content: center;
@@ -454,31 +454,31 @@ dialog::backdrop {
 dialog h2 {
   margin: 0;
 }
-.dialog-top {
+.dialogue-top {
   display: flex;
   gap: 8px;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 14px;
 }
-.dialog-top button {
+.dialogue-top button {
   font-size: 24px;
 }
-#dialog-body {
+#dialogue-body {
   font-size: 22px;
   line-height: 1.2;
 }
-#dialog-body p + p {
+#dialogue-body p + p {
   margin-top: 12px;
 }
-#dialog-body a,
+#dialogue-body a,
 .panel a {
   color: var(--a);
 }
-#dialog-body ul {
+#dialogue-body ul {
   padding-left: 22px;
 }
-#dialog-body li {
+#dialogue-body li {
   margin: 8px 0;
 }
 [hidden] {
@@ -494,7 +494,7 @@ dialog h2 {
   .mast {
     padding: 20px 0 25px;
   }
-  .harbor-board {
+  .harbour-board {
     padding: 10px;
   }
   .card-label {
