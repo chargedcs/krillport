@@ -31,18 +31,18 @@ Play the public instance at [krillport.pages.dev](https://krillport.pages.dev), 
 
 Pick a world and type one answer per question. You have 25 seconds to find something that fits. If the game doesn't recognize a guess, you can try again while the clock runs. When it finds a close spelling, submit the suggestion again to confirm it. Rarer answers earn more points, up to 100 for each question's handpicked gem.
 
-- **Daily** gives players the same seven questions in each world and rolls over at midnight UTC. Your progress is saved in your browser.
+- **Daily** gives players the same seven questions in each world and rolls over at midnight UTC. Your progress is saved in your browser, and each world card displays how many repeat-free daily runs remain in its current cycle.
 - **Unlimited** serves questions you haven't seen first. Each world has its own history, and a run never shows the same question twice.
 - **Sources** lists each world's references. The recap lets you browse accepted answers and see how each prompt was scored.
 
-| World | Scope | Topic |
-| --- | --- | --- |
-| Clutchillion | Full archive (90+ days) | Counter-Strike 2 esports, Majors, maps, weapons, skins, and items |
-| Penguillion | Full archive (90+ days) | Linux, open-source software, CLI tools, and developer ecosystems |
-| 808illion | Full archive (90+ days) | Rage and trap rap albums, tracks, guest credits, and collectives |
-| Maplellion | Full archive (90+ days) | Canadian geography, culture, sports, history, and institutions |
-| Dojangillion | Deep dive | Taekwondo forms, Korean terminology, Olympic history, and sparring rules |
-| WRLDillion | Deep dive | Juice WRLD released discography, unreleased vault leaks, and career trivia |
+| World | Topic |
+| --- | --- |
+| Clutchillion | Counter-Strike 2 esports, Majors, maps, weapons, skins, and items |
+| Penguillion | Linux, open-source software, CLI tools, and developer ecosystems |
+| 808illion | Rage and trap rap albums, tracks, guest credits, and collectives |
+| Maplellion | Canadian geography, culture, sports, history, and institutions |
+| Dojangillion | Taekwondo forms, Korean terminology, Olympic history, and sparring rules |
+| WRLDillion | Juice WRLD released discography, unreleased vault leaks, and career trivia |
 
 ## Play locally
 

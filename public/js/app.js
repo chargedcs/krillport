@@ -1,5 +1,12 @@
 import { drawScene } from "./art.js";
-import { activeVersion, createRun, answer, judge, next } from "./game.js";
+import {
+  activeVersion,
+  createRun,
+  dailyDaysLeft,
+  answer,
+  judge,
+  next,
+} from "./game.js";
 import { worlds, tiers } from "./worlds.js";
 
 const $ = (id) => document.getElementById(id);
@@ -127,6 +134,11 @@ dialogue.onclick = (e) => {
       dialogue.close();
   }
 };
+$("repo").onclick = () =>
+  modal(
+    "Source code",
+    '<ul><li>Repository · <a target="_blank" rel="noopener noreferrer" href="https://worktree.ca/charged/krillport">worktree.ca/charged/krillport</a></li><li>GitHub mirror · <a target="_blank" rel="noopener noreferrer" href="https://github.com/chargedcs/krillport">github.com/chargedcs/krillport</a></li></ul><p>Krillport’s original code and pixel art are dedicated to the public domain under the Unlicense.</p>',
+  );
 $("help").onclick = () =>
   modal(
     "How to play",
@@ -185,7 +197,7 @@ async function loadWorldPack(id, day, mode, pinnedFile = null) {
   if (!found) throw Error("Missing world");
   return { file, pack: found };
 }
-function hub() {
+function hub(ticket) {
   app.innerHTML =
     '<section class="hub"><div class="mast"><h1>KRILLPORT</h1><p>Rare-answer arcade</p></div><div class="harbour-board"><div class="board-head"><h2>Choose your world</h2><small>DAILY + UNLIMITED</small></div><div class="cards">' +
     Object.entries(worlds)
@@ -199,17 +211,39 @@ function hub() {
           id +
           '" aria-hidden="true"></canvas><div class="card-label"><div class="card-meta"><small>' +
           escape(w.topic) +
-          "</small>" +
-          (w.scale === "focused"
-            ? '<span class="badge focused">Deep dive</span>'
-            : '<span class="badge">90+ days</span>') +
-          "</div><strong>" +
+          '</small><span class="badge" data-days="' +
+          id +
+          '"></span></div><strong>' +
           escape(w.name) +
           '</strong><span class="arrow" aria-hidden="true">▸</span></div></a>',
       )
       .join("") +
     "</div></div></section>";
   drawCards();
+  void updateHubDays(ticket);
+}
+async function updateHubDays(ticket) {
+  try {
+    const m = await json("packs/index.json");
+    const latest = m.versions.at(-1);
+    if (!latest) return;
+    const bank = await loadBank(latest.file);
+    if (ticket !== routeNumber) return;
+    const today = dateKey();
+    for (const p of bank) {
+      const el = app.querySelector('[data-days="' + p.id + '"]');
+      if (!el) continue;
+      const left = dailyDaysLeft(p, today);
+      el.textContent = left + (left === 1 ? " day left" : " days left");
+      el.title =
+        left +
+        " fresh " +
+        (left === 1 ? "daily" : "dailies") +
+        " left before this world cycles (" +
+        p.prompts.length +
+        " prompts)";
+    }
+  } catch {}
 }
 function drawCards() {
   for (const c of app.querySelectorAll(".card canvas"))
@@ -221,19 +255,12 @@ window.addEventListener("resize", () => {
 });
 function intro() {
   const daily = read(runKey(pack.id, dateKey()));
-  const days = Math.floor(pack.prompts.length / 7);
+  const left = dailyDaysLeft(pack, dateKey());
   const meta =
-    world.scale === "focused"
-      ? "Curated deep dive · " +
-        pack.prompts.length +
-        " prompts · " +
-        days +
-        "-day cycle"
-      : "Full archive · " +
-        pack.prompts.length +
-        " prompts · " +
-        days +
-        " days without repeats";
+    pack.prompts.length +
+    " prompts · " +
+    left +
+    (left === 1 ? " fresh daily left" : " fresh dailies left");
   app.innerHTML =
     '<section class="centre"><div class="world-intro panel"><div class="topic">' +
     escape(world.topic) +
@@ -272,7 +299,7 @@ async function route() {
   document.title = (world ? world.name + " · " : "") + "Krillport";
   window.scrollTo(0, 0);
   if (!world) {
-    hub();
+    hub(ticket);
     return;
   }
   app.innerHTML =

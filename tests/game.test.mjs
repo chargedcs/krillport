@@ -4,6 +4,7 @@ import {
   normalize,
   judge,
   deal,
+  dailyDaysLeft,
   answer,
   next,
   createRun,
@@ -101,4 +102,16 @@ test("daily runs cycle through all prompts without repeating across consecutive 
   const dealt = days.map((d) => deal(cyclePack, "cycle-test|" + d));
   assert.deepEqual(dealt[0], deal(cyclePack, "cycle-test|2026-12-17"));
   assert.equal(new Set(dealt.flat()).size, 28);
+  assert.equal(dailyDaysLeft(cyclePack, "2026-12-17"), 4);
+  assert.equal(dailyDaysLeft(cyclePack, "2026-12-18"), 3);
+  assert.equal(dailyDaysLeft(cyclePack, "2026-12-20"), 1);
+  assert.equal(dailyDaysLeft(cyclePack, "2026-12-21"), 4);
+  const expanded = {
+    ...cyclePack,
+    prompts: Array.from({ length: 42 }, (_, i) => ({
+      id: "p" + i,
+      answers,
+    })),
+  };
+  assert.equal(dailyDaysLeft(expanded, "2026-12-18"), 5);
 });

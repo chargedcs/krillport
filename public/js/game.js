@@ -17,6 +17,14 @@ function seeded(seed) {
   };
 }
 const DAILY_EPOCH = Math.floor(Date.parse("2026-12-17T00:00:00Z") / 86400000);
+export function dailyDaysLeft(pack, day) {
+  const slots = Math.max(1, Math.floor(pack.prompts.length / 7));
+  const dayIndex = Math.floor(Date.parse(day + "T00:00:00Z") / 86400000);
+  const offset = dayIndex - DAILY_EPOCH;
+  if (offset <= 0) return slots;
+  const dayInCycle = offset % slots;
+  return slots - dayInCycle;
+}
 export function deal(pack, seed, history = []) {
   const prompts = [...pack.prompts];
   if (prompts.length < 7) throw Error("A world needs at least seven prompts.");

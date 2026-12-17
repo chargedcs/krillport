@@ -236,7 +236,11 @@ p {
   color: var(--muted);
   white-space: nowrap;
 }
-.badge.focused {
+.badge:empty {
+  display: none;
+}
+.card:hover .badge,
+.card:focus-visible .badge {
   border-color: var(--a);
   color: var(--a);
 }
