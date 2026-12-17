@@ -8,6 +8,12 @@ const types = {
   ".css": "text/css",
   ".js": "text/javascript",
   ".json": "application/json",
+  ".webmanifest": "application/manifest+json",
+  ".xml": "application/xml; charset=utf-8",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+  ".webp": "image/webp",
   ".ttf": "font/ttf",
   ".woff2": "font/woff2",
   ".txt": "text/plain",
@@ -24,7 +30,7 @@ http
       const route = decodeURIComponent(
         new URL(req.url, "http://localhost").pathname,
       );
-      const file = path.resolve(
+      let file = path.resolve(
         root,
         "." + (route === "/" ? "/index.html" : route),
       );
@@ -32,7 +38,17 @@ http
         res.writeHead(403).end();
         return;
       }
-      const body = await readFile(file);
+      let body;
+      try {
+        body = await readFile(file);
+      } catch {
+        file = path.resolve(file, "index.html");
+        if (!file.startsWith(root)) {
+          res.writeHead(403).end();
+          return;
+        }
+        body = await readFile(file);
+      }
       res
         .writeHead(200, {
           "Content-Type":

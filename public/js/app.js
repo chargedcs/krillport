@@ -22,6 +22,8 @@ const escape = (value) =>
         c
       ],
   );
+const APP_ROOT = new URL("../", import.meta.url);
+const worldUrl = (id = "") => new URL(id ? id + "/" : "", APP_ROOT).pathname;
 const dateKey = () => new Date().toISOString().slice(0, 10);
 const banks = new Map();
 const practiceHistory = new Map();
@@ -30,7 +32,8 @@ function seenPrompts(id) {
   const history = practiceHistory.get(id) ?? read(practiceKey(id));
   return Array.isArray(history) ? history : [];
 }
-let world,
+let worldId,
+  world,
   pack,
   run,
   version,
@@ -163,7 +166,7 @@ $("sources").onclick = () => {
     );
 };
 async function json(url) {
-  const res = await fetch(new URL(url, document.baseURI), {
+  const res = await fetch(new URL(url, APP_ROOT), {
     cache: "no-cache",
   });
   if (!res.ok) throw Error("Could not load " + url);
@@ -203,8 +206,8 @@ function hub(ticket) {
     Object.entries(worlds)
       .map(
         ([id, w]) =>
-          '<a class="card" href="#' +
-          id +
+          '<a class="card" href="' +
+          worldUrl(id) +
           '" style="--a:' +
           w.colour +
           '"><canvas data-world="' +
@@ -280,23 +283,44 @@ function intro() {
   $("daily").onclick = () => launch("daily");
   $("unlimited").onclick = () => launch("unlimited");
 }
+function resolveWorldId() {
+  if (location.hash.length > 1) {
+    const raw = location.hash.slice(1);
+    const mapped = raw === "tickrillion" ? "clutchillion" : raw;
+    const valid = Object.hasOwn(worlds, mapped) ? mapped : "";
+    history.replaceState({}, "", worldUrl(valid));
+    return valid;
+  }
+  const base = APP_ROOT.pathname;
+  const rel = location.pathname.startsWith(base)
+    ? location.pathname.slice(base.length)
+    : location.pathname.replace(/^\/+/, "");
+  const seg = rel.replace(/\/+$/, "").split("/")[0];
+  if (seg === "tickrillion") {
+    history.replaceState({}, "", worldUrl("clutchillion"));
+    return "clutchillion";
+  }
+  return seg;
+}
 async function route() {
   const ticket = ++routeNumber,
-    id = location.hash.slice(1);
-  if (id === "tickrillion") {
-    location.replace("#clutchillion");
-    return;
-  }
+    id = resolveWorldId();
   if (dialogue.open) dialogue.close();
   trip = null;
   run = null;
   pack = null;
   world = Object.hasOwn(worlds, id) ? worlds[id] : null;
+  worldId = world ? id : null;
   shownProgress = 0;
   lastFrame = -100;
-  document.documentElement.style.setProperty("--a", world?.colour ?? "#84f0ef");
+  const accent = world?.colour ?? "#84f0ef";
+  document.documentElement.style.setProperty("--a", accent);
+  const theme = document.querySelector('meta[name="theme-color"]');
+  if (theme) theme.content = world?.colour ?? "#071626";
   $("sources").hidden = true;
-  document.title = (world ? world.name + " · " : "") + "Krillport";
+  document.title = world
+    ? world.name + " · " + world.topic + " · Krillport"
+    : "Krillport · Rare-answer arcade";
   window.scrollTo(0, 0);
   if (!world) {
     hub(ticket);
@@ -319,7 +343,9 @@ async function route() {
 }
 function errorScreen() {
   app.innerHTML =
-    '<section class="centre"><div class="panel"><h2>Couldn’t open the answer bank</h2><p class="hint">Check the connection to your Krillport server.</p><div class="buttons"><button class="action" id="retry">Retry</button><a href="#">Return to harbour</a></div></div></section>';
+    '<section class="centre"><div class="panel"><h2>Couldn’t open the answer bank</h2><p class="hint">Check the connection to your Krillport server.</p><div class="buttons"><button class="action" id="retry">Retry</button><a href="' +
+    worldUrl() +
+    '">Return to harbour</a></div></div></section>';
   $("retry").onclick = route;
 }
 async function launch(mode) {
@@ -583,7 +609,9 @@ function recap() {
           "</button></div>",
       )
       .join("") +
-    '<div class="buttons"><button id="again" class="action primary">Play unlimited ∞</button><a href="#" class="action">Harbour</a></div></div></section>';
+    '<div class="buttons"><button id="again" class="action primary">Play unlimited ∞</button><a href="' +
+    worldUrl() +
+    '" class="action">Harbour</a></div></div></section>';
   $("again").onclick = () => launch("unlimited");
   for (const b of app.querySelectorAll("[data-detail]"))
     b.onclick = () => provenance(Number(b.dataset.detail));
@@ -610,7 +638,7 @@ function frame(t) {
   if (t - lastFrame >= (reduced.matches ? 300 : 60)) {
     drawScene(
       canvas,
-      world ? location.hash.slice(1) : "harbour",
+      worldId ?? "harbour",
       shownProgress,
       reduced.matches ? 0 : t / 1000,
     );
@@ -636,6 +664,34 @@ window.addEventListener("storage", (e) => {
     }
   }
 });
+document.addEventListener("click", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  const link = e.target.closest("a[href]");
+  if (!link || link.target) return;
+  const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin) return;
+  const base = APP_ROOT.pathname;
+  if (!url.pathname.startsWith(base)) return;
+  const seg = url.pathname.slice(base.length).replace(/\/+$/, "");
+  if (seg === "" || Object.hasOwn(worlds, seg) || seg === "tickrillion") {
+    e.preventDefault();
+    const target = worldUrl(
+      seg === "tickrillion" ? "clutchillion" : seg,
+    );
+    if (location.pathname !== target || location.hash)
+      history.pushState({}, "", target);
+    route();
+  }
+});
+window.addEventListener("popstate", route);
 window.addEventListener("hashchange", route);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) tickClock();

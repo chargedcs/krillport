@@ -114,3 +114,66 @@ test("daily runs have zero repeats for 3+ months on full worlds and full-cycle z
     }
   }
 });
+
+test("hub and every shipped world have complete metadata, icons, and 1200x630 preview cards", async () => {
+  const pub = new URL("../public/", import.meta.url);
+  const pages = [
+    ["index.html", "https://krillport.pages.dev/", "https://krillport.pages.dev/og/harbour.png", "og/harbour.png"],
+    ...Object.keys(worlds).map((id) => [
+      `${id}/index.html`,
+      `https://krillport.pages.dev/${id}/`,
+      `https://krillport.pages.dev/og/${id}.png`,
+      `og/${id}.png`,
+    ]),
+  ];
+  for (const [htmlPath, canonical, ogImageUrl, ogRel] of pages) {
+    const html = await readFile(new URL(htmlPath, pub), "utf8");
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), htmlPath);
+    assert.ok(html.includes('property="og:title"'), htmlPath);
+    assert.ok(html.includes('property="og:description"'), htmlPath);
+    assert.ok(html.includes(`property="og:url" content="${canonical}"`), htmlPath);
+    assert.ok(html.includes(`property="og:image" content="${ogImageUrl}"`), htmlPath);
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), htmlPath);
+    assert.ok(html.includes('type="application/ld+json"'), htmlPath);
+    assert.ok(html.includes('rel="manifest" href="/site.webmanifest"'), htmlPath);
+    assert.ok(html.includes('href="/favicon.ico"'), htmlPath);
+    const png = await readFile(new URL(ogRel, pub));
+    assert.equal(png.readUInt32BE(16), 1200, ogRel);
+    assert.equal(png.readUInt32BE(20), 630, ogRel);
+  }
+  for (const asset of [
+    "favicon.ico",
+    "favicon.svg",
+    "favicon-16x16.png",
+    "favicon-32x32.png",
+    "apple-touch-icon.png",
+    "icon-192.png",
+    "icon-512.png",
+    "site.webmanifest",
+    "robots.txt",
+    "sitemap.xml",
+    "_headers",
+    "_redirects",
+  ]) {
+    const content = await readFile(new URL(asset, pub));
+    assert.ok(content.length > 0, asset);
+  }
+  const manifest = JSON.parse(await readFile(new URL("site.webmanifest", pub), "utf8"));
+  assert.equal(manifest.shortcuts.length, Object.keys(worlds).length);
+  const sitemap = await readFile(new URL("sitemap.xml", pub), "utf8");
+  const rootReadme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+  for (const id of Object.keys(worlds)) {
+    assert.ok(sitemap.includes(`https://krillport.pages.dev/${id}/`), id);
+    const icon = await readFile(new URL(`${id}/icon.png`, pub));
+    assert.equal(icon.readUInt32BE(16), 96, `${id}/icon.png`);
+    assert.equal(icon.readUInt32BE(20), 96, `${id}/icon.png`);
+    const worldReadme = await readFile(new URL(`${id}/README.md`, pub), "utf8");
+    assert.ok(worldReadme.includes('src="icon.png"'), `${id}/README.md`);
+    assert.ok(worldReadme.includes(`src="../og/${id}.png"`), `${id}/README.md`);
+    assert.ok(worldReadme.includes(`https://krillport.pages.dev/${id}/`), `${id}/README.md`);
+    assert.ok(worldReadme.includes("../../UNLICENSE"), `${id}/README.md`);
+    assert.ok(worldReadme.includes("## Sources"), `${id}/README.md`);
+    assert.ok(!worldReadme.includes("undefined"), `${id}/README.md`);
+    assert.ok(rootReadme.includes(`(public/${id}/)`), `README.md link for ${id}`);
+  }
+});

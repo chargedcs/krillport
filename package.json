@@ -10,7 +10,8 @@
     "start": "node scripts/serve.mjs",
     "test": "node --test",
     "validate": "node scripts/update.mjs --validate",
-    "update": "node scripts/update.mjs"
+    "update": "node scripts/update.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "license": "Unlicense"
 }

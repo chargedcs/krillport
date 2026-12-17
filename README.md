@@ -35,14 +35,14 @@ Pick a world and type one answer per question. You have 25 seconds to find somet
 - **Unlimited** serves questions you haven't seen first. Each world has its own history, and a run never shows the same question twice.
 - **Sources** lists each world's references. The recap lets you browse accepted answers and see how each prompt was scored.
 
-| World | Topic |
-| --- | --- |
-| Clutchillion | Counter-Strike 2 esports, Majors, maps, weapons, skins, and items |
-| Penguillion | Linux, open-source software, CLI tools, and developer ecosystems |
-| 808illion | Rage and trap rap albums, tracks, guest credits, and collectives |
-| Maplellion | Canadian geography, culture, sports, history, and institutions |
-| Dojangillion | Taekwondo forms, Korean terminology, Olympic history, and sparring rules |
-| WRLDillion | Juice WRLD released discography, unreleased vault leaks, and career trivia |
+| World | Topic | Play |
+| --- | --- | --- |
+| [Clutchillion](public/clutchillion/) | Counter-Strike 2 esports, Majors, maps, weapons, skins, and items | [Play](https://krillport.pages.dev/clutchillion/) |
+| [Penguillion](public/penguillion/) | Linux, open-source software, CLI tools, and developer ecosystems | [Play](https://krillport.pages.dev/penguillion/) |
+| [808illion](public/808illion/) | Rage and trap rap albums, tracks, guest credits, and collectives | [Play](https://krillport.pages.dev/808illion/) |
+| [Maplellion](public/maplellion/) | Canadian geography, culture, sports, history, and institutions | [Play](https://krillport.pages.dev/maplellion/) |
+| [Dojangillion](public/dojangillion/) | Taekwondo forms, Korean terminology, Olympic history, and sparring rules | [Play](https://krillport.pages.dev/dojangillion/) |
+| [WRLDillion](public/wrldillion/) | Juice WRLD released discography, unreleased vault leaks, and career trivia | [Play](https://krillport.pages.dev/wrldillion/) |
 
 ## Play locally
 
@@ -75,12 +75,13 @@ npx wrangler deploy --assets ./public --name krillport
 ## Develop and refresh
 
 ```sh
+npm run build:pages
 npm test
 npm run validate
 npm run update
 ```
 
-Tests and validation use the bundled data. The updater uses the internet to refresh structured sources and flags editorial sources for review. Inspect the changes, then redeploy `public/`. Refreshed data enters the next UTC Daily. Unlimited can use the newest edition immediately.
+Tests and validation use the bundled data. `npm run build:pages` regenerates the hub, per-world landing pages, SEO/PWA metadata, and each game's `README.md`. The updater uses the internet to refresh structured sources and flags editorial sources for review. Inspect the changes, then redeploy `public/`. Refreshed data enters the next UTC Daily. Unlimited can use the newest edition immediately.
 
 - [Development guide](docs/development.md) maps the codebase and walks through a first change.
 - [Question banks and sources](docs/data.md) covers the pack format, feed adapters, and editorial review.

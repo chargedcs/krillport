@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#9ae5f5" />
+    <title>Dojangillion · Taekwondo · Krillport</title>
+    <meta name="description" content="Play Dojangillion on Krillport: Taekwondo trivia covering Kukkiwon Taegeuk and black-belt poomsae, ITF Chang-Hon patterns, Korean terminology, WT sparring rules, and Olympic history. (168 prompts, 24 repeat-free daily runs per cycle.)" />
+    <meta name="keywords" content="Krillport, Dojangillion, Taekwondo trivia, Kukkiwon poomsae, ITF tul, WT sparring rules, Korean martial arts quiz" />
+    <meta name="author" content="Krillport" />
+    <meta name="application-name" content="Krillport" />
+    <meta name="robots" content="index, follow" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Krillport" />
+    <link rel="canonical" href="https://krillport.pages.dev/dojangillion/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Krillport" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content="Dojangillion · Taekwondo · Krillport" />
+    <meta property="og:description" content="Play Dojangillion on Krillport: Taekwondo trivia covering Kukkiwon Taegeuk and black-belt poomsae, ITF Chang-Hon patterns, Korean terminology, WT sparring rules, and Olympic history. (168 prompts, 24 repeat-free daily runs per cycle.)" />
+    <meta property="og:url" content="https://krillport.pages.dev/dojangillion/" />
+    <meta property="og:image" content="https://krillport.pages.dev/og/dojangillion.png" />
+    <meta property="og:image:secure_url" content="https://krillport.pages.dev/og/dojangillion.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dojangillion pixel-art training hall preview card for Taekwondo trivia on Krillport" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dojangillion · Taekwondo · Krillport" />
+    <meta name="twitter:description" content="Play Dojangillion on Krillport: Taekwondo trivia covering Kukkiwon Taegeuk and black-belt poomsae, ITF Chang-Hon patterns, Korean terminology, WT sparring rules, and Olympic history. (168 prompts, 24 repeat-free daily runs per cycle.)" />
+    <meta name="twitter:image" content="https://krillport.pages.dev/og/dojangillion.png" />
+    <meta name="twitter:image:alt" content="Dojangillion pixel-art training hall preview card for Taekwondo trivia on Krillport" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Dojangillion · Krillport","alternateName":"Dojangillion","description":"Play Dojangillion on Krillport: Taekwondo trivia covering Kukkiwon Taegeuk and black-belt poomsae, ITF Chang-Hon patterns, Korean terminology, WT sparring rules, and Olympic history.","url":"https://krillport.pages.dev/dojangillion/","image":"https://krillport.pages.dev/og/dojangillion.png","genre":["Trivia","Arcade"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en-CA","isPartOf":{"@type":"WebSite","name":"Krillport","url":"https://krillport.pages.dev/"}}</script>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="scan" aria-hidden="true"></div>
+    <header>
+      <a class="brand" href="/" aria-label="Krillport harbour"
+        ><span aria-hidden="true">⚑</span> KRILLPORT</a
+      >
+      <nav>
+        <button id="sources" hidden>Sources</button
+        ><button id="repo" aria-label="Source code" title="Source code">&lt;/&gt;</button
+        ><button id="help" aria-label="How to play" title="How to play">?</button
+        ><button id="audio" aria-label="Turn sound on" aria-pressed="false">
+          ♪
+        </button>
+      </nav>
+    </header>
+    <main id="app" tabindex="-1"><p class="panel">Opening Dojangillion…</p></main>
+    <dialog id="dialogue" aria-labelledby="dialogue-title">
+      <div class="dialogue-top">
+        <h2 id="dialogue-title"></h2>
+        <button id="close" aria-label="Close dialogue">×</button>
+      </div>
+      <div id="dialogue-body"></div>
+    </dialog>
+    <noscript
+      >Krillport needs JavaScript to run its timer and score answers.</noscript
+    >
+  </body>
+</html>
