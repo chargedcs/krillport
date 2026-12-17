@@ -30,6 +30,11 @@
       "id": "itf-patterns",
       "name": "ITF · Twenty-four Chang-Hon patterns",
       "url": "https://en.wikipedia.org/wiki/Chang_Hon"
+    },
+    {
+      "id": "wiki-tkd-medallists",
+      "name": "Wikipedia · List of Olympic medalists in taekwondo",
+      "url": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_taekwondo"
     }
   ],
   "prompts": [
@@ -702,7 +707,7 @@
       "id": "step-terms",
       "group": "footwork",
       "source": "terminology",
-      "text": "Give a Korean term for a basic movement family in the Kukkiwon guide: stepping, jumping or standing.",
+      "text": "Give a Korean movement root in Kukkiwon terminology for standing, stepping, jumping, or blocking.",
       "method": "Stance and stepping are familiar. Jumping is the editorial gem.",
       "answers": [
         {
@@ -715,7 +720,14 @@
         },
         {
           "name": "Ttwigi",
-          "score": 100
+          "score": 60
+        },
+        {
+          "name": "Makgi",
+          "score": 100,
+          "aliases": [
+            "Blocking"
+          ]
         }
       ]
     },
@@ -888,3577 +900,19 @@
         },
         {
           "name": "Sensing socks",
-          "score": 100,
+          "score": 60,
           "aliases": [
             "Electronic socks",
             "Sensor socks"
           ]
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-south-korea",
-      "group": "tkd-athletes-south-korea",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing South Korea.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Kim Ye-ji",
-          "score": 10
-        },
-        {
-          "name": "Kim Dong-yong",
-          "score": 10
-        },
-        {
-          "name": "Kim Myeong-sin",
-          "score": 10
-        },
-        {
-          "name": "Kim Sol-ji",
-          "score": 10
-        },
-        {
-          "name": "Lee Jae-nam",
-          "score": 10
-        },
-        {
-          "name": "Sin Yeong-eun",
-          "score": 10
-        },
-        {
-          "name": "Jang Kang-eun",
-          "score": 10
-        },
-        {
-          "name": "Ji Yoo-jin",
-          "score": 10
-        },
-        {
-          "name": "Ko Young-eun",
-          "score": 10
-        },
-        {
-          "name": "Kim Hong-kyun",
-          "score": 30
-        },
-        {
-          "name": "Ham Jeong-uk",
-          "score": 30
-        },
-        {
-          "name": "Lee Sang-u",
-          "score": 30
-        },
-        {
-          "name": "Kim Myeong-jae",
-          "score": 30
-        },
-        {
-          "name": "Lee Hong-geun",
-          "score": 30
-        },
-        {
-          "name": "Jeong Hye-jeong",
-          "score": 30
-        },
-        {
-          "name": "Park Tae-hwan",
-          "score": 30
-        },
-        {
-          "name": "Kim Heon-jong",
-          "score": 30
-        },
-        {
-          "name": "Kim Gyu-san",
-          "score": 30
-        },
-        {
-          "name": "Choi Sin-il",
-          "score": 30
-        },
-        {
-          "name": "An Jong-deuk",
-          "score": 30
-        },
-        {
-          "name": "Cheon Seong-tae",
-          "score": 30
-        },
-        {
-          "name": "Yoo Hyeok-geun",
-          "score": 30
-        },
-        {
-          "name": "Ji Deok-han",
-          "score": 30
-        },
-        {
-          "name": "Park Sin-yeong",
-          "score": 30
-        },
-        {
-          "name": "Min Byeong-sun",
-          "score": 30
-        },
-        {
-          "name": "Mun Hae-yeong",
-          "score": 30
-        },
-        {
-          "name": "Lee Ho",
-          "score": 30
-        },
-        {
-          "name": "Lee In-su",
-          "score": 30
-        },
-        {
-          "name": "Im Jin-myeong",
-          "score": 60
-        },
-        {
-          "name": "Kim Seong-ok",
-          "score": 60
-        },
-        {
-          "name": "Lee Yun-hui",
-          "score": 60
-        },
-        {
-          "name": "Park Yeong-ja",
-          "score": 60
-        },
-        {
-          "name": "Kim Yeong-hui",
-          "score": 60
-        },
-        {
-          "name": "Im Gyeong-seok",
-          "score": 60
-        },
-        {
-          "name": "Yun Yong-ho",
-          "score": 60
-        },
-        {
-          "name": "Yun Nam-ho",
-          "score": 60
-        },
-        {
-          "name": "Lee Hyeong-gi",
-          "score": 60
-        },
-        {
-          "name": "Hong Chul-ho",
-          "score": 60
-        },
-        {
-          "name": "Kim Jeong-nam",
-          "score": 60
-        },
-        {
-          "name": "Park Hye-suk",
-          "score": 60
-        },
-        {
-          "name": "Jeong Jae-won",
-          "score": 60
-        },
-        {
-          "name": "Gang Man-gu",
-          "score": 60
-        },
-        {
-          "name": "Lee Tae-hwa",
-          "score": 60
-        },
-        {
-          "name": "Yang Gwang-jae",
-          "score": 60
-        },
-        {
-          "name": "Jeong Bu-yeong",
-          "score": 60
-        },
-        {
-          "name": "Jeong Gwang-su",
-          "score": 60
-        },
-        {
-          "name": "Ha Jin-sik",
-          "score": 85
-        },
-        {
-          "name": "Hyeon Seong-in",
-          "score": 85
-        },
-        {
-          "name": "Kim Gap-sik",
-          "score": 85
-        },
-        {
-          "name": "Go Gwang-seon",
-          "score": 85
-        },
-        {
-          "name": "Im Jae-man",
-          "score": 85
-        },
-        {
-          "name": "Jang Myeong-hui",
-          "score": 85
-        },
-        {
-          "name": "Han Hye-sun",
-          "score": 85
-        },
-        {
-          "name": "Gong Jeong-bae",
-          "score": 100
-        },
-        {
-          "name": "Lee Byung-in",
-          "score": 85
-        },
-        {
-          "name": "Gang Min-heung",
-          "score": 85
-        },
-        {
-          "name": "Guk In-suk",
-          "score": 85
-        },
-        {
-          "name": "Lee Gwang-sun",
-          "score": 85
-        },
-        {
-          "name": "Park Mi-jeong",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-china",
-      "group": "tkd-athletes-china",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing China.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Jin Ziwei",
-          "score": 10
-        },
-        {
-          "name": "Tang Bin",
-          "score": 10
-        },
-        {
-          "name": "Zhang Liang",
-          "score": 10
-        },
-        {
-          "name": "Zhang Yangyang",
-          "score": 10
-        },
-        {
-          "name": "Wu You",
-          "score": 10
-        },
-        {
-          "name": "Xi Aihua",
-          "score": 10
-        },
-        {
-          "name": "Duan Jingli",
-          "score": 10
-        },
-        {
-          "name": "Pan Feihong",
-          "score": 10
-        },
-        {
-          "name": "Chen Yunxia",
-          "score": 10
-        },
-        {
-          "name": "Huang Wenyi",
-          "score": 30
-        },
-        {
-          "name": "Gao Yulan",
-          "score": 30
-        },
-        {
-          "name": "Xu Dongxiang",
-          "score": 30
-        },
-        {
-          "name": "Yang Xiao",
-          "score": 30
-        },
-        {
-          "name": "Liu Zhiyu",
-          "score": 30
-        },
-        {
-          "name": "Zhang Ling",
-          "score": 30
-        },
-        {
-          "name": "Lü Yang",
-          "score": 30
-        },
-        {
-          "name": "Zhang Min",
-          "score": 30
-        },
-        {
-          "name": "Zhang Dechang",
-          "score": 30
-        },
-        {
-          "name": "Cui Xiaotong",
-          "score": 30
-        },
-        {
-          "name": "Hu Yadong",
-          "score": 30
-        },
-        {
-          "name": "Ju Rui",
-          "score": 30
-        },
-        {
-          "name": "Wang Yuwei",
-          "score": 30
-        },
-        {
-          "name": "Miao Tian",
-          "score": 30
-        },
-        {
-          "name": "Li Jingjing",
-          "score": 30
-        },
-        {
-          "name": "Zhang Xiuyun",
-          "score": 30
-        },
-        {
-          "name": "Zhou Shouying",
-          "score": 30
-        },
-        {
-          "name": "Zhou Xiuhua",
-          "score": 30
-        },
-        {
-          "name": "Cao Mianying",
-          "score": 30
-        },
-        {
-          "name": "Gu Xiaoli",
-          "score": 30
-        },
-        {
-          "name": "Han Yaqin",
-          "score": 60
-        },
-        {
-          "name": "He Yanwen",
-          "score": 60
-        },
-        {
-          "name": "Zhang Xianghua",
-          "score": 60
-        },
-        {
-          "name": "Zhang Yali",
-          "score": 60
-        },
-        {
-          "name": "Lu Huali",
-          "score": 60
-        },
-        {
-          "name": "Guo Linlin",
-          "score": 60
-        },
-        {
-          "name": "Wang Zifeng",
-          "score": 60
-        },
-        {
-          "name": "Xu Fei",
-          "score": 60
-        },
-        {
-          "name": "Jiang Yan",
-          "score": 60
-        },
-        {
-          "name": "Zhang Lin",
-          "score": 60
-        },
-        {
-          "name": "Tian Jun",
-          "score": 60
-        },
-        {
-          "name": "Tian Liang",
-          "score": 60
-        },
-        {
-          "name": "Sun Man",
-          "score": 60
-        },
-        {
-          "name": "Song Kai",
-          "score": 60
-        },
-        {
-          "name": "Wu Chongkui",
-          "score": 60
-        },
-        {
-          "name": "Su Hui",
-          "score": 60
-        },
-        {
-          "name": "Huang Zhongming",
-          "score": 60
-        },
-        {
-          "name": "Yu Hua",
-          "score": 60
-        },
-        {
-          "name": "Li Qin",
-          "score": 85
-        },
-        {
-          "name": "Yan Shimin",
-          "score": 85
-        },
-        {
-          "name": "Liu Zhen",
-          "score": 85
-        },
-        {
-          "name": "Pei Jiayun",
-          "score": 85
-        },
-        {
-          "name": "He Yi",
-          "score": 85
-        },
-        {
-          "name": "Liu Tingting",
-          "score": 85
-        },
-        {
-          "name": "Liu Jing",
-          "score": 85
-        },
-        {
-          "name": "Wang Tiexin",
-          "score": 100
-        },
-        {
-          "name": "Wang Jingfeng",
-          "score": 85
-        },
-        {
-          "name": "Zhang Xinyue",
-          "score": 85
-        },
-        {
-          "name": "Winne Hung",
-          "score": 85
-        },
-        {
-          "name": "Wang Chunxin",
-          "score": 85
-        },
-        {
-          "name": "Zeng Tao",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-united-states",
-      "group": "tkd-athletes-united-states",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing United States.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Benjamin Spock",
-          "score": 10
-        },
-        {
-          "name": "Rusev",
-          "score": 10
-        },
-        {
-          "name": "Susan Francia",
-          "score": 10
-        },
-        {
-          "name": "John B. Kelly Sr.",
-          "score": 10
-        },
-        {
-          "name": "Roelof Klein",
-          "score": 10
-        },
-        {
-          "name": "Joseph Rantz",
-          "score": 10
-        },
-        {
-          "name": "Connie Carpenter-Phinney",
-          "score": 10
-        },
-        {
-          "name": "Edward Stevens",
-          "score": 10
-        },
-        {
-          "name": "Conn Findlay",
-          "score": 10
-        },
-        {
-          "name": "Caldwell Esselstyn",
-          "score": 30
-        },
-        {
-          "name": "Frank Greer",
-          "score": 30
-        },
-        {
-          "name": "Francis Frederick",
-          "score": 30
-        },
-        {
-          "name": "Ken Myers",
-          "score": 30
-        },
-        {
-          "name": "Alfred Lindley",
-          "score": 30
-        },
-        {
-          "name": "Frederick Sheffield",
-          "score": 30
-        },
-        {
-          "name": "John Exley",
-          "score": 30
-        },
-        {
-          "name": "James Workman",
-          "score": 30
-        },
-        {
-          "name": "Peter Donlon",
-          "score": 30
-        },
-        {
-          "name": "James Juvenal",
-          "score": 30
-        },
-        {
-          "name": "Marvin Stalder",
-          "score": 30
-        },
-        {
-          "name": "William Thompson",
-          "score": 30
-        },
-        {
-          "name": "John Mulcahy",
-          "score": 30
-        },
-        {
-          "name": "Edwin Hedley",
-          "score": 30
-        },
-        {
-          "name": "Roscoe Lockwood",
-          "score": 30
-        },
-        {
-          "name": "John Geiger",
-          "score": 30
-        },
-        {
-          "name": "William Varley",
-          "score": 30
-        },
-        {
-          "name": "Oksana Masters",
-          "score": 30
-        },
-        {
-          "name": "John Brinck",
-          "score": 30
-        },
-        {
-          "name": "Caryn Davies",
-          "score": 30
-        },
-        {
-          "name": "Herbert Morris",
-          "score": 60
-        },
-        {
-          "name": "Elle Logan",
-          "score": 60
-        },
-        {
-          "name": "James McMillin",
-          "score": 60
-        },
-        {
-          "name": "Ted Nash",
-          "score": 60
-        },
-        {
-          "name": "John White",
-          "score": 60
-        },
-        {
-          "name": "William Dally",
-          "score": 60
-        },
-        {
-          "name": "Duncan Gregg",
-          "score": 60
-        },
-        {
-          "name": "David Dunlap",
-          "score": 60
-        },
-        {
-          "name": "Paul Costello",
-          "score": 60
-        },
-        {
-          "name": "Tranquilo Cappozzo",
-          "score": 60
-        },
-        {
-          "name": "Edward Marsh",
-          "score": 60
-        },
-        {
-          "name": "John Miller",
-          "score": 60
-        },
-        {
-          "name": "Duvall Hecht",
-          "score": 60
-        },
-        {
-          "name": "Kristen Faulkner",
-          "score": 60
-        },
-        {
-          "name": "Richard Murphy",
-          "score": 60
-        },
-        {
-          "name": "Erin Cafaro",
-          "score": 60
-        },
-        {
-          "name": "Caroline Lind",
-          "score": 60
-        },
-        {
-          "name": "Carie Graves",
-          "score": 60
-        },
-        {
-          "name": "James Blair",
-          "score": 85
-        },
-        {
-          "name": "Tom Price",
-          "score": 85
-        },
-        {
-          "name": "Gordon Adam",
-          "score": 85
-        },
-        {
-          "name": "George Hunt",
-          "score": 85
-        },
-        {
-          "name": "Charles Day",
-          "score": 85
-        },
-        {
-          "name": "Donald Johnston",
-          "score": 85
-        },
-        {
-          "name": "Burton Jastram",
-          "score": 85
-        },
-        {
-          "name": "Harold Tower",
-          "score": 100
-        },
-        {
-          "name": "Winslow Hall",
-          "score": 85
-        },
-        {
-          "name": "Edwin Salisbury",
-          "score": 85
-        },
-        {
-          "name": "William Gilmore",
-          "score": 85
-        },
-        {
-          "name": "Hubert A. Caldwell",
-          "score": 85
-        },
-        {
-          "name": "Wyatt Allen",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-great-britain",
-      "group": "tkd-athletes-great-britain",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Great Britain.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Hugh Laurie",
-          "score": 10
-        },
-        {
-          "name": "Steve Redgrave",
-          "score": 10
-        },
-        {
-          "name": "Rebecca Romero",
-          "score": 10
-        },
-        {
-          "name": "Ebenezer Cobb Morley",
-          "score": 10
-        },
-        {
-          "name": "Jack Beresford",
-          "score": 10
-        },
-        {
-          "name": "Helen Glover",
-          "score": 10
-        },
-        {
-          "name": "Matthew Pinsent",
-          "score": 10
-        },
-        {
-          "name": "Harry Blackstaffe",
-          "score": 10
-        },
-        {
-          "name": "Katherine Grainger",
-          "score": 10
-        },
-        {
-          "name": "Moe Sbihi",
-          "score": 30
-        },
-        {
-          "name": "Andrew Triggs Hodge",
-          "score": 30
-        },
-        {
-          "name": "Tom James",
-          "score": 30
-        },
-        {
-          "name": "William Kinnear",
-          "score": 30
-        },
-        {
-          "name": "Pete Reed",
-          "score": 30
-        },
-        {
-          "name": "Heather Stanning",
-          "score": 30
-        },
-        {
-          "name": "Jacob Dawson",
-          "score": 30
-        },
-        {
-          "name": "Lewis Clive",
-          "score": 30
-        },
-        {
-          "name": "Anna Watkins",
-          "score": 30
-        },
-        {
-          "name": "Saint George Ashe",
-          "score": 30
-        },
-        {
-          "name": "Alex Gregory",
-          "score": 30
-        },
-        {
-          "name": "James Cracknell",
-          "score": 30
-        },
-        {
-          "name": "William Carr",
-          "score": 30
-        },
-        {
-          "name": "Paul Bennett",
-          "score": 30
-        },
-        {
-          "name": "Scott Durant",
-          "score": 30
-        },
-        {
-          "name": "Andy Holmes",
-          "score": 30
-        },
-        {
-          "name": "Matthew Langridge",
-          "score": 30
-        },
-        {
-          "name": "George Nash",
-          "score": 30
-        },
-        {
-          "name": "William Satch",
-          "score": 30
-        },
-        {
-          "name": "Constantine Louloudis",
-          "score": 30
-        },
-        {
-          "name": "John Lander",
-          "score": 60
-        },
-        {
-          "name": "Mark Hunter",
-          "score": 60
-        },
-        {
-          "name": "Steve Williams",
-          "score": 60
-        },
-        {
-          "name": "Greg Searle",
-          "score": 60
-        },
-        {
-          "name": "James Angus Gillan",
-          "score": 60
-        },
-        {
-          "name": "Ewart Horsfall",
-          "score": 60
-        },
-        {
-          "name": "Philip Fleming",
-          "score": 60
-        },
-        {
-          "name": "Sophie Hosking",
-          "score": 60
-        },
-        {
-          "name": "Tom Ransley",
-          "score": 60
-        },
-        {
-          "name": "Matthew Gotrel",
-          "score": 60
-        },
-        {
-          "name": "Rory Gibbs",
-          "score": 60
-        },
-        {
-          "name": "Jack Beaumont",
-          "score": 60
-        },
-        {
-          "name": "Thomas Ford",
-          "score": 60
-        },
-        {
-          "name": "Thomas George",
-          "score": 60
-        },
-        {
-          "name": "Debbie Flood",
-          "score": 60
-        },
-        {
-          "name": "Frances Houghton",
-          "score": 60
-        },
-        {
-          "name": "Hugh Edwards",
-          "score": 60
-        },
-        {
-          "name": "Zac Purchase",
-          "score": 60
-        },
-        {
-          "name": "John Badcock",
-          "score": 85
-        },
-        {
-          "name": "Bert Bushnell",
-          "score": 85
-        },
-        {
-          "name": "Ran Laurie",
-          "score": 85
-        },
-        {
-          "name": "Katie Greves",
-          "score": 85
-        },
-        {
-          "name": "Melanie Wilson",
-          "score": 85
-        },
-        {
-          "name": "Michael Warriner",
-          "score": 85
-        },
-        {
-          "name": "Sir Albert Gladstone, 5th Baronet",
-          "score": 85
-        },
-        {
-          "name": "Guy Nickalls",
-          "score": 100
-        },
-        {
-          "name": "Katherine Copeland",
-          "score": 85
-        },
-        {
-          "name": "Harold Barker",
-          "score": 85
-        },
-        {
-          "name": "Julius Beresford",
-          "score": 85
-        },
-        {
-          "name": "Jessica Eddie",
-          "score": 85
-        },
-        {
-          "name": "Josh Bugajski",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-france",
-      "group": "tkd-athletes-france",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing France.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Paul Frère",
-          "score": 10
-        },
-        {
-          "name": "Guy Ligier",
-          "score": 10
-        },
-        {
-          "name": "Hermann Barrelet",
-          "score": 10
-        },
-        {
-          "name": "Alice Milliat",
-          "score": 10
-        },
-        {
-          "name": "Henri Hazebrouck",
-          "score": 10
-        },
-        {
-          "name": "André Gaudin",
-          "score": 10
-        },
-        {
-          "name": "Jérémie Azou",
-          "score": 10
-        },
-        {
-          "name": "Émile Delchambre",
-          "score": 10
-        },
-        {
-          "name": "Jean-Christophe Rolland",
-          "score": 10
-        },
-        {
-          "name": "Gaston Mercier",
-          "score": 30
-        },
-        {
-          "name": "Raymond Salles",
-          "score": 30
-        },
-        {
-          "name": "Roger Gautier",
-          "score": 30
-        },
-        {
-          "name": "Charles Perrin",
-          "score": 30
-        },
-        {
-          "name": "Jean Cau",
-          "score": 30
-        },
-        {
-          "name": "Henri Bouckaert",
-          "score": 30
-        },
-        {
-          "name": "Matthieu Androdias",
-          "score": 30
-        },
-        {
-          "name": "Hugo Boucheron",
-          "score": 30
-        },
-        {
-          "name": "Georges Piot",
-          "score": 30
-        },
-        {
-          "name": "Maurice Monney-Bouton",
-          "score": 30
-        },
-        {
-          "name": "Jean-Pierre Stock",
-          "score": 30
-        },
-        {
-          "name": "Émile Wegelin",
-          "score": 30
-        },
-        {
-          "name": "Pierre Houin",
-          "score": 30
-        },
-        {
-          "name": "Adrien Hardy",
-          "score": 30
-        },
-        {
-          "name": "Lucien Martinet",
-          "score": 30
-        },
-        {
-          "name": "Daniel Soubeyran",
-          "score": 30
-        },
-        {
-          "name": "Germain Chardin",
-          "score": 30
-        },
-        {
-          "name": "Guillaume Raineau",
-          "score": 30
-        },
-        {
-          "name": "Jean-Jacques Guissart",
-          "score": 30
-        },
-        {
-          "name": "Carlos Deltour",
-          "score": 30
-        },
-        {
-          "name": "Georges Tapie",
-          "score": 60
-        },
-        {
-          "name": "Frédéric Dufour",
-          "score": 60
-        },
-        {
-          "name": "Gaston Giran",
-          "score": 60
-        },
-        {
-          "name": "Édouard Marcelle",
-          "score": 60
-        },
-        {
-          "name": "Pierre Blondiaux",
-          "score": 60
-        },
-        {
-          "name": "Xavier Dorfman",
-          "score": 60
-        },
-        {
-          "name": "Armand Marcelle",
-          "score": 60
-        },
-        {
-          "name": "Alfred Plé",
-          "score": 60
-        },
-        {
-          "name": "Robert Dumontois",
-          "score": 60
-        },
-        {
-          "name": "Franck Solforosi",
-          "score": 60
-        },
-        {
-          "name": "Thomas Baroukh",
-          "score": 60
-        },
-        {
-          "name": "Jean-Christophe Bette",
-          "score": 60
-        },
-        {
-          "name": "Antoine Védrenne",
-          "score": 60
-        },
-        {
-          "name": "Georges Lumpp",
-          "score": 60
-        },
-        {
-          "name": "Julien Desprès",
-          "score": 60
-        },
-        {
-          "name": "Dorian Mortelette",
-          "score": 60
-        },
-        {
-          "name": "Marc Bouissou",
-          "score": 60
-        },
-        {
-          "name": "Raymond Talleux",
-          "score": 60
-        },
-        {
-          "name": "Marc Detton",
-          "score": 85
-        },
-        {
-          "name": "Michel Andrieux",
-          "score": 85
-        },
-        {
-          "name": "Marcel Cosmat",
-          "score": 85
-        },
-        {
-          "name": "Guy Guillabert",
-          "score": 85
-        },
-        {
-          "name": "Laurent Porchier",
-          "score": 85
-        },
-        {
-          "name": "Yves Hocdé",
-          "score": 85
-        },
-        {
-          "name": "Anselme Brusa",
-          "score": 85
-        },
-        {
-          "name": "Thibault Colard",
-          "score": 100
-        },
-        {
-          "name": "Gabriel Poix",
-          "score": 85
-        },
-        {
-          "name": "Yves Delacour",
-          "score": 85
-        },
-        {
-          "name": "Marcel Vandernotte",
-          "score": 85
-        },
-        {
-          "name": "Fernand Vandernotte",
-          "score": 85
-        },
-        {
-          "name": "Claude Martin",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-spain",
-      "group": "tkd-athletes-spain",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Spain.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Luis María Lasúrtegui",
-          "score": 10
-        },
-        {
-          "name": "Fernando Climent",
-          "score": 10
-        },
-        {
-          "name": "Orestes Quintana",
-          "score": 10
-        },
-        {
-          "name": "Ricardo Margarit Calvet",
-          "score": 10
-        },
-        {
-          "name": "Aina Cid",
-          "score": 10
-        },
-        {
-          "name": "Antoni Vela",
-          "score": 10
-        },
-        {
-          "name": "Juan Camps",
-          "score": 10
-        },
-        {
-          "name": "Rodrigo Conde Romero",
-          "score": 10
-        },
-        {
-          "name": "Pau Vela Maggi",
-          "score": 10
-        },
-        {
-          "name": "Jesús González",
-          "score": 30
-        },
-        {
-          "name": "Alexander Sigurbjörnsson Benet",
-          "score": 30
-        },
-        {
-          "name": "Xavier Vela",
-          "score": 30
-        },
-        {
-          "name": "José Fórmica",
-          "score": 30
-        },
-        {
-          "name": "Virginia Díaz Rivas",
-          "score": 30
-        },
-        {
-          "name": "Aleix García",
-          "score": 30
-        },
-        {
-          "name": "José Méndez",
-          "score": 30
-        },
-        {
-          "name": "José Luis Korta",
-          "score": 30
-        },
-        {
-          "name": "Juan Zunzunegui",
-          "score": 30
-        },
-        {
-          "name": "Caetano Horta",
-          "score": 30
-        },
-        {
-          "name": "Esther Briz",
-          "score": 30
-        },
-        {
-          "name": "José Luís Almandoz Lekuona",
-          "score": 30
-        },
-        {
-          "name": "Santiago Beitia Sarriegi",
-          "score": 30
-        },
-        {
-          "name": "José Lasplazas",
-          "score": 30
-        },
-        {
-          "name": "Teresa Mas de Xaxars",
-          "score": 30
-        },
-        {
-          "name": "Nuria Domínguez",
-          "score": 30
-        },
-        {
-          "name": "Jose Mari Aristegi Isasa",
-          "score": 30
-        },
-        {
-          "name": "Juan Pablo Barcia",
-          "score": 30
-        },
-        {
-          "name": "Juan María Altuna",
-          "score": 30
-        },
-        {
-          "name": "Anna Boada",
-          "score": 30
-        },
-        {
-          "name": "Benito Elizalde",
-          "score": 60
-        },
-        {
-          "name": "Fernando Molina",
-          "score": 60
-        },
-        {
-          "name": "José Crespo",
-          "score": 60
-        },
-        {
-          "name": "Luis Arteaga Leon",
-          "score": 60
-        },
-        {
-          "name": "Jesús González Guisande",
-          "score": 60
-        },
-        {
-          "name": "Enrique Briones",
-          "score": 60
-        },
-        {
-          "name": "Luis María Moreno",
-          "score": 60
-        },
-        {
-          "name": "Javier García Ordóñez",
-          "score": 60
-        },
-        {
-          "name": "Jaime Canalejo",
-          "score": 60
-        },
-        {
-          "name": "Eulogio Génova",
-          "score": 60
-        },
-        {
-          "name": "José María de Marco Pérez",
-          "score": 60
-        },
-        {
-          "name": "Alberto Molina",
-          "score": 60
-        },
-        {
-          "name": "Emilio García",
-          "score": 60
-        },
-        {
-          "name": "Ibon Urbieta",
-          "score": 60
-        },
-        {
-          "name": "Carlos Front",
-          "score": 60
-        },
-        {
-          "name": "Trinido Vaqueriza Urkiola",
-          "score": 60
-        },
-        {
-          "name": "José Ibarburu Urkola",
-          "score": 60
-        },
-        {
-          "name": "Faustino Amiano",
-          "score": 60
-        },
-        {
-          "name": "Félix Gancedo",
-          "score": 85
-        },
-        {
-          "name": "Bartolomé Alarcón Vargas",
-          "score": 85
-        },
-        {
-          "name": "Miguel Solano",
-          "score": 85
-        },
-        {
-          "name": "Javier Cano Liguori",
-          "score": 85
-        },
-        {
-          "name": "Carlos Loriente",
-          "score": 85
-        },
-        {
-          "name": "José Luis Aguirre",
-          "score": 85
-        },
-        {
-          "name": "Agustín Alarcón Vargas",
-          "score": 85
-        },
-        {
-          "name": "Daniel Sigurbjörnsson Benet",
-          "score": 100
-        },
-        {
-          "name": "Sergio Pérez Moreno",
-          "score": 85
-        },
-        {
-          "name": "Juan Aguirre",
-          "score": 85
-        },
-        {
-          "name": "Jose Ignacio Bugarin",
-          "score": 85
-        },
-        {
-          "name": "Alberto Domínguez Lorenzo",
-          "score": 85
-        },
-        {
-          "name": "Laura Hermo",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-turkey",
-      "group": "tkd-athletes-turkey",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Turkey.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Cem Yılmaz",
-          "score": 10
-        },
-        {
-          "name": "Hüseyin Kandemir",
-          "score": 10
-        },
-        {
-          "name": "Asena Tuğal",
-          "score": 10
-        },
-        {
-          "name": "Can Temel",
-          "score": 30
-        },
-        {
-          "name": "Ahmet Yumrukaya",
-          "score": 30
-        },
-        {
-          "name": "Vecihe Taşçı",
-          "score": 30
-        },
-        {
-          "name": "Ali Rıza Bilal",
-          "score": 30
-        },
-        {
-          "name": "Enes Kuşku",
-          "score": 30
-        },
-        {
-          "name": "Onat Kazaklı",
-          "score": 60
-        },
-        {
-          "name": "Bayram Sönmez",
-          "score": 60
-        },
-        {
-          "name": "Fitnat Özdil",
-          "score": 60
-        },
-        {
-          "name": "Nezihe Özdil",
-          "score": 60
-        },
-        {
-          "name": "Elis Özbay",
-          "score": 60
-        },
-        {
-          "name": "Kaan Şahin",
-          "score": 85
-        },
-        {
-          "name": "İhsan Emre Vural",
-          "score": 85
-        },
-        {
-          "name": "Melek Özdil",
-          "score": 100
-        },
-        {
-          "name": "Ogeday Girişken",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-iran",
-      "group": "tkd-athletes-iran",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Iran.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Mahsa Javar",
-          "score": 10
-        },
-        {
-          "name": "Soulmaz Abbasi",
-          "score": 10
-        },
-        {
-          "name": "Nazanin Malaei",
-          "score": 15
-        },
-        {
-          "name": "Mohsen Shadi",
-          "score": 30
-        },
-        {
-          "name": "Homa Hosseini",
-          "score": 30
-        },
-        {
-          "name": "Fatemeh Mojallal",
-          "score": 60
-        },
-        {
-          "name": "Shadi Farajpour",
-          "score": 60
-        },
-        {
-          "name": "Taher Kaboutari",
-          "score": 60
-        },
-        {
-          "name": "Seyedmojtaba Shojaei",
-          "score": 85
-        },
-        {
-          "name": "Nazanin Rahmani",
-          "score": 100
-        },
-        {
-          "name": "Zeinab Norouzi",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-mexico",
-      "group": "tkd-athletes-mexico",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Mexico.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Patrick Loliger",
-          "score": 10
-        },
-        {
-          "name": "Kenia Lechuga",
-          "score": 10
-        },
-        {
-          "name": "Juan Carlos Cabrera",
-          "score": 10
-        },
-        {
-          "name": "Alexis López",
-          "score": 10
-        },
-        {
-          "name": "Lila Pérez",
-          "score": 10
-        },
-        {
-          "name": "Gabriela Huerta Trillo",
-          "score": 10
-        },
-        {
-          "name": "Débora Oakley",
-          "score": 10
-        },
-        {
-          "name": "Ana Sofía Soberanes González",
-          "score": 10
-        },
-        {
-          "name": "Arcadio Padilla",
-          "score": 10
-        },
-        {
-          "name": "Analicia Ramírez",
-          "score": 30
-        },
-        {
-          "name": "Edgar Morales",
-          "score": 30
-        },
-        {
-          "name": "Rafael Velasco",
-          "score": 30
-        },
-        {
-          "name": "José Luis Álvarez",
-          "score": 30
-        },
-        {
-          "name": "Armando Castro",
-          "score": 30
-        },
-        {
-          "name": "Daniel Chávez",
-          "score": 30
-        },
-        {
-          "name": "Gregorio Blasco",
-          "score": 30
-        },
-        {
-          "name": "José Luis Morales",
-          "score": 30
-        },
-        {
-          "name": "Miguel Fuentes",
-          "score": 30
-        },
-        {
-          "name": "Juan López",
-          "score": 30
-        },
-        {
-          "name": "Miguel Ruiz",
-          "score": 30
-        },
-        {
-          "name": "Federico Arce",
-          "score": 30
-        },
-        {
-          "name": "Víctor Cervantes",
-          "score": 30
-        },
-        {
-          "name": "David Trejo",
-          "score": 30
-        },
-        {
-          "name": "Emilio Leal",
-          "score": 30
-        },
-        {
-          "name": "Jesús Huerta Ramírez",
-          "score": 30
-        },
-        {
-          "name": "Eduardo Arrillaga Arjona",
-          "score": 30
-        },
-        {
-          "name": "Andrea Boltz",
-          "score": 30
-        },
-        {
-          "name": "Joaquín Gómez Gurza",
-          "score": 30
-        },
-        {
-          "name": "Luis Miguel García Delgado",
-          "score": 60
-        },
-        {
-          "name": "Armando Chávez",
-          "score": 60
-        },
-        {
-          "name": "Martha García Mayo",
-          "score": 60
-        },
-        {
-          "name": "Miguel Gómez Counahan",
-          "score": 60
-        },
-        {
-          "name": "Rómulo Bouzas Rodríguez",
-          "score": 60
-        },
-        {
-          "name": "Miguel Carballo Nieto",
-          "score": 60
-        },
-        {
-          "name": "Roberto Friedrich",
-          "score": 60
-        },
-        {
-          "name": "Arturo Figueroa",
-          "score": 60
-        },
-        {
-          "name": "Jorge Castillo",
-          "score": 60
-        },
-        {
-          "name": "Sergio Vásquez",
-          "score": 60
-        },
-        {
-          "name": "José Luis Rion",
-          "score": 60
-        },
-        {
-          "name": "Ricardo Scheffler",
-          "score": 60
-        },
-        {
-          "name": "Federico Scheffler",
-          "score": 60
-        },
-        {
-          "name": "Avelino Soberón",
-          "score": 60
-        },
-        {
-          "name": "Amado Medina Lara",
-          "score": 60
-        },
-        {
-          "name": "Juan Sáinz",
-          "score": 60
-        },
-        {
-          "name": "Guillermo Spamer",
-          "score": 60
-        },
-        {
-          "name": "Jorge Roesler",
-          "score": 60
-        },
-        {
-          "name": "Jesús Toscano",
-          "score": 85
-        },
-        {
-          "name": "Antonio Páramo",
-          "score": 85
-        },
-        {
-          "name": "María Fernanda de la Fuente",
-          "score": 85
-        },
-        {
-          "name": "Aline Olvera Clauzier",
-          "score": 85
-        },
-        {
-          "name": "Lourdes Montoya Castorena",
-          "score": 85
-        },
-        {
-          "name": "Aylin Ibarra Madueña",
-          "score": 85
-        },
-        {
-          "name": "Melissa Márquez",
-          "score": 85
-        },
-        {
-          "name": "José Navarro",
-          "score": 100
-        },
-        {
-          "name": "Marco Velázquez Ugalde",
-          "score": 85
-        },
-        {
-          "name": "Rafael Mejía Gutiérrez",
-          "score": 85
-        },
-        {
-          "name": "Roberto Retolaza",
-          "score": 85
-        },
-        {
-          "name": "Otto Plettner",
-          "score": 85
-        },
-        {
-          "name": "Fernando Scheffler",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-brazil",
-      "group": "tkd-athletes-brazil",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Brazil.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Fabiana Beltrame",
-          "score": 10
-        },
-        {
-          "name": "Fernanda Ferreira",
-          "score": 10
-        },
-        {
-          "name": "Pau Vela Maggi",
-          "score": 10
-        },
-        {
-          "name": "Xavier Vela",
-          "score": 10
-        },
-        {
-          "name": "Orlando Amêndola",
-          "score": 10
-        },
-        {
-          "name": "Carlos Branco",
-          "score": 10
-        },
-        {
-          "name": "Vanessa Cozzi",
-          "score": 10
-        },
-        {
-          "name": "Anderson Nocetti",
-          "score": 10
-        },
-        {
-          "name": "Kissya Cataldo",
-          "score": 10
-        },
-        {
-          "name": "João Jório",
-          "score": 30
-        },
-        {
-          "name": "Thiago Almeida",
-          "score": 30
-        },
-        {
-          "name": "Camila Carvalho",
-          "score": 30
-        },
-        {
-          "name": "Abrahão Saliture",
-          "score": 30
-        },
-        {
-          "name": "Edmundo Branco",
-          "score": 30
-        },
-        {
-          "name": "Luciana Granato",
-          "score": 30
-        },
-        {
-          "name": "Willian Giaretton",
-          "score": 30
-        },
-        {
-          "name": "Manuel Mandel",
-          "score": 30
-        },
-        {
-          "name": "Luana Bartholo",
-          "score": 30
-        },
-        {
-          "name": "Afonso Celso Ribeiro de Castro",
-          "score": 30
-        },
-        {
-          "name": "Guilherme Lorena",
-          "score": 30
-        },
-        {
-          "name": "Thiago Gomes",
-          "score": 30
-        },
-        {
-          "name": "Alfredo de Bôer",
-          "score": 30
-        },
-        {
-          "name": "Ronaldo de Carvalho",
-          "score": 30
-        },
-        {
-          "name": "Lauro Franzen",
-          "score": 30
-        },
-        {
-          "name": "Arno Franzen",
-          "score": 30
-        },
-        {
-          "name": "Edgard Gijsen",
-          "score": 30
-        },
-        {
-          "name": "José de Carvalho Filho",
-          "score": 30
-        },
-        {
-          "name": "Ricardo de Carvalho",
-          "score": 30
-        },
-        {
-          "name": "Amaro da Cunha",
-          "score": 30
-        },
-        {
-          "name": "Emanuel Borges",
-          "score": 60
-        },
-        {
-          "name": "Lucas Verthein",
-          "score": 60
-        },
-        {
-          "name": "Henrique Johann",
-          "score": 60
-        },
-        {
-          "name": "Francisco Furtado",
-          "score": 60
-        },
-        {
-          "name": "Alcides Short Veira",
-          "score": 60
-        },
-        {
-          "name": "Ailson da Silva",
-          "score": 60
-        },
-        {
-          "name": "Antônio Rebello Júnior",
-          "score": 60
-        },
-        {
-          "name": "Cláudionor Provenzano",
-          "score": 60
-        },
-        {
-          "name": "Henrique Kranen Filho",
-          "score": 60
-        },
-        {
-          "name": "José Sobral Júnior",
-          "score": 60
-        },
-        {
-          "name": "Paschoal Rapuano",
-          "score": 60
-        },
-        {
-          "name": "Máximo Fava",
-          "score": 60
-        },
-        {
-          "name": "Cláudia Santos",
-          "score": 60
-        },
-        {
-          "name": "Alexandre Soares Altair",
-          "score": 60
-        },
-        {
-          "name": "André Costa Vorraber",
-          "score": 60
-        },
-        {
-          "name": "Carlos Almeida Buckton",
-          "score": 60
-        },
-        {
-          "name": "Cláudio Mello Tavares",
-          "score": 60
-        },
-        {
-          "name": "Sylvio de Souza",
-          "score": 60
-        },
-        {
-          "name": "Paulino Leite",
-          "score": 85
-        },
-        {
-          "name": "Dirceu Antônio Marinho",
-          "score": 85
-        },
-        {
-          "name": "José Ramalho",
-          "score": 85
-        },
-        {
-          "name": "Giovanni Della Valentina",
-          "score": 85
-        },
-        {
-          "name": "Walter Soares",
-          "score": 85
-        },
-        {
-          "name": "João Maio",
-          "score": 85
-        },
-        {
-          "name": "Caetano Altafin",
-          "score": 85
-        },
-        {
-          "name": "Ernesto Sauter",
-          "score": 100
-        },
-        {
-          "name": "Atalibio Magioni",
-          "score": 85
-        },
-        {
-          "name": "Ruy Kopper",
-          "score": 85
-        },
-        {
-          "name": "Nilo Franzen",
-          "score": 85
-        },
-        {
-          "name": "Frederico Tadewald",
-          "score": 85
-        },
-        {
-          "name": "Álvaro de Sá Freire",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-canada",
-      "group": "tkd-athletes-canada",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Canada.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Bobby Pearce",
-          "score": 10
-        },
-        {
-          "name": "Kathleen Heddle",
-          "score": 10
-        },
-        {
-          "name": "Donald Arnold",
-          "score": 10
-        },
-        {
-          "name": "Marnie McBean",
-          "score": 10
-        },
-        {
-          "name": "Jessica Monroe",
-          "score": 10
-        },
-        {
-          "name": "Kirsten Barnes",
-          "score": 10
-        },
-        {
-          "name": "Adam Kreek",
-          "score": 10
-        },
-        {
-          "name": "Brenda Taylor",
-          "score": 10
-        },
-        {
-          "name": "Silken Laumann",
-          "score": 10
-        },
-        {
-          "name": "Shannon Crawford",
-          "score": 30
-        },
-        {
-          "name": "Derek Porter",
-          "score": 30
-        },
-        {
-          "name": "Archibald MacKinnon",
-          "score": 30
-        },
-        {
-          "name": "Arthur Bailey",
-          "score": 30
-        },
-        {
-          "name": "Andrew Crosby",
-          "score": 30
-        },
-        {
-          "name": "Megan Delehanty",
-          "score": 30
-        },
-        {
-          "name": "Melanie Kok",
-          "score": 30
-        },
-        {
-          "name": "Blair Horn",
-          "score": 30
-        },
-        {
-          "name": "Don MacKenzie",
-          "score": 30
-        },
-        {
-          "name": "Malcolm Howard",
-          "score": 30
-        },
-        {
-          "name": "Dean Crawford",
-          "score": 30
-        },
-        {
-          "name": "Phil Boyd",
-          "score": 30
-        },
-        {
-          "name": "Nelson Kuhn",
-          "score": 30
-        },
-        {
-          "name": "John Wallace",
-          "score": 30
-        },
-        {
-          "name": "Joseph Wright",
-          "score": 30
-        },
-        {
-          "name": "Richard McClure",
-          "score": 30
-        },
-        {
-          "name": "Andrew Byrnes",
-          "score": 30
-        },
-        {
-          "name": "Liam Parsons",
-          "score": 30
-        },
-        {
-          "name": "Jon Beare",
-          "score": 30
-        },
-        {
-          "name": "Alison Korn",
-          "score": 30
-        },
-        {
-          "name": "Bruce Robertson",
-          "score": 60
-        },
-        {
-          "name": "David Calder",
-          "score": 60
-        },
-        {
-          "name": "Theresa Luke",
-          "score": 60
-        },
-        {
-          "name": "Mike Lewis",
-          "score": 60
-        },
-        {
-          "name": "Kyle Hamilton",
-          "score": 60
-        },
-        {
-          "name": "Kevin Neufeld",
-          "score": 60
-        },
-        {
-          "name": "William Rice",
-          "score": 60
-        },
-        {
-          "name": "Roger Jackson",
-          "score": 60
-        },
-        {
-          "name": "Kevin Light",
-          "score": 60
-        },
-        {
-          "name": "Cedric Liddell",
-          "score": 60
-        },
-        {
-          "name": "Darren Barber",
-          "score": 60
-        },
-        {
-          "name": "Walter D'Hondt",
-          "score": 60
-        },
-        {
-          "name": "Grant Main",
-          "score": 60
-        },
-        {
-          "name": "George Hungerford",
-          "score": 60
-        },
-        {
-          "name": "Mark Evans",
-          "score": 60
-        },
-        {
-          "name": "Pat Turner",
-          "score": 60
-        },
-        {
-          "name": "Paul Steele",
-          "score": 60
-        },
-        {
-          "name": "Michael Forgeron",
-          "score": 60
-        },
-        {
-          "name": "Frederick Hedges",
-          "score": 85
-        },
-        {
-          "name": "Herbert Richardson",
-          "score": 85
-        },
-        {
-          "name": "Jack Murdoch",
-          "score": 85
-        },
-        {
-          "name": "Robert Marland",
-          "score": 85
-        },
-        {
-          "name": "Ben Rutledge",
-          "score": 85
-        },
-        {
-          "name": "Kay Worthington",
-          "score": 85
-        },
-        {
-          "name": "Norman Taylor",
-          "score": 85
-        },
-        {
-          "name": "Earl Eastwood",
-          "score": 100
-        },
-        {
-          "name": "Harry Fry",
-          "score": 85
-        },
-        {
-          "name": "Cameron Baerg",
-          "score": 85
-        },
-        {
-          "name": "Conlin McCabe",
-          "score": 85
-        },
-        {
-          "name": "Emma Robinson",
-          "score": 85
-        },
-        {
-          "name": "Heather McDermid",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-italy",
-      "group": "tkd-athletes-italy",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Italy.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Giuseppe Galante",
-          "score": 10
-        },
-        {
-          "name": "Agostino Abbagnale",
-          "score": 10
-        },
-        {
-          "name": "Giuseppe Moioli",
-          "score": 10
-        },
-        {
-          "name": "Giuseppe Crivelli",
-          "score": 10
-        },
-        {
-          "name": "Emilio Trivini",
-          "score": 10
-        },
-        {
-          "name": "Giuseppe Abbagnale",
-          "score": 10
-        },
-        {
-          "name": "Valentina Rodini",
-          "score": 10
-        },
-        {
-          "name": "Giovanni Zucchi",
-          "score": 10
-        },
-        {
-          "name": "Franco De Pedrina",
-          "score": 10
-        },
-        {
-          "name": "Giancarlo Crosta",
-          "score": 30
-        },
-        {
-          "name": "Giovanni Abagnale",
-          "score": 30
-        },
-        {
-          "name": "Renato Bosatta",
-          "score": 30
-        },
-        {
-          "name": "Valerio Perentin",
-          "score": 30
-        },
-        {
-          "name": "Giovanni Delise",
-          "score": 30
-        },
-        {
-          "name": "Franco Trincavelli",
-          "score": 30
-        },
-        {
-          "name": "Romano Sgheiz",
-          "score": 30
-        },
-        {
-          "name": "Stefano Oppo",
-          "score": 30
-        },
-        {
-          "name": "Alessio Sartori",
-          "score": 30
-        },
-        {
-          "name": "Tullio Baraglia",
-          "score": 30
-        },
-        {
-          "name": "Ercole Olgeni",
-          "score": 30
-        },
-        {
-          "name": "Giovanni Scatturin",
-          "score": 30
-        },
-        {
-          "name": "Simone Raineri",
-          "score": 30
-        },
-        {
-          "name": "Francesco Faggi",
-          "score": 30
-        },
-        {
-          "name": "Nicolò Vittori",
-          "score": 30
-        },
-        {
-          "name": "Federica Cesarini",
-          "score": 30
-        },
-        {
-          "name": "Renzo Sambo",
-          "score": 30
-        },
-        {
-          "name": "Pietro Ruta",
-          "score": 30
-        },
-        {
-          "name": "Giliante D'Este",
-          "score": 30
-        },
-        {
-          "name": "Latino Galasso",
-          "score": 30
-        },
-        {
-          "name": "Aldo Tarlao",
-          "score": 60
-        },
-        {
-          "name": "Davide Tizzano",
-          "score": 60
-        },
-        {
-          "name": "Carmine Abbagnale",
-          "score": 60
-        },
-        {
-          "name": "Rossano Galtarossa",
-          "score": 60
-        },
-        {
-          "name": "Paolo Gennari",
-          "score": 60
-        },
-        {
-          "name": "Giuseppe Vicino",
-          "score": 60
-        },
-        {
-          "name": "Renato Barbieri",
-          "score": 60
-        },
-        {
-          "name": "Oreste Grossi",
-          "score": 60
-        },
-        {
-          "name": "Bruno Boni",
-          "score": 60
-        },
-        {
-          "name": "Frane Katalinić",
-          "score": 60
-        },
-        {
-          "name": "Ante Katalinić",
-          "score": 60
-        },
-        {
-          "name": "Šimun Katalinić",
-          "score": 60
-        },
-        {
-          "name": "Matteo Castaldo",
-          "score": 60
-        },
-        {
-          "name": "Marco Di Costanzo",
-          "score": 60
-        },
-        {
-          "name": "Alberto Winkler",
-          "score": 60
-        },
-        {
-          "name": "Carlo Toniatti",
-          "score": 60
-        },
-        {
-          "name": "Riccardo Divora",
-          "score": 60
-        },
-        {
-          "name": "Pietro Annoni",
-          "score": 60
-        },
-        {
-          "name": "Pietro Freschi",
-          "score": 85
-        },
-        {
-          "name": "Petar Ivanov",
-          "score": 85
-        },
-        {
-          "name": "Romano Battisti",
-          "score": 85
-        },
-        {
-          "name": "Fulvio Balatti",
-          "score": 85
-        },
-        {
-          "name": "Mario Balleri",
-          "score": 85
-        },
-        {
-          "name": "Guglielmo Del Bimbo",
-          "score": 85
-        },
-        {
-          "name": "Simone Venier",
-          "score": 85
-        },
-        {
-          "name": "Roberto Vestrini",
-          "score": 100
-        },
-        {
-          "name": "Renato Bracci",
-          "score": 85
-        },
-        {
-          "name": "Enrico Garzelli",
-          "score": 85
-        },
-        {
-          "name": "Antonio Ghiardello",
-          "score": 85
-        },
-        {
-          "name": "Primo Baran",
-          "score": 85
-        },
-        {
-          "name": "Luca Agamennoni",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-thailand",
-      "group": "tkd-athletes-thailand",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Thailand.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Phuttharaksa Neegree",
-          "score": 10
-        },
-        {
-          "name": "Jaruwat Saensuk",
-          "score": 15
-        },
-        {
-          "name": "Nawamin Deenoi",
-          "score": 30
-        },
-        {
-          "name": "Siwakorn Wongpin",
-          "score": 100
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-russia",
-      "group": "tkd-athletes-russia",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Russia.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Vyacheslav Ivanov",
-          "score": 10
-        },
-        {
-          "name": "Sergei Fedorovtsev",
-          "score": 10
-        },
-        {
-          "name": "Aleksandr Timoshinin",
-          "score": 10
-        },
-        {
-          "name": "Nikolai Spinev",
-          "score": 10
-        },
-        {
-          "name": "Yury Tyukalov",
-          "score": 10
-        },
-        {
-          "name": "Aleksandr Klepikov",
-          "score": 10
-        },
-        {
-          "name": "Hanna Prakhatsen",
-          "score": 10
-        },
-        {
-          "name": "Aleksei Svirin",
-          "score": 10
-        },
-        {
-          "name": "Igor Kravtsov",
-          "score": 10
-        },
-        {
-          "name": "Elena Oriabinskaia",
-          "score": 30
-        },
-        {
-          "name": "Yury Malyshev",
-          "score": 30
-        },
-        {
-          "name": "Anatoly Sass",
-          "score": 30
-        },
-        {
-          "name": "Oleg Golovanov",
-          "score": 30
-        },
-        {
-          "name": "Boris Dubrovsky",
-          "score": 30
-        },
-        {
-          "name": "Valentin Boreyko",
-          "score": 30
-        },
-        {
-          "name": "Roman Monchenko",
-          "score": 30
-        },
-        {
-          "name": "Yuriy Pimenov",
-          "score": 30
-        },
-        {
-          "name": "Nikolay Ivanov",
-          "score": 30
-        },
-        {
-          "name": "Igor Borisov",
-          "score": 30
-        },
-        {
-          "name": "Vladimir Eshinov",
-          "score": 30
-        },
-        {
-          "name": "Nikolay Pimenov",
-          "score": 30
-        },
-        {
-          "name": "Oleg Tyurin",
-          "score": 30
-        },
-        {
-          "name": "Vasilisa Stepanova",
-          "score": 30
-        },
-        {
-          "name": "Aleksandr Berkutov",
-          "score": 30
-        },
-        {
-          "name": "Aleksandr Kulagin",
-          "score": 30
-        },
-        {
-          "name": "Aleksey Komarov",
-          "score": 30
-        },
-        {
-          "name": "Mikhail Kuznetsov",
-          "score": 30
-        },
-        {
-          "name": "Valeri Dolinin",
-          "score": 30
-        },
-        {
-          "name": "Lyubov Talalaeva",
-          "score": 30
-        },
-        {
-          "name": "Yevgeny Samsonov",
-          "score": 60
-        },
-        {
-          "name": "Gennadi Korshikov",
-          "score": 60
-        },
-        {
-          "name": "Yuliya Levina",
-          "score": 60
-        },
-        {
-          "name": "Dmitriy Rozinkevich",
-          "score": 60
-        },
-        {
-          "name": "Nadezhda Roshchina",
-          "score": 60
-        },
-        {
-          "name": "Anton Chermashentsev",
-          "score": 60
-        },
-        {
-          "name": "Antonina Makhina",
-          "score": 60
-        },
-        {
-          "name": "Andrey Glukhov",
-          "score": 60
-        },
-        {
-          "name": "Pavel Melnikov",
-          "score": 60
-        },
-        {
-          "name": "Galina Sovetnikova",
-          "score": 60
-        },
-        {
-          "name": "Larisa Merk",
-          "score": 60
-        },
-        {
-          "name": "Valeri Kleshnyov",
-          "score": 60
-        },
-        {
-          "name": "Leonid Gissen",
-          "score": 60
-        },
-        {
-          "name": "Vitaliy Eliseyev",
-          "score": 60
-        },
-        {
-          "name": "Vladimir Kryukov",
-          "score": 60
-        },
-        {
-          "name": "Vladimir Volodenkov",
-          "score": 60
-        },
-        {
-          "name": "Yelena Matiyevskaya",
-          "score": 60
-        },
-        {
-          "name": "Yevgeny Brago",
-          "score": 60
-        },
-        {
-          "name": "Venjamin But",
-          "score": 85
-        },
-        {
-          "name": "Nikolay Kuznetsov",
-          "score": 85
-        },
-        {
-          "name": "Yuri Yakimov",
-          "score": 85
-        },
-        {
-          "name": "Nikolay Aksyonov",
-          "score": 85
-        },
-        {
-          "name": "Irina Fedotova",
-          "score": 85
-        },
-        {
-          "name": "Mira Bryunina",
-          "score": 85
-        },
-        {
-          "name": "Nadezhda Lyubimova",
-          "score": 85
-        },
-        {
-          "name": "Nadezhda Sevostyanova",
-          "score": 100
-        },
-        {
-          "name": "Nina Cheremisina",
-          "score": 85
-        },
-        {
-          "name": "Anna Kondrashina",
-          "score": 85
-        },
-        {
-          "name": "Anna Pasokha",
-          "score": 85
-        },
-        {
-          "name": "Evgeni Barbakov",
-          "score": 85
-        },
-        {
-          "name": "Oksana Dorodnova",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-uzbekistan",
-      "group": "tkd-athletes-uzbekistan",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Uzbekistan.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Hanna Prakhatsen",
-          "score": 10
-        },
-        {
-          "name": "Shakhboz Kholmirzayev",
-          "score": 10
-        },
-        {
-          "name": "Sobirjon Safaroliyev",
-          "score": 30
-        },
-        {
-          "name": "Shakhzod Nurmatov",
-          "score": 30
-        },
-        {
-          "name": "Ruslan Naurzaliev",
-          "score": 60
-        },
-        {
-          "name": "Sergey Bogdanov",
-          "score": 60
-        },
-        {
-          "name": "Vladimir Chernenko",
-          "score": 60
-        },
-        {
-          "name": "Zarrina Mihaylova",
-          "score": 85
-        },
-        {
-          "name": "Malika Tagmatova",
-          "score": 100
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-croatia",
-      "group": "tkd-athletes-croatia",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Croatia.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Martin Sinković",
-          "score": 10
-        },
-        {
-          "name": "Valent Sinković",
-          "score": 10
-        },
-        {
-          "name": "Damir Martin",
-          "score": 10
-        },
-        {
-          "name": "Duje Bonačić",
-          "score": 10
-        },
-        {
-          "name": "Mate Trojanović",
-          "score": 10
-        },
-        {
-          "name": "Velimir Valenta",
-          "score": 10
-        },
-        {
-          "name": "David Šain",
-          "score": 10
-        },
-        {
-          "name": "Igor Boraska",
-          "score": 10
-        },
-        {
-          "name": "Siniša Skelin",
-          "score": 10
-        },
-        {
-          "name": "Nikša Skelin",
-          "score": 30
-        },
-        {
-          "name": "Krešimir Čuljak",
-          "score": 30
-        },
-        {
-          "name": "Tomislav Smoljanović",
-          "score": 30
-        },
-        {
-          "name": "Igor Francetić",
-          "score": 30
-        },
-        {
-          "name": "Branimir Vujević",
-          "score": 30
-        },
-        {
-          "name": "Tihomir Franković",
-          "score": 30
-        },
-        {
-          "name": "Zlatko Celent",
-          "score": 30
-        },
-        {
-          "name": "Luka Grubor",
-          "score": 30
-        },
-        {
-          "name": "Josip Reić",
-          "score": 30
-        },
-        {
-          "name": "Duško Mrduljaš",
-          "score": 30
-        },
-        {
-          "name": "Mario Vekić",
-          "score": 30
-        },
-        {
-          "name": "Anton Lončarić",
-          "score": 30
-        },
-        {
-          "name": "Patrik Lončarić",
-          "score": 30
-        },
-        {
-          "name": "Perica Vlašić",
-          "score": 30
-        },
-        {
-          "name": "Ante Kušurin",
-          "score": 30
-        },
-        {
-          "name": "Maja Anić",
-          "score": 30
-        },
-        {
-          "name": "Vidov Fašaić",
-          "score": 30
-        },
-        {
-          "name": "Sonja Kešerac",
-          "score": 30
-        },
-        {
-          "name": "Karlo Pavlenč",
-          "score": 30
-        },
-        {
-          "name": "Viktor Pivač",
-          "score": 30
-        },
-        {
-          "name": "Stipe Krnčević",
-          "score": 60
-        },
-        {
-          "name": "Daniel Krnčević",
-          "score": 60
-        },
-        {
-          "name": "Davor Jelaska",
-          "score": 60
-        },
-        {
-          "name": "Šime Bujas",
-          "score": 60
-        },
-        {
-          "name": "Jakov Labura",
-          "score": 60
-        },
-        {
-          "name": "Mirko Ivančić",
-          "score": 60
-        },
-        {
-          "name": "Mirna Rajle Brođanac",
-          "score": 60
-        },
-        {
-          "name": "Hrvoje Anin Jurina",
-          "score": 60
-        },
-        {
-          "name": "Ninoslav Saraga",
-          "score": 60
-        },
-        {
-          "name": "Oliver Martinov",
-          "score": 60
-        },
-        {
-          "name": "Ivan Jukić",
-          "score": 60
-        },
-        {
-          "name": "Damir Vučičić",
-          "score": 60
-        },
-        {
-          "name": "Nikola Čupin",
-          "score": 60
-        },
-        {
-          "name": "Jakov Tironi",
-          "score": 60
-        },
-        {
-          "name": "Ivo Lipanović",
-          "score": 60
-        },
-        {
-          "name": "Vice Jurišić",
-          "score": 60
-        },
-        {
-          "name": "Ante Krnčević",
-          "score": 60
-        },
-        {
-          "name": "Drago Matulaj",
-          "score": 60
-        },
-        {
-          "name": "Predrag Sarić",
-          "score": 85
-        },
-        {
-          "name": "Dragutin Petrovečki",
-          "score": 85
-        },
-        {
-          "name": "Petar Ozretić",
-          "score": 85
-        },
-        {
-          "name": "Pavao Ljubičić",
-          "score": 85
-        },
-        {
-          "name": "Rade Sunara",
-          "score": 85
-        },
-        {
-          "name": "Marko Horvatin",
-          "score": 85
-        },
-        {
-          "name": "Luka Radonić",
-          "score": 85
-        },
-        {
-          "name": "Boris Beljak",
-          "score": 100
-        },
-        {
-          "name": "Vladimir Nekora",
-          "score": 85
-        },
-        {
-          "name": "Nikola Stipanicev",
-          "score": 85
-        },
-        {
-          "name": "Stanko Miloš",
-          "score": 85
-        },
-        {
-          "name": "Branko Belačić",
-          "score": 85
-        },
-        {
-          "name": "Vojko Šeravić",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-serbia",
-      "group": "tkd-athletes-serbia",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Serbia.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Josip Reić",
-          "score": 10
-        },
-        {
-          "name": "Zoran Pančić",
-          "score": 10
-        },
-        {
-          "name": "Milorad Stanulov",
-          "score": 10
-        },
-        {
-          "name": "Duško Mrduljaš",
-          "score": 10
-        },
-        {
-          "name": "Nikola Stojić",
-          "score": 10
-        },
-        {
-          "name": "Marko Marjanović",
-          "score": 10
-        },
-        {
-          "name": "Goran Jagar",
-          "score": 30
-        },
-        {
-          "name": "Martin Mačković",
-          "score": 30
-        },
-        {
-          "name": "Miloš Vasić",
-          "score": 30
-        },
-        {
-          "name": "Nenad Beđik",
-          "score": 30
-        },
-        {
-          "name": "Jovan Popović",
-          "score": 30
-        },
-        {
-          "name": "Iva Obradović",
-          "score": 30
-        },
-        {
-          "name": "Miloš Stanojević",
-          "score": 30
-        },
-        {
-          "name": "Goran Nedeljković",
-          "score": 30
-        },
-        {
-          "name": "Radoje Đerić",
-          "score": 30
-        },
-        {
-          "name": "Nemanja Nešić",
-          "score": 30
-        },
-        {
-          "name": "Miloš Tomić",
-          "score": 30
-        },
-        {
-          "name": "Nenad Babović",
-          "score": 30
-        },
-        {
-          "name": "Andrija Šljukić",
-          "score": 30
-        },
-        {
-          "name": "Miljan Vuković",
-          "score": 60
-        },
-        {
-          "name": "Đorđe Višacki",
-          "score": 60
-        },
-        {
-          "name": "Dušan Bogićević",
-          "score": 60
-        },
-        {
-          "name": "Ivana Filipović",
-          "score": 60
-        },
-        {
-          "name": "Veselin Savić",
-          "score": 60
-        },
-        {
-          "name": "Jovana Arsić",
-          "score": 60
-        },
-        {
-          "name": "Nikolay Pimenov",
-          "score": 60
-        },
-        {
-          "name": "Veljko Urošević",
-          "score": 60
-        },
-        {
-          "name": "Nikola Selaković",
-          "score": 60
-        },
-        {
-          "name": "Aleksandar Filipović",
-          "score": 60
-        },
-        {
-          "name": "Jovan Jovanović",
-          "score": 60
-        },
-        {
-          "name": "Luka Đorđević",
-          "score": 60
-        },
-        {
-          "name": "Mladen Stegić",
-          "score": 85
-        },
-        {
-          "name": "Ivan Smiljanić",
-          "score": 85
-        },
-        {
-          "name": "Igor Lucić",
-          "score": 85
-        },
-        {
-          "name": "Boban Ranković",
-          "score": 85
-        },
-        {
-          "name": "Filip Filipič",
-          "score": 85
-        },
-        {
-          "name": "Luka Mladenovic",
-          "score": 100
-        },
-        {
-          "name": "Lazo Pivac",
-          "score": 85
-        },
-        {
-          "name": "Milan Arezina",
-          "score": 85
-        },
-        {
-          "name": "Božidar Đorđević",
-          "score": 85
-        }
-      ]
-    },
-    {
-      "id": "tkd-athletes-egypt",
-      "group": "tkd-athletes-egypt",
-      "source": "olympics-tkd",
-      "text": "Name an international Taekwondo competitor or Olympian representing Egypt.",
-      "method": "Olympic medallists sit near the front while world championship contenders earn higher tiers.",
-      "answers": [
-        {
-          "name": "Abdelkhalek El-Banna",
-          "score": 10
-        },
-        {
-          "name": "Nadia Negm",
-          "score": 10
-        },
-        {
-          "name": "Heba Ahmed",
-          "score": 10
-        },
-        {
-          "name": "Ali Ibrahim",
-          "score": 10
-        },
-        {
-          "name": "Amin Ramadan",
-          "score": 10
-        },
-        {
-          "name": "Omar Emira",
-          "score": 10
-        },
-        {
-          "name": "Sara Baraka",
-          "score": 10
-        },
-        {
-          "name": "Fatma Rashed",
-          "score": 10
-        },
-        {
-          "name": "Nour El-Din Hassanein",
-          "score": 30
-        },
-        {
-          "name": "Ahmed Gad",
-          "score": 30
-        },
-        {
-          "name": "Mohamed Zidan",
-          "score": 30
-        },
-        {
-          "name": "Mohamed Nofel",
-          "score": 30
-        },
-        {
-          "name": "Mohamed Hassanein",
-          "score": 30
-        },
-        {
-          "name": "Alaa Ahmed",
-          "score": 30
-        },
-        {
-          "name": "Mahmoud Nasser",
-          "score": 30
-        },
-        {
-          "name": "Abdel Razek Ibrahim",
-          "score": 30
-        },
-        {
-          "name": "Mohamed Eissa",
-          "score": 30
-        },
-        {
-          "name": "Doaa Moussa",
-          "score": 30
-        },
-        {
-          "name": "Abdel Fattah Abou-Shanab",
-          "score": 30
-        },
-        {
-          "name": "Amr Temraz",
-          "score": 30
-        },
-        {
-          "name": "Hamdy El Kot",
-          "score": 30
-        },
-        {
-          "name": "Mohamed El Atek",
-          "score": 30
-        },
-        {
-          "name": "Tarek Hamid",
-          "score": 30
-        },
-        {
-          "name": "Ibrahim El-Attar",
-          "score": 30
-        },
-        {
-          "name": "Abdallah Gazi",
-          "score": 30
-        },
-        {
-          "name": "Ibrahim Abdulhalim",
-          "score": 60
-        },
-        {
-          "name": "Abdel Mohsen Saad",
-          "score": 60
-        },
-        {
-          "name": "Abbas Khamis",
-          "score": 60
-        },
-        {
-          "name": "Mohamed El-Halawani",
-          "score": 60
-        },
-        {
-          "name": "Mahmoud Shehata",
-          "score": 60
-        },
-        {
-          "name": "Salem Mashour",
-          "score": 60
-        },
-        {
-          "name": "Ibrahim Sayed Sabri",
-          "score": 60
-        },
-        {
-          "name": "Taha Hassouba",
-          "score": 60
-        },
-        {
-          "name": "Saleh Ibrahim",
-          "score": 60
-        },
-        {
-          "name": "Ahmed Ibrahim",
-          "score": 60
-        },
-        {
-          "name": "Ibrahim Metwalli",
-          "score": 60
-        },
-        {
-          "name": "Abdel Latif Metwalli",
-          "score": 60
-        },
-        {
-          "name": "Mamdooh El-Attar",
-          "score": 60
-        },
-        {
-          "name": "Abdullah Ali",
-          "score": 60
-        },
-        {
-          "name": "Mohamed El-Sayed",
-          "score": 60
-        },
-        {
-          "name": "Hussein El-Alfy",
-          "score": 85
-        },
-        {
-          "name": "Mohamed Anwar",
-          "score": 85
-        },
-        {
-          "name": "Ali Tawfik Youssif",
-          "score": 85
-        },
-        {
-          "name": "Albert Selim El-Mankabadi",
-          "score": 85
-        },
-        {
-          "name": "Mohamed El-Sahrawi",
-          "score": 85
-        },
-        {
-          "name": "Abdel Sattar Abdel Hadj",
-          "score": 85
-        },
-        {
-          "name": "Ali Abdel Radi",
-          "score": 85
-        },
-        {
-          "name": "Kamal Abdel Rehim",
-          "score": 100
-        },
-        {
-          "name": "Ali Abdel Sami",
-          "score": 85
-        },
-        {
-          "name": "Mohamed Abdel Samie",
-          "score": 85
-        },
-        {
-          "name": "Heba Hassan",
-          "score": 85
         },
         {
-          "name": "Mohamed Kota",
-          "score": 85
+          "name": "Foot protector",
+          "score": 100,
+          "aliases": [
+            "E-foot",
+            "Instep guard"
+          ]
         }
       ]
     },
@@ -5388,21 +1842,24 @@
         {
           "name": "Falling down",
           "aliases": [
-            "Falling"
+            "Falling",
+            "Dropping to floor"
           ],
           "score": 10
         },
         {
           "name": "Grabbing",
           "aliases": [
-            "Holding"
+            "Holding",
+            "Grab"
           ],
           "score": 15
         },
         {
           "name": "Attacking below the waist",
           "aliases": [
-            "Low blow"
+            "Low blow",
+            "Groin kick"
           ],
           "score": 30
         },
@@ -5410,7 +1867,8 @@
           "name": "Avoiding the match",
           "aliases": [
             "Stalling",
-            "Passivity"
+            "Passivity",
+            "Running away"
           ],
           "score": 30
         },
@@ -5480,7 +1938,9 @@
           "name": "Valid punch to the trunk protector (1 point)",
           "aliases": [
             "1 point punch",
-            "Trunk punch"
+            "Trunk punch",
+            "Body punch",
+            "1 point"
           ],
           "score": 10
         },
@@ -5488,7 +1948,9 @@
           "name": "Valid kick to the trunk protector (2 points)",
           "aliases": [
             "2 point trunk kick",
-            "Body kick"
+            "Body kick",
+            "Trunk kick",
+            "2 points"
           ],
           "score": 10
         },
@@ -5496,7 +1958,8 @@
           "name": "Valid kick to the head (3 points)",
           "aliases": [
             "3 point head kick",
-            "Head kick"
+            "Head kick",
+            "3 points"
           ],
           "score": 15
         },
@@ -5504,7 +1967,10 @@
           "name": "Valid turning kick to the trunk protector (4 points)",
           "aliases": [
             "4 point turning kick",
-            "Spinning body kick"
+            "Spinning body kick",
+            "Turning body kick",
+            "Spinning trunk kick",
+            "4 points"
           ],
           "score": 30
         },
@@ -5512,14 +1978,17 @@
           "name": "Valid turning kick to the head (5 points)",
           "aliases": [
             "5 point turning head kick",
-            "Spinning head kick"
+            "Spinning head kick",
+            "Turning head kick",
+            "5 points"
           ],
           "score": 60
         },
         {
           "name": "Gam-jeom awarded to opponent (1 point)",
           "aliases": [
-            "Penalty point"
+            "Penalty point",
+            "Opponent penalty"
           ],
           "score": 100
         }
@@ -5721,7 +2190,7 @@
     {
       "id": "tkd-olympic-host-cities",
       "group": "tkd-olympics",
-      "source": "olympics-tkd",
+      "source": "wiki-tkd-medallists",
       "text": "Name a Summer Olympic Games host city where Taekwondo was contested (demonstration or medal sport).",
       "method": "Recent medal Games sit lower; Seoul 1988 and Barcelona 1992 demonstration Games sit higher.",
       "answers": [
@@ -7076,7 +3545,7 @@
     {
       "id": "tkd-olympic-categories-men",
       "group": "weight",
-      "source": "wt",
+      "source": "wiki-tkd-medallists",
       "text": "Name one of the four men’s Olympic Taekwondo weight categories.",
       "method": "Featherweight and Flyweight lead familiarity; Heavyweight is the gem.",
       "answers": [
@@ -7116,7 +3585,7 @@
     {
       "id": "tkd-olympic-categories-women",
       "group": "weight",
-      "source": "wt",
+      "source": "wiki-tkd-medallists",
       "text": "Name one of the four women’s Olympic Taekwondo weight categories.",
       "method": "-49 kg and -57 kg sit low; +67 kg is the gem.",
       "answers": [
@@ -10776,7 +7245,7 @@
       "id": "tkd-deep-tkd-hand-blocks-open",
       "group": "deep-tkd-hand-blocks-open",
       "source": "wiki-tkd",
-      "text": "Name a open-hand block in Kukkiwon terminology.",
+      "text": "Name an open-hand block in Kukkiwon terminology.",
       "method": "Common terms and practices score lower while specialized concepts earn deeper tiers.",
       "answers": [
         {
@@ -11196,31 +7665,784 @@
       ]
     },
     {
-      "id": "tkd-deep-tkd-belt-tying-parts",
-      "group": "deep-tkd-belt-tying-parts",
-      "source": "wiki-tkd",
-      "text": "Name a part or rule of wearing a Taekwondo belt properly.",
-      "method": "Common terms and practices score lower while specialized concepts earn deeper tiers.",
+      "id": "tkd-olympic-gold-men",
+      "group": "tkd-olympians",
+      "source": "wiki-tkd-medallists",
+      "text": "Name a male Taekwondo athlete who has won an Olympic gold medal (2000–2024).",
+      "method": "Verified against Wikipedia's List of Olympic medalists in taekwondo; rarer champions earn higher scores.",
       "answers": [
         {
-          "name": "Wrap twice",
+          "name": "Steven López",
           "score": 10
         },
         {
-          "name": "Square knot",
-          "score": 100
+          "name": "Hadi Saei",
+          "score": 10
         },
         {
-          "name": "Equal ends",
+          "name": "Ulugbek Rashitov",
+          "score": 10
+        },
+        {
+          "name": "Chu Mu-yen",
+          "score": 10
+        },
+        {
+          "name": "Zhao Shuai",
+          "score": 10
+        },
+        {
+          "name": "Servet Tazegül",
+          "score": 15
+        },
+        {
+          "name": "Cheick Sallah Cissé",
+          "score": 15
+        },
+        {
+          "name": "Cha Dong-min",
+          "score": 15
+        },
+        {
+          "name": "Michail Mouroutsos",
+          "score": 15
+        },
+        {
+          "name": "Guillermo Pérez",
           "score": 30
         },
         {
-          "name": "No knot on back",
+          "name": "Joel González",
+          "score": 30
+        },
+        {
+          "name": "Vito Dell'Aquila",
+          "score": 30
+        },
+        {
+          "name": "Park Tae-joon",
+          "score": 30
+        },
+        {
+          "name": "Son Tae-jin",
+          "score": 30
+        },
+        {
+          "name": "Ahmad Abughaush",
+          "score": 30
+        },
+        {
+          "name": "Ángel Matos",
           "score": 60
         },
         {
-          "name": "Right over left",
+          "name": "Sebastián Crismanich",
+          "score": 60
+        },
+        {
+          "name": "Firas Katoussi",
+          "score": 60
+        },
+        {
+          "name": "Kim Kyong-hun",
+          "score": 60
+        },
+        {
+          "name": "Moon Dae-sung",
+          "score": 60
+        },
+        {
+          "name": "Carlo Molfetta",
           "score": 85
+        },
+        {
+          "name": "Radik Isayev",
+          "score": 85
+        },
+        {
+          "name": "Arian Salimi",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympic-gold-women",
+      "group": "tkd-olympians",
+      "source": "wiki-tkd-medallists",
+      "text": "Name a female Taekwondo athlete who has won an Olympic gold medal (2000–2024).",
+      "method": "Verified against Wikipedia's List of Olympic medalists in taekwondo; rarer champions earn higher scores.",
+      "answers": [
+        {
+          "name": "Panipak Wongpattanakit",
+          "score": 10
+        },
+        {
+          "name": "Hwang Kyung-seon",
+          "score": 10
+        },
+        {
+          "name": "Wu Jingyu",
+          "score": 10
+        },
+        {
+          "name": "Jade Jones",
+          "score": 10
+        },
+        {
+          "name": "Chen Zhong",
+          "score": 10
+        },
+        {
+          "name": "María del Rosario Espinoza",
+          "score": 15
+        },
+        {
+          "name": "Lauren Burns",
+          "score": 15
+        },
+        {
+          "name": "Chen Shih-hsin",
+          "score": 15
+        },
+        {
+          "name": "Kim So-hui",
+          "score": 15
+        },
+        {
+          "name": "Jung Jae-eun",
+          "score": 30
+        },
+        {
+          "name": "Jang Ji-won",
+          "score": 30
+        },
+        {
+          "name": "Lim Su-jeong",
+          "score": 30
+        },
+        {
+          "name": "Anastasija Zolotic",
+          "score": 30
+        },
+        {
+          "name": "Kim Yu-jin",
+          "score": 30
+        },
+        {
+          "name": "Lee Sun-hee",
+          "score": 60
+        },
+        {
+          "name": "Luo Wei",
+          "score": 60
+        },
+        {
+          "name": "Oh Hye-ri",
+          "score": 60
+        },
+        {
+          "name": "Matea Jelić",
+          "score": 60
+        },
+        {
+          "name": "Viviana Márton",
+          "score": 60
+        },
+        {
+          "name": "Milica Mandić",
+          "score": 85
+        },
+        {
+          "name": "Zheng Shuyin",
+          "score": 85
+        },
+        {
+          "name": "Althéa Laurin",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympic-multi-medallists",
+      "group": "tkd-olympians",
+      "source": "wiki-tkd-medallists",
+      "text": "Name a Taekwondo Olympian who won two or more Olympic medals across the 2000–2024 Games.",
+      "method": "Verified multiple Olympic Taekwondo medallists from Wikipedia; lesser-known repeat medallists earn top scores.",
+      "answers": [
+        {
+          "name": "Steven López",
+          "score": 10
+        },
+        {
+          "name": "Hadi Saei",
+          "score": 10
+        },
+        {
+          "name": "Panipak Wongpattanakit",
+          "score": 10
+        },
+        {
+          "name": "Hwang Kyung-seon",
+          "score": 10
+        },
+        {
+          "name": "María del Rosario Espinoza",
+          "score": 10
+        },
+        {
+          "name": "Ulugbek Rashitov",
+          "score": 10
+        },
+        {
+          "name": "Wu Jingyu",
+          "score": 15
+        },
+        {
+          "name": "Jade Jones",
+          "score": 15
+        },
+        {
+          "name": "Chen Zhong",
+          "score": 15
+        },
+        {
+          "name": "Chu Mu-yen",
+          "score": 15
+        },
+        {
+          "name": "Zhao Shuai",
+          "score": 15
+        },
+        {
+          "name": "Servet Tazegül",
+          "score": 30
+        },
+        {
+          "name": "Cheick Sallah Cissé",
+          "score": 30
+        },
+        {
+          "name": "Cha Dong-min",
+          "score": 30
+        },
+        {
+          "name": "Huang Chih-hsiung",
+          "score": 30
+        },
+        {
+          "name": "Rohullah Nikpai",
+          "score": 30
+        },
+        {
+          "name": "Lee Dae-hoon",
+          "score": 30
+        },
+        {
+          "name": "Aleksey Denisenko",
+          "score": 60
+        },
+        {
+          "name": "Mohamed Khalil Jendoubi",
+          "score": 60
+        },
+        {
+          "name": "Mauro Sarmiento",
+          "score": 60
+        },
+        {
+          "name": "Lutalo Muhammad",
+          "score": 60
+        },
+        {
+          "name": "Pascal Gentil",
+          "score": 60
+        },
+        {
+          "name": "Alexandros Nikolaidis",
+          "score": 60
+        },
+        {
+          "name": "Tijana Bogdanović",
+          "score": 60
+        },
+        {
+          "name": "Kimia Alizadeh",
+          "score": 85
+        },
+        {
+          "name": "Nur Tatar",
+          "score": 85
+        },
+        {
+          "name": "Ruth Gbagbi",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-kor",
+      "group": "tkd-olympians-kor",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented South Korea (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing South Korea on Wikipedia.",
+      "answers": [
+        {
+          "name": "Hwang Kyung-seon",
+          "score": 10
+        },
+        {
+          "name": "Cha Dong-min",
+          "score": 10
+        },
+        {
+          "name": "Park Tae-joon",
+          "score": 10
+        },
+        {
+          "name": "Son Tae-jin",
+          "score": 10
+        },
+        {
+          "name": "Kim Kyong-hun",
+          "score": 15
+        },
+        {
+          "name": "Moon Dae-sung",
+          "score": 15
+        },
+        {
+          "name": "Kim So-hui",
+          "score": 15
+        },
+        {
+          "name": "Jung Jae-eun",
+          "score": 15
+        },
+        {
+          "name": "Jang Ji-won",
+          "score": 30
+        },
+        {
+          "name": "Lim Su-jeong",
+          "score": 30
+        },
+        {
+          "name": "Kim Yu-jin",
+          "score": 30
+        },
+        {
+          "name": "Lee Sun-hee",
+          "score": 30
+        },
+        {
+          "name": "Oh Hye-ri",
+          "score": 60
+        },
+        {
+          "name": "Lee Dae-hoon",
+          "score": 60
+        },
+        {
+          "name": "Kim Tae-hun",
+          "score": 60
+        },
+        {
+          "name": "Jang Jun",
+          "score": 60
+        },
+        {
+          "name": "Sin Joon-sik",
+          "score": 60
+        },
+        {
+          "name": "Song Myeong-seob",
+          "score": 85
+        },
+        {
+          "name": "Lee Da-bin",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-chn",
+      "group": "tkd-olympians-chn",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented China (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing China on Wikipedia.",
+      "answers": [
+        {
+          "name": "Wu Jingyu",
+          "score": 10
+        },
+        {
+          "name": "Chen Zhong",
+          "score": 10
+        },
+        {
+          "name": "Zhao Shuai",
+          "score": 15
+        },
+        {
+          "name": "Luo Wei",
+          "score": 15
+        },
+        {
+          "name": "Zheng Shuyin",
+          "score": 30
+        },
+        {
+          "name": "Liang Yushuai",
+          "score": 30
+        },
+        {
+          "name": "Zhu Guo",
+          "score": 60
+        },
+        {
+          "name": "Liu Xiaobo",
+          "score": 60
+        },
+        {
+          "name": "Guo Qing",
+          "score": 60
+        },
+        {
+          "name": "Hou Yuzhuo",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-gbr",
+      "group": "tkd-olympians-gbr",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented Great Britain (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing Great Britain on Wikipedia.",
+      "answers": [
+        {
+          "name": "Jade Jones",
+          "score": 10
+        },
+        {
+          "name": "Lutalo Muhammad",
+          "score": 10
+        },
+        {
+          "name": "Bradly Sinden",
+          "score": 15
+        },
+        {
+          "name": "Caden Cunningham",
+          "score": 30
+        },
+        {
+          "name": "Lauren Williams",
+          "score": 60
+        },
+        {
+          "name": "Sarah Stevenson",
+          "score": 60
+        },
+        {
+          "name": "Bianca Walkden",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-iri",
+      "group": "tkd-olympians-iri",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented Iran (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing Iran on Wikipedia.",
+      "answers": [
+        {
+          "name": "Hadi Saei",
+          "score": 10
+        },
+        {
+          "name": "Arian Salimi",
+          "score": 10
+        },
+        {
+          "name": "Kimia Alizadeh",
+          "score": 15
+        },
+        {
+          "name": "Mohammad Bagheri Motamed",
+          "score": 30
+        },
+        {
+          "name": "Yousef Karami",
+          "score": 30
+        },
+        {
+          "name": "Mehran Barkhordari",
+          "score": 60
+        },
+        {
+          "name": "Mobina Nematzadeh",
+          "score": 60
+        },
+        {
+          "name": "Nahid Kiani",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-usa",
+      "group": "tkd-olympians-usa",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented the United States (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing the United States on Wikipedia.",
+      "answers": [
+        {
+          "name": "Steven López",
+          "score": 10
+        },
+        {
+          "name": "Anastasija Zolotic",
+          "score": 10
+        },
+        {
+          "name": "Mark López",
+          "score": 15
+        },
+        {
+          "name": "Terrence Jennings",
+          "score": 15
+        },
+        {
+          "name": "Nia Abdallah",
+          "score": 30
+        },
+        {
+          "name": "Diana López",
+          "score": 30
+        },
+        {
+          "name": "Paige McPherson",
+          "score": 60
+        },
+        {
+          "name": "Kristina Teachout",
+          "score": 60
+        },
+        {
+          "name": "Jackie Galloway",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-mex",
+      "group": "tkd-olympians-mex",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented Mexico (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing Mexico on Wikipedia.",
+      "answers": [
+        {
+          "name": "María del Rosario Espinoza",
+          "score": 10
+        },
+        {
+          "name": "Guillermo Pérez",
+          "score": 15
+        },
+        {
+          "name": "Óscar Salazar",
+          "score": 30
+        },
+        {
+          "name": "Victor Estrada",
+          "score": 60
+        },
+        {
+          "name": "Iridia Salazar",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-esp",
+      "group": "tkd-olympians-esp",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented Spain (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing Spain on Wikipedia.",
+      "answers": [
+        {
+          "name": "Joel González",
+          "score": 10
+        },
+        {
+          "name": "Gabriel Esparza",
+          "score": 15
+        },
+        {
+          "name": "Nicolás García",
+          "score": 30
+        },
+        {
+          "name": "Brigitte Yagüe",
+          "score": 30
+        },
+        {
+          "name": "Adriana Cerezo",
+          "score": 60
+        },
+        {
+          "name": "Eva Calvo",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-fra",
+      "group": "tkd-olympians-fra",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented France (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing France on Wikipedia.",
+      "answers": [
+        {
+          "name": "Althéa Laurin",
+          "score": 10
+        },
+        {
+          "name": "Pascal Gentil",
+          "score": 10
+        },
+        {
+          "name": "Cyrian Ravet",
+          "score": 15
+        },
+        {
+          "name": "Marlène Harnois",
+          "score": 30
+        },
+        {
+          "name": "Gwladys Épangue",
+          "score": 30
+        },
+        {
+          "name": "Haby Niaré",
+          "score": 60
+        },
+        {
+          "name": "Myriam Baverel",
+          "score": 60
+        },
+        {
+          "name": "Anne-Caroline Graffe",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-tpe",
+      "group": "tkd-olympians-tpe",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented Chinese Taipei (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing Chinese Taipei on Wikipedia.",
+      "answers": [
+        {
+          "name": "Chu Mu-yen",
+          "score": 10
+        },
+        {
+          "name": "Chen Shih-hsin",
+          "score": 10
+        },
+        {
+          "name": "Huang Chih-hsiung",
+          "score": 15
+        },
+        {
+          "name": "Sung Yu-chi",
+          "score": 30
+        },
+        {
+          "name": "Chi Shu-ju",
+          "score": 60
+        },
+        {
+          "name": "Tseng Li-cheng",
+          "score": 60
+        },
+        {
+          "name": "Lo Chia-ling",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-tur",
+      "group": "tkd-olympians-tur",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented Turkey (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing Turkey on Wikipedia.",
+      "answers": [
+        {
+          "name": "Servet Tazegül",
+          "score": 10
+        },
+        {
+          "name": "Nur Tatar",
+          "score": 10
+        },
+        {
+          "name": "Hakan Reçber",
+          "score": 15
+        },
+        {
+          "name": "Bahri Tanrıkulu",
+          "score": 30
+        },
+        {
+          "name": "Hamide Bıkçın Tosun",
+          "score": 30
+        },
+        {
+          "name": "Azize Tanrıkulu",
+          "score": 60
+        },
+        {
+          "name": "Hatice Kübra İlgün",
+          "score": 60
+        },
+        {
+          "name": "Nafia Kuş",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tkd-olympians-tha",
+      "group": "tkd-olympians-tha",
+      "source": "wiki-tkd",
+      "text": "Name an Olympic Taekwondo medallist who represented Thailand (2000–2024).",
+      "method": "Verified Olympic Taekwondo medallists representing Thailand on Wikipedia.",
+      "answers": [
+        {
+          "name": "Panipak Wongpattanakit",
+          "score": 10
+        },
+        {
+          "name": "Tawin Hanprab",
+          "score": 15
+        },
+        {
+          "name": "Yaowapa Boorapolchai",
+          "score": 30
+        },
+        {
+          "name": "Buttree Puedpong",
+          "score": 60
+        },
+        {
+          "name": "Chanatip Sonkham",
+          "score": 100
         }
       ]
     }

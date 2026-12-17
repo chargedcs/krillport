@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Across the dojang to the black belt.</strong><br>
-  A Taekwondo trivia world on <a href="../../README.md">Krillport</a> with 168 sourced prompts and 2,082 accepted answers.
+  A Taekwondo trivia world on <a href="../../README.md">Krillport</a> with 163 sourced prompts and 1,392 accepted answers.
 </p>
 
 <p align="center">
@@ -35,12 +35,12 @@ Each run deals seven distinct questions from the Taekwondo bank, with 25 seconds
 | Metric | Value |
 | --- | --- |
 | Topic | Taekwondo |
-| Prompts | 168 |
-| Accepted answers | 2,082 |
-| Repeat-free Daily cycle | 24 days (rolls over at 00:00 UTC) |
+| Prompts | 163 |
+| Accepted answers | 1,392 |
+| Repeat-free Daily cycle | 23 days (rolls over at 00:00 UTC) |
 | Progress unit | mat tiles |
 
-- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 24 days.
+- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 23 days.
 - **Unlimited** prioritizes prompts you have not played yet in this world and spreads related topics across each run.
 - **Recap & Sources** lets you inspect every accepted answer after a run and follow the upstream references below.
 
@@ -75,6 +75,7 @@ All prompts in Dojangillion cite their source in `data/dojangillion.json`:
 - [Wikipedia · Taekwondo history, forms, and Olympic records](https://en.wikipedia.org/wiki/Taekwondo)
 - [Olympics.com · Taekwondo Games and medallists](https://olympics.com/en/sports/taekwondo/)
 - [ITF · Twenty-four Chang-Hon patterns](https://en.wikipedia.org/wiki/Chang_Hon)
+- [Wikipedia · List of Olympic medalists in taekwondo](https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_taekwondo)
 
 See [Question banks and sources](../../docs/data.md) for how packs are built, validated, and refreshed.
 

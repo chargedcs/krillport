@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>From the boot prompt to an upstream merge.</strong><br>
-  A Linux / FOSS trivia world on <a href="../../README.md">Krillport</a> with 652 sourced prompts and 18,835 accepted answers.
+  A Linux / FOSS trivia world on <a href="../../README.md">Krillport</a> with 151 sourced prompts and 3,660 accepted answers.
 </p>
 
 <p align="center">
@@ -35,12 +35,12 @@ Each run deals seven distinct questions from the Linux / FOSS bank, with 25 seco
 | Metric | Value |
 | --- | --- |
 | Topic | Linux / FOSS |
-| Prompts | 652 |
-| Accepted answers | 18,835 |
-| Repeat-free Daily cycle | 93 days (rolls over at 00:00 UTC) |
+| Prompts | 151 |
+| Accepted answers | 3,660 |
+| Repeat-free Daily cycle | 21 days (rolls over at 00:00 UTC) |
 | Progress unit | boot blocks |
 
-- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 93 days.
+- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 21 days.
 - **Unlimited** prioritizes prompts you have not played yet in this world and spreads related topics across each run.
 - **Recap & Sources** lets you inspect every accepted answer after a run and follow the upstream references below.
 

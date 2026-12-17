@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>From the bedroom studio to the main stage.</strong><br>
-  A Rage rap trivia world on <a href="../../README.md">Krillport</a> with 733 sourced prompts and 9,682 accepted answers.
+  A Rage rap trivia world on <a href="../../README.md">Krillport</a> with 168 sourced prompts and 2,255 accepted answers.
 </p>
 
 <p align="center">
@@ -35,12 +35,12 @@ Each run deals seven distinct questions from the Rage rap bank, with 25 seconds 
 | Metric | Value |
 | --- | --- |
 | Topic | Rage rap |
-| Prompts | 733 |
-| Accepted answers | 9,682 |
-| Repeat-free Daily cycle | 104 days (rolls over at 00:00 UTC) |
+| Prompts | 168 |
+| Accepted answers | 2,255 |
+| Repeat-free Daily cycle | 24 days (rolls over at 00:00 UTC) |
 | Progress unit | beats |
 
-- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 104 days.
+- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 24 days.
 - **Unlimited** prioritizes prompts you have not played yet in this world and spreads related topics across each run.
 - **Recap & Sources** lets you inspect every accepted answer after a run and follow the upstream references below.
 
@@ -60,10 +60,10 @@ Play 808illion on Krillport: rage and trap rap trivia covering albums, tracklist
 Sample prompts from `data/808illion.json`:
 
 - Name a Ken Carson album group with an official album edition on MusicBrainz. *(4 accepted answers)*
-- Name a track on Ken Carson’s A Great Chaos (original edition). *(18 accepted answers)*
-- Name a track on Yeat’s Up 2 Më (original edition). *(22 accepted answers)*
-- Name a track on Playboi Carti’s Whole Lotta Red (original edition). *(24 accepted answers)*
-- Name a track on Destroy Lonely’s NO STYLIST (original edition). *(19 accepted answers)*
+- Name a Yeat solo studio album released from 2021 through 2024. *(5 accepted answers)*
+- Name a Playboi Carti solo studio album or commercial mixtape. *(4 accepted answers)*
+- Name an album, mixtape, or extended project by Ken Carson. *(5 accepted answers)*
+- Name an album, mixtape, or extended project by Destroy Lonely. *(4 accepted answers)*
 
 ## Sources
 

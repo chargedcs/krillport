@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>From spawn and skin drops to the Major stage.</strong><br>
-  A Counter-Strike 2 trivia world on <a href="../../README.md">Krillport</a> with 688 sourced prompts and 16,504 accepted answers.
+  A Counter-Strike 2 trivia world on <a href="../../README.md">Krillport</a> with 485 sourced prompts and 13,299 accepted answers.
 </p>
 
 <p align="center">
@@ -35,12 +35,12 @@ Each run deals seven distinct questions from the Counter-Strike 2 bank, with 25 
 | Metric | Value |
 | --- | --- |
 | Topic | Counter-Strike 2 |
-| Prompts | 688 |
-| Accepted answers | 16,504 |
-| Repeat-free Daily cycle | 98 days (rolls over at 00:00 UTC) |
+| Prompts | 485 |
+| Accepted answers | 13,299 |
+| Repeat-free Daily cycle | 69 days (rolls over at 00:00 UTC) |
 | Progress unit | stage lights |
 
-- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 98 days.
+- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 69 days.
 - **Unlimited** prioritizes prompts you have not played yet in this world and spreads related topics across each run.
 - **Recap & Sources** lets you inspect every accepted answer after a run and follow the upstream references below.
 

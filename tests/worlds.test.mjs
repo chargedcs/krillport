@@ -86,33 +86,122 @@ test("two complete unlimited runs use different questions in every current world
   }
 });
 
-test("daily runs have zero repeats for 3+ months on full worlds and full-cycle zero repeats on deep-dive worlds", async () => {
+test("daily runs have zero repeats across the full bank cycle in every curated world", async () => {
   const root = new URL("../public/packs/", import.meta.url);
   const manifest = JSON.parse(await readFile(new URL("index.json", root)));
   const { file } = manifest.versions.at(-1);
   const bank = JSON.parse(await readFile(new URL(file, root)));
   const start = Date.parse("2026-12-17T00:00:00Z");
   for (const pack of bank) {
-    const meta = worlds[pack.id];
     const slots = Math.floor(pack.prompts.length / 7);
-    if (meta.scale === "full") {
-      assert.ok(pack.prompts.length >= 644, `${pack.id} has ${pack.prompts.length} prompts`);
-      const seen = new Set();
-      for (let d = 0; d < 92; d++) {
-        const day = new Date(start + d * 86400000).toISOString().slice(0, 10);
-        for (const id of deal(pack, `${pack.id}|${day}`)) seen.add(id);
+    assert.ok(pack.prompts.length >= 140, `${pack.id} has ${pack.prompts.length} prompts`);
+    const seen = new Set();
+    for (let d = 0; d < slots; d++) {
+      const day = new Date(start + d * 86400000).toISOString().slice(0, 10);
+      for (const id of deal(pack, `${pack.id}|${day}`)) seen.add(id);
+    }
+    assert.equal(seen.size, slots * 7, pack.id);
+  }
+});
+
+test("all six vetted banks pass grammar, off-topic, and factual regression gates", async () => {
+  const root = new URL("../public/packs/", import.meta.url);
+  const manifest = JSON.parse(await readFile(new URL("index.json", root)));
+  const { file } = manifest.versions.at(-1);
+  const bank = JSON.parse(await readFile(new URL(file, root)));
+  const byId = Object.fromEntries(bank.map((p) => [p.id, p]));
+
+  for (const pack of bank) {
+    for (const p of pack.prompts) {
+      assert.ok(
+        !/\b(?:a)\s+[aeiou]/i.test(p.text) ||
+          /\ba\s+(?:user|uni|euro|one|u\.s\.|u\.k\.|u\s)/i.test(p.text),
+        `Broken article grammar in ${pack.id}/${p.id}: ${p.text}`,
+      );
+      assert.ok(
+        !/category:/i.test(p.text),
+        `Raw Wikipedia category in ${pack.id}/${p.id}: ${p.text}`,
+      );
+      for (const a of p.answers) {
+        assert.ok(
+          !/^(?:List of|Category:|Template:|Wikipedia:|Portal:|Draft:)/i.test(a.name),
+          `Wikipedia namespace trash in ${pack.id}/${p.id}: ${a.name}`,
+        );
       }
-      assert.equal(seen.size, 644, pack.id);
-    } else {
-      assert.ok(pack.prompts.length >= 140, `${pack.id} has ${pack.prompts.length} prompts`);
-      const seen = new Set();
-      for (let d = 0; d < slots; d++) {
-        const day = new Date(start + d * 86400000).toISOString().slice(0, 10);
-        for (const id of deal(pack, `${pack.id}|${day}`)) seen.add(id);
-      }
-      assert.equal(seen.size, slots * 7, pack.id);
     }
   }
+
+  const text808 = JSON.stringify(byId["808illion"]);
+  const promptTexts808 = byId["808illion"].prompts.map((p) => p.text).join("\n");
+  for (const forbiddenSubject of [
+    "Jack Harlow",
+    "Rick Ross",
+    "Dave East",
+    "42 Dugg",
+    "Pop Smoke",
+    "Meek Mill",
+    "Big Sean",
+    "Moneybagg Yo",
+    "Tee Grizzley",
+  ]) {
+    assert.ok(!promptTexts808.includes(forbiddenSubject), `808illion prompts must not include ${forbiddenSubject}`);
+  }
+  for (const forbidden of [
+    "Dave Matthews Band",
+    "Luciano Pavarotti",
+    "London Symphony Orchestra",
+    "Scott Weiland",
+    "Wish - Cast",
+    "Ken Carson & Cory Miller",
+    "NITROUS",
+  ]) {
+    assert.ok(!text808.includes(forbidden), `808illion must not include ${forbidden}`);
+  }
+  for (const required of [
+    "Playboi Carti",
+    "Ken Carson",
+    "Destroy Lonely",
+    "Yeat",
+    "Homixide Gang",
+  ]) {
+    assert.ok(text808.includes(required), `808illion must include ${required}`);
+  }
+
+  const textDoj = JSON.stringify(byId["dojangillion"]);
+  for (const forbidden of ["Hugh Laurie", "Steve Redgrave", "Benjamin Spock", "Rusev"]) {
+    assert.ok(!textDoj.includes(forbidden), `dojangillion must not include ${forbidden}`);
+  }
+  assert.ok(
+    byId["dojangillion"].prompts
+      .find((p) => p.id === "tkd-olympic-gold-women")
+      ?.answers.some((a) => a.name === "Jade Jones"),
+    "Jade Jones should appear in tkd-olympic-gold-women",
+  );
+
+  const pengMap = Object.fromEntries(byId["penguillion"].prompts.map((p) => [p.id, p]));
+  assert.ok(
+    !pengMap["projects-lang-python"].answers.some((a) => a.name === "Git"),
+    "Git must not be listed under Python",
+  );
+  assert.ok(
+    !pengMap["projects-lang-rust"].answers.some((a) => a.name === "Git"),
+    "Git must not be listed under Rust",
+  );
+  assert.ok(
+    !pengMap["projects-lang-cpp"].answers.some((a) => a.name === "Ubuntu"),
+    "Ubuntu must not be listed under C++",
+  );
+
+  const mapAirports = byId["maplellion"].prompts.find((p) => p.id === "canada-major-airports");
+  assert.ok(mapAirports, "maplellion must include canada-major-airports");
+  assert.ok(
+    !JSON.stringify(mapAirports).includes("Casino du Lac-Leamy"),
+    "canada-major-airports must not include casinos",
+  );
+  assert.ok(
+    mapAirports.answers.some((a) => a.name.includes("Toronto Pearson")),
+    "Toronto Pearson must be an accepted airport",
+  );
 });
 
 test("hub and every shipped world have complete metadata, icons, and 1200x630 preview cards", async () => {

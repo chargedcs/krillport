@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Head north until the aurora fills the sky.</strong><br>
-  A Canada trivia world on <a href="../../README.md">Krillport</a> with 667 sourced prompts and 28,996 accepted answers.
+  A Canada trivia world on <a href="../../README.md">Krillport</a> with 146 sourced prompts and 2,230 accepted answers.
 </p>
 
 <p align="center">
@@ -35,12 +35,12 @@ Each run deals seven distinct questions from the Canada bank, with 25 seconds pe
 | Metric | Value |
 | --- | --- |
 | Topic | Canada |
-| Prompts | 667 |
-| Accepted answers | 28,996 |
-| Repeat-free Daily cycle | 95 days (rolls over at 00:00 UTC) |
+| Prompts | 146 |
+| Accepted answers | 2,230 |
+| Repeat-free Daily cycle | 20 days (rolls over at 00:00 UTC) |
 | Progress unit | kilometres |
 
-- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 95 days.
+- **Daily** deals the same seven questions to every player for that UTC date and cycles through the full bank without repeats for 20 days.
 - **Unlimited** prioritizes prompts you have not played yet in this world and spreads related topics across each run.
 - **Recap & Sources** lets you inspect every accepted answer after a run and follow the upstream references below.
 
