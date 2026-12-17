@@ -5,6 +5,7 @@ import {
   dailyDaysLeft,
   answer,
   judge,
+  suggest,
   next,
 } from "./game.js";
 import { worlds, tiers } from "./worlds.js";
@@ -452,7 +453,7 @@ function renderRun() {
     if ($("guess").value.trim()) submitGuess($("guess").value);
   };
   $("guess").oninput = () => {
-    $("answer-feedback").textContent = "";
+    $("answer-feedback").innerHTML = "";
   };
   $("guess").focus({ preventScroll: true });
   tickClock();
@@ -479,15 +480,47 @@ async function submitGuess(input) {
     const entries = currentPrompt().answers;
     if (!judge(entries, input, { exact: true })) {
       const correction = judge(entries, input);
+      const feedback = $("answer-feedback");
       const field = $("guess");
-      $("answer-feedback").textContent = correction
-        ? "Changed to “" +
+      if (correction) {
+        feedback.textContent =
+          "Did you mean “" +
           correction.name +
-          "”. Submit again to confirm, or edit it."
-        : "Answer not found. Try another.";
-      if (correction) field.value = correction.name;
+          "”? Submit again to confirm, or edit it.";
+        field.value = correction.name;
+        field.focus({ preventScroll: true });
+        return;
+      }
+      const near = suggest(entries, input, 3);
+      if (near.length) {
+        feedback.innerHTML =
+          "Did you mean: " +
+          near
+            .map(
+              (a) =>
+                '<button type="button" class="suggest-btn" data-pick="' +
+                escape(a.name) +
+                '">' +
+                escape(a.name) +
+                "</button>",
+            )
+            .join(" ");
+        for (const btn of feedback.querySelectorAll(".suggest-btn")) {
+          btn.onclick = () => {
+            field.value = btn.dataset.pick;
+            feedback.textContent =
+              "Selected “" +
+              btn.dataset.pick +
+              "”. Press Enter to submit.";
+            field.focus({ preventScroll: true });
+          };
+        }
+        field.focus({ preventScroll: true });
+        return;
+      }
+      feedback.textContent = "Answer not found. Try another.";
       field.focus({ preventScroll: true });
-      if (!correction) field.select();
+      field.select();
       return;
     }
   }

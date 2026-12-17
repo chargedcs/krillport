@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>From the SoundCloud sessions to 999 eternity.</strong><br>
-  A Juice WRLD trivia world on <a href="../../README.md">Krillport</a> with 148 sourced prompts and 2,004 accepted answers.
+  A Juice WRLD trivia world on <a href="../../README.md">Krillport</a> with 148 sourced prompts and 2,336 accepted answers.
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@ Each run deals seven distinct questions from the Juice WRLD bank, with 25 second
 | --- | --- |
 | Topic | Juice WRLD |
 | Prompts | 148 |
-| Accepted answers | 2,004 |
+| Accepted answers | 2,336 |
 | Repeat-free Daily cycle | 21 days (rolls over at 00:00 UTC) |
 | Progress unit | freestyle bars |
 
@@ -60,10 +60,10 @@ Play WRLDillion on Krillport: deep-dive Juice WRLD trivia spanning studio albums
 Sample prompts from `data/wrldillion.json`:
 
 - Name an official Juice WRLD album, collaborative mixtape, or commercial or SoundCloud EP. *(15 accepted answers)*
-- Name a track on Goodbye & Good Riddance (including official streaming reissues and anniversary editions). *(22 accepted answers)*
+- Name a track on Goodbye & Good Riddance (including official reissues and anniversary editions). *(21 accepted answers)*
 - Name a track on Future and Juice WRLD’s collaborative mixtape Wrld on Drugs. *(16 accepted answers)*
-- Name a track on Death Race for Love (original 2019 album or official Bandit streaming edition). *(23 accepted answers)*
-- Name a track on Legends Never Die (original 2020 edition, Smile update, or 5th Anniversary Edition). *(26 accepted answers)*
+- Name a track on Death Race for Love (including the official Bandit streaming edition). *(23 accepted answers)*
+- Name a track on Legends Never Die (including Smile and 5th Anniversary Edition additions). *(26 accepted answers)*
 
 ## Sources
 

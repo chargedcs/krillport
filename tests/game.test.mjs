@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   normalize,
   judge,
+  suggest,
   deal,
   dailyDaysLeft,
   answer,
@@ -114,4 +115,64 @@ test("daily runs cycle through all prompts without repeating across consecutive 
     })),
   };
   assert.equal(dailyDaysLeft(expanded, "2026-12-18"), 5);
+});
+
+test("canonical variants match immediately while typos and partial titles suggest helpfully without leaking short guesses", () => {
+  const tracks = [
+    { name: "Lucid Dreams", score: 10 },
+    { name: "Lucid Dreams (Remix) [feat. Lil Uzi Vert]", score: 85, aliases: ["Lucid Dreams Remix"] },
+    { name: "All Girls Are the Same", score: 10 },
+    { name: "Black & White", score: 30 },
+    { name: "Armed and Dangerous", score: 30 },
+    { name: "Lean wit Me", score: 15 },
+    { name: "Tell Me U Luv Me (with Trippie Redd)", score: 60 },
+    { name: "Wasted (feat. Lil Uzi Vert)", score: 30 },
+    { name: "Attachments (leak)", score: 60 },
+    { name: "The Bees Knees", score: 100 },
+    { name: "World Tour (Aquafina)", score: 60 },
+    { name: "Until the Plug Comes Back Around", score: 100 },
+    { name: "Blood on My Jeans", score: 60 },
+    { name: "Rockstar in His Prime", score: 60 },
+    { name: "Goodbye & Good Riddance", score: 10 },
+    { name: "Robbery", score: 10 },
+    { name: "Marshmello", score: 10 },
+    { name: "Ski Mask the Slump God", score: 30 },
+    { name: "Ain't Livin Right (feat. Gunna)", score: 60 },
+  ];
+
+  // Canonical exact equivalence works with exact: true
+  assert.equal(judge(tracks, "Black and White", { exact: true })?.name, "Black & White");
+  assert.equal(judge(tracks, "Armed & Dangerous", { exact: true })?.name, "Armed and Dangerous");
+  assert.equal(judge(tracks, "Lean With Me", { exact: true })?.name, "Lean wit Me");
+  assert.equal(judge(tracks, "Tell Me You Love Me", { exact: true })?.name, "Tell Me U Luv Me (with Trippie Redd)");
+  assert.equal(judge(tracks, "Wasted", { exact: true })?.name, "Wasted (feat. Lil Uzi Vert)");
+  assert.equal(judge(tracks, "Attachments", { exact: true })?.name, "Attachments (leak)");
+  assert.equal(judge(tracks, "Bees Knees", { exact: true })?.name, "The Bees Knees");
+  assert.equal(judge(tracks, "Aquafina", { exact: true })?.name, "World Tour (Aquafina)");
+  assert.equal(judge(tracks, "Ain't Living Right", { exact: true })?.name, "Ain't Livin Right (feat. Gunna)");
+  assert.equal(judge(tracks, "Lucid Dreams", { exact: true })?.name, "Lucid Dreams");
+
+  // Helpful autocorrect & partial-title matches (only with exact: false)
+  for (const [guess, expected] of [
+    ["all girls are same", "All Girls Are the Same"],
+    ["blood on jeans", "Blood on My Jeans"],
+    ["until the plug", "Until the Plug Comes Back Around"],
+    ["goodbye good ridance", "Goodbye & Good Riddance"],
+    ["robrey", "Robbery"],
+    ["marshmelo", "Marshmello"],
+    ["ski mask", "Ski Mask the Slump God"],
+    ["rockstar in prime", "Rockstar in His Prime"],
+  ]) {
+    assert.equal(judge(tracks, guess, { exact: true }), null, `${guess} should require confirmation`);
+    assert.equal(judge(tracks, guess)?.name, expected, `${guess} -> ${expected}`);
+  }
+
+  // Short generic tokens or true ties do not auto-pick a single answer
+  assert.equal(judge(tracks, "lil"), null);
+  assert.equal(judge(tracks, "the"), null);
+  assert.equal(suggest(tracks, "lil").length, 0);
+  assert.deepEqual(
+    suggest([{ name: "reader", score: 10 }, { name: "leader", score: 10 }], "header").map((x) => x.name),
+    ["reader", "leader"],
+  );
 });

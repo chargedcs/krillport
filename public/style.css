@@ -584,7 +584,24 @@ dialog h2 {
   color: var(--a);
   font-size: 1.25rem;
   margin-bottom: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .answer-feedback:empty {
   display: none;
+}
+.suggest-btn {
+  border: 1px solid var(--a);
+  background: #0d2136;
+  color: var(--ink);
+  font-size: 1.1rem;
+  padding: 2px 8px;
+  min-height: 30px;
+}
+.suggest-btn:hover,
+.suggest-btn:focus-visible {
+  background: var(--a);
+  color: #081523;
 }
