@@ -42,4 +42,4 @@ The public instance is hosted on Cloudflare Pages at [krillport.pages.dev](https
 wrangler pages deploy ./public --project-name krillport --branch main
 ```
 
-View private aggregate stats from the remote D1 database (`krillport-stats`) with `npm run stats` (pass `-- --days 7` or `-- --all` to adjust the window).
+View private aggregate stats from the remote D1 database (`krillport-stats`) by running `npm run stats` from the repository root (pass `-- --days 7` or `-- --all` to adjust the window). Client analytics are gated to `ANALYTICS_HOSTS` in [public/js/stats.js](../public/js/stats.js) (`krillport.pages.dev` by default), so self-hosted or local deployments stay silent unless opted in manually.

@@ -1,4 +1,5 @@
 export const OPT_OUT_KEY = "krillport.analytics";
+export const ANALYTICS_HOSTS = new Set(["krillport.pages.dev"]);
 
 const DEFAULT_ROOT = new URL("../", import.meta.url);
 let visitSent = false;
@@ -20,6 +21,21 @@ export function isLocalHost(loc = globalThis.location) {
     host === "[::1]" ||
     host.endsWith(".localhost")
   );
+}
+
+/**
+ * Return true when running over HTTPS on a host configured for live analytics.
+ * @param {Location | { protocol?: string; hostname?: string }} [loc]
+ * @param {Set<string>} [hosts]
+ * @returns {boolean}
+ */
+export function isAnalyticsEnabledHost(
+  loc = globalThis.location,
+  hosts = ANALYTICS_HOSTS,
+) {
+  if (!loc || loc.protocol !== "https:") return false;
+  const host = String(loc.hostname ?? "").toLowerCase();
+  return hosts.has(host);
 }
 
 /**
@@ -106,6 +122,7 @@ export function sendEvent(
   {
     fetchFn = globalThis.fetch,
     location: loc = globalThis.location,
+    hosts = ANALYTICS_HOSTS,
     navigator: nav = globalThis.navigator,
     window: win = globalThis,
     storage = safeStorage(),
@@ -113,7 +130,7 @@ export function sendEvent(
   } = {},
 ) {
   if (typeof fetchFn !== "function") return;
-  if (isLocalHost(loc)) return;
+  if (!isAnalyticsEnabledHost(loc, hosts)) return;
   if (getAnalyticsStatus({ navigator: nav, window: win, storage }) !== "enabled")
     return;
 

@@ -5,6 +5,8 @@ import { DatabaseSync } from "node:sqlite";
 import { handleEvent } from "../functions/api/event.js";
 import {
   OPT_OUT_KEY,
+  ANALYTICS_HOSTS,
+  isAnalyticsEnabledHost,
   getAnalyticsStatus,
   setOptOut,
   sendEvent,
@@ -372,7 +374,7 @@ test("UTC day rollover rotates salt and purges prior ephemeral hashes while keep
   assert.equal(totals[1].unique_visitors, 1);
 });
 
-test("client analytics helper respects localhost, GPC/DNT, and opt-out toggle", async () => {
+test("client analytics helper gates by host, respects GPC/DNT, and supports opt-out toggle", async () => {
   function memoryStorage() {
     const map = new Map();
     return {
@@ -391,19 +393,73 @@ test("client analytics helper respects localhost, GPC/DNT, and opt-out toggle", 
   const liveLoc = { protocol: "https:", hostname: "krillport.pages.dev" };
   const liveRoot = new URL("https://krillport.pages.dev/");
 
-  // Localhost never sends events.
+  assert.equal(ANALYTICS_HOSTS.has("krillport.pages.dev"), true);
+  assert.equal(isAnalyticsEnabledHost(liveLoc), true);
+  assert.equal(
+    isAnalyticsEnabledHost({ protocol: "http:", hostname: "krillport.pages.dev" }),
+    false,
+  );
+  assert.equal(
+    isAnalyticsEnabledHost({ protocol: "https:", hostname: "preview.krillport.pages.dev" }),
+    false,
+  );
+  assert.equal(
+    isAnalyticsEnabledHost({ protocol: "https:", hostname: "other.example" }),
+    false,
+  );
+  assert.equal(
+    isAnalyticsEnabledHost({ protocol: "file:", hostname: "" }),
+    false,
+  );
+  assert.equal(
+    isAnalyticsEnabledHost(
+      { protocol: "https:", hostname: "trivia.example" },
+      new Set(["trivia.example"]),
+    ),
+    true,
+  );
+
+  // Non-enabled hosts (localhost, preview domains, third-party hosts) never send events.
+  for (const [loc, root] of [
+    [{ protocol: "http:", hostname: "127.0.0.1" }, "http://127.0.0.1:4173/"],
+    [{ protocol: "http:", hostname: "krillport.pages.dev" }, "http://krillport.pages.dev/"],
+    [
+      { protocol: "https:", hostname: "preview.krillport.pages.dev" },
+      "https://preview.krillport.pages.dev/",
+    ],
+    [{ protocol: "https:", hostname: "other.example" }, "https://other.example/"],
+    [{ protocol: "file:", hostname: "" }, "file:///index.html"],
+  ]) {
+    await sendEvent(
+      { type: "visit" },
+      {
+        fetchFn: fakeFetch,
+        location: loc,
+        navigator: {},
+        window: {},
+        storage: memoryStorage(),
+        root,
+      },
+    );
+  }
+  assert.equal(calls.length, 0);
+
+  // Custom host works when explicitly opted in via hosts set.
   await sendEvent(
     { type: "visit" },
     {
       fetchFn: fakeFetch,
-      location: { protocol: "http:", hostname: "127.0.0.1" },
+      location: { protocol: "https:", hostname: "trivia.example" },
+      hosts: new Set(["trivia.example"]),
       navigator: {},
       window: {},
       storage: memoryStorage(),
-      root: "http://127.0.0.1:4173/",
+      root: "https://trivia.example/",
     },
   );
-  assert.equal(calls.length, 0);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, "https://trivia.example/api/event");
+  calls.length = 0;
 
   // GPC and DNT disable sending.
   assert.equal(

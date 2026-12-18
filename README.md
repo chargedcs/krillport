@@ -58,13 +58,18 @@ Run the command from the repository root, then open [localhost:4173](http://loca
 
 **Static host.** Publish the contents of `public/` with `index.html` at the web root. Keep `packs/index.json` and every bank file it references together. A build command, database, and API keys are unnecessary. Configure revalidation for `index.html` and `packs/index.json` so browsers see new releases. Publish the directory in one deployment when your host supports it.
 
-**Cloudflare Pages.** The public instance is hosted on Cloudflare Pages at [krillport.pages.dev](https://krillport.pages.dev). From an authenticated Wrangler session, deploy `public/` (plus the optional `functions/` endpoint and `wrangler.jsonc` D1 binding for live metrics) with:
+**Cloudflare Pages.** The public instance is hosted on Cloudflare Pages at [krillport.pages.dev](https://krillport.pages.dev). Pure static Cloudflare Pages deployments without analytics only need `public/` (omit or delete `wrangler.jsonc` and `functions/`).
 
-```sh
-npx wrangler pages deploy ./public --project-name krillport --branch main
-```
+If you want the same private, cookieless D1 counts on your own Cloudflare Pages deployment, all analytics code is included under the [Unlicense](UNLICENSE):
 
-To inspect the private live usage report from D1, run `npm run stats` (or `npm run stats -- --all`). Pure static hosts without Cloudflare Functions only need `public/`.
+1. Create a D1 database and apply the schema:
+   ```sh
+   npx wrangler d1 create krillport-stats
+   npx wrangler d1 execute krillport-stats --remote --file db/stats.sql
+   ```
+2. Put your returned `database_id` into [wrangler.jsonc](wrangler.jsonc).
+3. Add your HTTPS hostname to `ANALYTICS_HOSTS` in [public/js/stats.js](public/js/stats.js).
+4. Deploy with `npx wrangler pages deploy ./public --project-name <project> --branch main`, and inspect your private report from the repository root with `npm run stats` (or `npm run stats -- --all`).
 
 **Cloudflare Workers Static Assets.** From an authenticated Wrangler session, run the command below from the repository root. Cloudflare supplies a public `workers.dev` address. [Cloudflare deployment guide](https://developers.cloudflare.com/workers/static-assets/get-started/)
 
@@ -90,7 +95,7 @@ Tests and validation use the bundled data. `npm run build:pages` regenerates the
 
 ## Privacy
 
-The live site keeps anonymous, cookieless aggregate counts (daily unique visits, started worlds and modes, and completed runs) via a first-party Cloudflare Pages Function and private D1 database. No cookies, third-party trackers, IP addresses, browser fingerprints, typed answers, or scores are stored. Daily unique deduplication uses an ephemeral salt rotated and purged after midnight UTC, honours Global Privacy Control and Do Not Track signals, and includes an in-app opt-out toggle. Self-hosted and `localhost` copies send nothing.
+Anonymous, cookieless aggregate counts (daily unique visits, started worlds and modes, and completed runs) are enabled by default only on `krillport.pages.dev` (`ANALYTICS_HOSTS` in [public/js/stats.js](public/js/stats.js)), via a first-party Cloudflare Pages Function ([functions/api/event.js](functions/api/event.js)) and private D1 database ([db/stats.sql](db/stats.sql)). No cookies, third-party trackers, IP addresses, browser fingerprints, typed answers, or scores are stored. Daily unique deduplication uses an ephemeral salt rotated and purged after midnight UTC, honours Global Privacy Control and Do Not Track signals, and includes an in-app opt-out toggle. Self-hosted and `localhost` copies send nothing and show no privacy footer unless you manually add your hostname to `ANALYTICS_HOSTS`; the full analytics implementation is open source under the [Unlicense](UNLICENSE) for anyone who wants to enable it on their own host.
 
 ## Licence
 

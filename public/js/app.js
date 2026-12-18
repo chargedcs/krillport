@@ -11,11 +11,13 @@ import {
 import { worlds, tiers } from "./worlds.js";
 import {
   getAnalyticsStatus,
+  isAnalyticsEnabledHost,
   setOptOut,
   recordVisit,
   recordPlay,
   recordComplete,
 } from "./stats.js";
+const analyticsEnabled = isAnalyticsEnabledHost();
 
 const $ = (id) => document.getElementById(id);
 const app = $("app"),
@@ -153,10 +155,15 @@ $("repo").onclick = () =>
 $("help").onclick = () =>
   modal(
     "How to play",
-    "<p>Pick a world and name one thing that fits each prompt. You have 25 seconds. If a guess isn’t recognized, try another before time runs out. Confirm a spelling suggestion by submitting again. An uncommon answer takes you farther through the scene.</p><p>Play seven prompts for up to 700 points. Each prompt has one handpicked 100-point gem. The 15-point tier is for a familiar answer that sounds obscure.</p><p>Daily gives everyone the same run in that world until midnight UTC. Unlimited shows unseen prompts first.</p><p>The live site keeps anonymous, cookieless visit and play counts. <button type=\"button\" class=\"privacy-link\" data-privacy>Privacy &amp; opt-out</button></p>",
+    "<p>Pick a world and name one thing that fits each prompt. You have 25 seconds. If a guess isn’t recognized, try another before time runs out. Confirm a spelling suggestion by submitting again. An uncommon answer takes you farther through the scene.</p><p>Play seven prompts for up to 700 points. Each prompt has one handpicked 100-point gem. The 15-point tier is for a familiar answer that sounds obscure.</p><p>Daily gives everyone the same run in that world until midnight UTC. Unlimited shows unseen prompts first.</p>" +
+      (analyticsEnabled
+        ? '<p>The live site keeps anonymous, cookieless visit and play counts. <button type="button" class="privacy-link" data-privacy>Privacy &amp; opt-out</button></p>'
+        : ""),
   );
 const privacyFooter = () =>
-  '<p class="privacy-note"><span>Anonymous, cookieless visit &amp; play counts · <button type="button" class="privacy-link" data-privacy>Privacy</button></span></p>';
+  analyticsEnabled
+    ? '<p class="privacy-note"><span>Anonymous, cookieless visit &amp; play counts · <button type="button" class="privacy-link" data-privacy>Privacy</button></span></p>'
+    : "";
 function openPrivacy() {
   const status = getAnalyticsStatus();
   let control;

@@ -5,7 +5,7 @@ Start with [the development guide](docs/development.md) for the code map and [th
 ## Keep these behaviours intact
 
 - The game runs from static files in `public/`. Play, scoring, and saved runs stay in the browser. The Node server is a local convenience.
-- Live anonymous, cookieless usage metrics (`functions/api/event.js` + `public/js/stats.js` -> D1 `STATS_DB` via `wrangler.jsonc`) never store cookies, IPs, User-Agents, or gameplay answers, honour GPC/DNT and in-app opt-out, and stay silent on `localhost`. View private totals with `npm run stats`.
+- Live anonymous, cookieless usage metrics (`functions/api/event.js` + `public/js/stats.js` -> D1 `STATS_DB` via `wrangler.jsonc`) are gated to `ANALYTICS_HOSTS` (`krillport.pages.dev` by default), never store cookies, IPs, User-Agents, or gameplay answers, honour GPC/DNT and in-app opt-out, and stay silent on `localhost` and unconfigured hosts. View private totals from the repository root with `npm run stats`.
 - A rejected guess leaves the prompt and deadline in place. A spelling suggestion takes a second submission to confirm. Only a timeout scores zero.
 - Every run has seven distinct prompts. Unlimited prioritizes unseen prompts and spreads out related topics. Daily uses the bank for that UTC date.
 - Edit source-backed questions in `data/`, keep prompt IDs stable, and regenerate with `npm run update`. Commit the generated manifest and new snapshot together. Keep previously published snapshots available because saved runs refer to them by filename.
@@ -21,7 +21,7 @@ wrangler pages deploy ./public --project-name krillport --branch main
 ```
 
 - On NixOS where `node`/`wrangler` are not in `PATH`, run via `HOME=/home/sou nix-shell -p wrangler --run "wrangler pages deploy ./public --project-name krillport --branch main"`. Wrangler OAuth is authenticated under `/home/sou`, and the `cloudflare_cloudflare` MCP server is also available.
-- Keep `public/_routes.json` limited to `/api/*` so static assets never incur Functions invocations. Query private D1 usage stats with `HOME=/home/sou nix-shell -p nodejs_22 wrangler --run "npm run stats"`.
+- Keep `public/_routes.json` limited to `/api/*` so static assets never incur Functions invocations. Query private D1 usage stats from the repository root with `HOME=/home/sou nix-shell -p nodejs_22 wrangler --run "npm run stats"`.
 
 ## Commit identity
 
