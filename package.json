@@ -11,7 +11,8 @@
     "test": "node --test",
     "validate": "node scripts/update.mjs --validate",
     "update": "node scripts/update.mjs",
-    "build:pages": "node scripts/build-pages.mjs"
+    "build:pages": "node scripts/build-pages.mjs",
+    "stats": "node scripts/stats.mjs"
   },
   "license": "Unlicense"
 }

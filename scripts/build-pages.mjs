@@ -485,8 +485,18 @@ async function main() {
 `;
   await writeFile(join(PUBLIC, "_redirects"), redirects);
 
+  const routes = {
+    version: 1,
+    include: ["/api/*"],
+    exclude: [],
+  };
+  await writeFile(
+    join(PUBLIC, "_routes.json"),
+    JSON.stringify(routes, null, 2) + "\n",
+  );
+
   console.log(
-    `Built index.html, ${Object.keys(worlds).length} world pages and READMEs, site.webmanifest, robots.txt, sitemap.xml, _headers, and _redirects.`,
+    `Built index.html, ${Object.keys(worlds).length} world pages and READMEs, site.webmanifest, robots.txt, sitemap.xml, _headers, _redirects, and _routes.json.`,
   );
 }
 

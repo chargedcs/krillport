@@ -1,0 +1,12 @@
+{
+  "name": "krillport",
+  "compatibility_date": "2026-12-15",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "STATS_DB",
+      "database_name": "krillport-stats",
+      "database_id": "2c51339a-743a-4d0c-a962-b7af6d9dc8b0"
+    }
+  ]
+}

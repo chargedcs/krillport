@@ -605,3 +605,30 @@ dialog h2 {
   background: var(--a);
   color: #081523;
 }
+.privacy-note {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--muted);
+}
+.privacy-note span {
+  display: inline-block;
+  background: #071624d6;
+  border: 1px solid #355061;
+  padding: 2px 10px;
+}
+.privacy-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--a);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.privacy-control {
+  margin-top: 16px;
+}
+.privacy-control .action {
+  font-size: 19px;
+  padding: 8px 14px;
+}

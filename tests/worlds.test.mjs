@@ -243,6 +243,7 @@ test("hub and every shipped world have complete metadata, icons, and 1200x630 pr
     "sitemap.xml",
     "_headers",
     "_redirects",
+    "_routes.json",
   ]) {
     const content = await readFile(new URL(asset, pub));
     assert.ok(content.length > 0, asset);

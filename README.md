@@ -58,11 +58,13 @@ Run the command from the repository root, then open [localhost:4173](http://loca
 
 **Static host.** Publish the contents of `public/` with `index.html` at the web root. Keep `packs/index.json` and every bank file it references together. A build command, database, and API keys are unnecessary. Configure revalidation for `index.html` and `packs/index.json` so browsers see new releases. Publish the directory in one deployment when your host supports it.
 
-**Cloudflare Pages.** The public instance is hosted on Cloudflare Pages at [krillport.pages.dev](https://krillport.pages.dev). From an authenticated Wrangler session, deploy `public/` with:
+**Cloudflare Pages.** The public instance is hosted on Cloudflare Pages at [krillport.pages.dev](https://krillport.pages.dev). From an authenticated Wrangler session, deploy `public/` (plus the optional `functions/` endpoint and `wrangler.jsonc` D1 binding for live metrics) with:
 
 ```sh
 npx wrangler pages deploy ./public --project-name krillport --branch main
 ```
+
+To inspect the private live usage report from D1, run `npm run stats` (or `npm run stats -- --all`). Pure static hosts without Cloudflare Functions only need `public/`.
 
 **Cloudflare Workers Static Assets.** From an authenticated Wrangler session, run the command below from the repository root. Cloudflare supplies a public `workers.dev` address. [Cloudflare deployment guide](https://developers.cloudflare.com/workers/static-assets/get-started/)
 
@@ -85,6 +87,10 @@ Tests and validation use the bundled data. `npm run build:pages` regenerates the
 
 - [Development guide](docs/development.md) maps the codebase and walks through a first change.
 - [Question banks and sources](docs/data.md) covers the pack format, feed adapters, and editorial review.
+
+## Privacy
+
+The live site keeps anonymous, cookieless aggregate counts (daily unique visits, started worlds and modes, and completed runs) via a first-party Cloudflare Pages Function and private D1 database. No cookies, third-party trackers, IP addresses, browser fingerprints, typed answers, or scores are stored. Daily unique deduplication uses an ephemeral salt rotated and purged after midnight UTC, honours Global Privacy Control and Do Not Track signals, and includes an in-app opt-out toggle. Self-hosted and `localhost` copies send nothing.
 
 ## Licence
 

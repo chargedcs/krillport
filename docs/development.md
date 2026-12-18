@@ -9,6 +9,8 @@ Krillport uses browser JavaScript, CSS, and canvas. Node.js 22 or newer runs the
 | Questions, answers, and source references | [data/](../data/) |
 | Dealing questions, matching guesses, and scoring | [public/js/game.js](../public/js/game.js) |
 | Browser screens, timers, and saved runs | [public/js/app.js](../public/js/app.js) |
+| Anonymous first-party usage counts and opt-out | [public/js/stats.js](../public/js/stats.js) and [functions/api/event.js](../functions/api/event.js) |
+| Analytics D1 schema, Wrangler config, and CLI report | [db/stats.sql](../db/stats.sql), [wrangler.jsonc](../wrangler.jsonc), and [scripts/stats.mjs](../scripts/stats.mjs) |
 | World names, descriptions, and score tiers | [public/js/worlds.js](../public/js/worlds.js) |
 | Pixel scenes and layout | [public/js/art.js](../public/js/art.js) and [public/style.css](../public/style.css) |
 | Live feed adapters and bank publication | [scripts/sources.mjs](../scripts/sources.mjs) and [scripts/update.mjs](../scripts/update.mjs) |
@@ -34,8 +36,10 @@ The updater generates `public/packs/bank-*.json`. Use the authored packs for edi
 
 ## Deploy live
 
-The public instance is hosted on Cloudflare Pages at [krillport.pages.dev](https://krillport.pages.dev). After `npm test` and `npm run validate` pass, publish `public/` with:
+The public instance is hosted on Cloudflare Pages at [krillport.pages.dev](https://krillport.pages.dev). After `npm test` and `npm run validate` pass, publish `public/` (and `functions/api/event.js` via `wrangler.jsonc`) with:
 
 ```sh
 wrangler pages deploy ./public --project-name krillport --branch main
 ```
+
+View private aggregate stats from the remote D1 database (`krillport-stats`) with `npm run stats` (pass `-- --days 7` or `-- --all` to adjust the window).

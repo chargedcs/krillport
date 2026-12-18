@@ -9,6 +9,13 @@ import {
   next,
 } from "./game.js";
 import { worlds, tiers } from "./worlds.js";
+import {
+  getAnalyticsStatus,
+  setOptOut,
+  recordVisit,
+  recordPlay,
+  recordComplete,
+} from "./stats.js";
 
 const $ = (id) => document.getElementById(id);
 const app = $("app"),
@@ -146,8 +153,41 @@ $("repo").onclick = () =>
 $("help").onclick = () =>
   modal(
     "How to play",
-    "<p>Pick a world and name one thing that fits each prompt. You have 25 seconds. If a guess isn’t recognized, try another before time runs out. Confirm a spelling suggestion by submitting again. An uncommon answer takes you farther through the scene.</p><p>Play seven prompts for up to 700 points. Each prompt has one handpicked 100-point gem. The 15-point tier is for a familiar answer that sounds obscure.</p><p>Daily gives everyone the same run in that world until midnight UTC. Unlimited shows unseen prompts first.</p>",
+    "<p>Pick a world and name one thing that fits each prompt. You have 25 seconds. If a guess isn’t recognized, try another before time runs out. Confirm a spelling suggestion by submitting again. An uncommon answer takes you farther through the scene.</p><p>Play seven prompts for up to 700 points. Each prompt has one handpicked 100-point gem. The 15-point tier is for a familiar answer that sounds obscure.</p><p>Daily gives everyone the same run in that world until midnight UTC. Unlimited shows unseen prompts first.</p><p>The live site keeps anonymous, cookieless visit and play counts. <button type=\"button\" class=\"privacy-link\" data-privacy>Privacy &amp; opt-out</button></p>",
   );
+const privacyFooter = () =>
+  '<p class="privacy-note"><span>Anonymous, cookieless visit &amp; play counts · <button type="button" class="privacy-link" data-privacy>Privacy</button></span></p>';
+function openPrivacy() {
+  const status = getAnalyticsStatus();
+  let control;
+  if (status === "browser-disabled") {
+    control =
+      "<p>Your browser’s privacy signal (Global Privacy Control or Do Not Track) is enabled, so anonymous counts are turned off.</p>";
+  } else if (status === "opted-out") {
+    control =
+      '<p>Anonymous counts are currently off for this browser.</p><p class="privacy-control"><button type="button" id="privacy-toggle" class="action">Turn on anonymous counts</button></p>';
+  } else {
+    control =
+      '<p>Anonymous counts are currently on for this browser.</p><p class="privacy-control"><button type="button" id="privacy-toggle" class="action">Turn off anonymous counts</button></p>';
+  }
+  modal(
+    "Privacy",
+    "<p>Krillport does not use cookies, accounts, ad trackers, or third-party analytics.</p>" +
+      "<p>To see how the live site is used, it counts anonymous daily visits, which worlds and modes are started, and how many runs are completed.</p>" +
+      "<p>No IP addresses, browser fingerprints, typed answers, or scores are stored. Daily deduplication uses a one-way cryptographic hash with an ephemeral salt that is deleted after midnight UTC, leaving only aggregate daily totals.</p>" +
+      "<p>Your Daily progress, Unlimited question history, and sound setting stay solely in your browser’s local storage.</p>" +
+      control,
+  );
+  const toggle = $("privacy-toggle");
+  if (toggle) {
+    toggle.onclick = () => {
+      const nextOptOut = status === "enabled";
+      setOptOut(nextOptOut);
+      if (!nextOptOut) recordVisit();
+      openPrivacy();
+    };
+  }
+}
 function sourceLink(s) {
   return s && /^https?:\/\//i.test(s.url)
     ? '<a target="_blank" rel="noopener noreferrer" href="' +
@@ -222,7 +262,9 @@ function hub(ticket) {
           '</strong><span class="arrow" aria-hidden="true">▸</span></div></a>',
       )
       .join("") +
-    "</div></div></section>";
+    "</div></div>" +
+    privacyFooter() +
+    "</section>";
   drawCards();
   void updateHubDays(ticket);
 }
@@ -280,7 +322,9 @@ function intro() {
       : daily
         ? "Resume daily"
         : "Daily run") +
-    '</button><button class="action" id="unlimited">Unlimited ∞</button></div></div></section>';
+    '</button><button class="action" id="unlimited">Unlimited ∞</button></div></div>' +
+    privacyFooter() +
+    "</section>";
   $("daily").onclick = () => launch("daily");
   $("unlimited").onclick = () => launch("unlimited");
 }
@@ -359,16 +403,26 @@ async function launch(mode) {
     if (ticket !== routeNumber) return;
     version = loaded.file;
     pack = loaded.pack;
+    let startedNew = false;
     if (mode === "daily") {
       const key = runKey(id, day);
       await dailyLock(key, () => {
         if (ticket !== routeNumber) return;
-        run = read(key) ?? createRun(pack, mode, day, version, Date.now());
+        const existing = read(key);
+        if (existing) {
+          run = existing;
+        } else {
+          run = createRun(pack, mode, day, version, Date.now());
+          startedNew = true;
+        }
         save(key, run);
       });
-    } else
+    } else {
       run = createRun(pack, mode, day, version, Date.now(), seenPrompts(id));
+      startedNew = true;
+    }
     if (ticket !== routeNumber) return;
+    if (startedNew) recordPlay(id, mode);
     tone(294);
     renderRun();
   } catch {
@@ -526,6 +580,7 @@ async function submitGuess(input) {
   }
   if (!(await transition((r) => answer(r, pack, input, submittedAt)))) return;
   if (!run) return;
+  if (run.results.length === 7) recordComplete(run.world, run.mode);
   const r = run.results.at(-1);
   tone(r.score ? 220 + r.score * 3 : 108, 0.18);
   if (reduced.matches) {
@@ -698,6 +753,12 @@ window.addEventListener("storage", (e) => {
   }
 });
 document.addEventListener("click", (e) => {
+  const privacyTrigger = e.target.closest("[data-privacy]");
+  if (privacyTrigger) {
+    e.preventDefault();
+    openPrivacy();
+    return;
+  }
   if (
     e.defaultPrevented ||
     e.button !== 0 ||
@@ -731,4 +792,5 @@ document.addEventListener("visibilitychange", () => {
 });
 setInterval(tickClock, 125);
 route();
+recordVisit();
 requestAnimationFrame(frame);
